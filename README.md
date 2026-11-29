@@ -7614,6 +7614,14 @@ a form where Lewis types a student's name and class time and gets that page.
   The 16:9 picture is full-bleed navy (no cream margin, since 2026-11-30): the
   title stacked on the left — with the times under it for 月曆 — and the dates
   or the calendar on the right, a thin line between.
+  Design pass (2026-11-30, all ten of the suggestions): the picture is set in
+  Inter (Google Fonts, waited for before drawing) so it looks the same on any
+  device; 清單 puts date, weekday (smaller, 60% white, only when days mix) and
+  time in columns so the times line up, centred between title and foot; 月曆
+  has a faint box for every day, the start time short and larger (「10am」,
+  「7:30pm」, fitted to the box), and the class off dashed and dimmed so it no
+  longer reads as a class; the logo has a white ring, #職場英語教練 is 38px;
+  the title carries the year — 「Class Time (December 2026)」.
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no

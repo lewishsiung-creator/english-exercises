@@ -28,6 +28,11 @@
 <link rel="icon" href="../../logo.png">
 <link rel="stylesheet" href="../course.css?v=16">
 <link rel="stylesheet" href="../../type.css">
+<!-- the picture's own type (2026-11-30): Inter, so it is drawn the same on
+     an iPhone, an iPad and a Windows laptop -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap">
 <style>
 body { background: var(--paper); }
 .top {
@@ -546,7 +551,12 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   logo.src = '../share.png?v=1';
 
   var NAVY = '#3a4387', GOLD = '#f4b63f';
-  var SANS = '-apple-system, "SF Pro Display", "Helvetica Neue", Arial, "PingFang TC", sans-serif';
+  var SANS = 'Inter, -apple-system, "SF Pro Display", "Helvetica Neue", Arial, "PingFang TC", sans-serif';
+  // draw again once Inter has arrived
+  if (document.fonts && document.fonts.load) {
+    Promise.all(['500', '600', '700', '800'].map(function (w) { return document.fonts.load(w + ' 40px Inter'); }))
+      .then(function () { paint(); }, function () {});
+  }
 
   // Square: his slide (1080 × 1080). 16:9: full-bleed navy (1920 × 1080),
   // the title on the left and the dates or the calendar on the right.
@@ -564,29 +574,32 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     var head = m ? m[1] : title, tail = m ? m[2] : '';
 
     if (!wide) {
-      // "Class Time" big, "(November)" smaller, on one line
-      var tx = cal ? 124 : 196, ty = cal ? 186 : 256;
-      g.fillStyle = GOLD; g.font = '700 66px ' + SANS;
-      g.fillText(head, tx, ty);
-      if (tail) { var w = g.measureText(head + ' ').width; g.font = '700 50px ' + SANS; g.fillText(tail, tx + w, ty); }
+      // "Class Time" big, "(December 2026)" smaller, on one line, kept inside
+      // the frame
+      var tx = cal ? 124 : 196, ty = cal ? 186 : 250, k = 1;
+      g.font = '800 66px ' + SANS; var hw = g.measureText(head + ' ').width;
+      g.font = '700 46px ' + SANS; var tw = tail ? g.measureText(tail).width : 0;
+      if (hw + tw > 970 - tx) k = (970 - tx) / (hw + tw);
+      g.fillStyle = GOLD;
+      g.font = '800 ' + Math.floor(66 * k) + 'px ' + SANS; g.fillText(head, tx, ty);
+      if (tail) { g.font = '700 ' + Math.floor(46 * k) + 'px ' + SANS; g.fillText(tail, tx + hw * k, ty); }
       if (cal) {
-        var ls = 34, lg = legendLine();
-        g.font = '600 ' + ls + 'px ' + SANS;
-        while (ls > 20 && g.measureText(lg).width > 832) { ls--; g.font = '600 ' + ls + 'px ' + SANS; }
-        g.fillStyle = '#fff'; g.fillText(lg, 124, 246);
+        var lg = legendLine();
+        fitFont(g, lg, 600, 32, 832);
+        g.fillStyle = 'rgba(255,255,255,.88)'; g.fillText(lg, 124, 244);
         paintCal(g, 124, 832, 318, 338, 884);
-      } else paintList(g, 196, 330, 860, 790, 60);
+      } else paintList(g, 196, 300, 880, 790, 60);
     } else {
       // left: the title, stacked; for the calendar, the times under it
       var X = 150, CW = 610, y0 = cal ? 350 : 500;
       g.fillStyle = GOLD;
-      fitFont(g, head, 700, 112, CW); g.fillText(head, X, y0);
-      if (tail) { fitFont(g, tail, 700, 64, CW); g.fillText(tail, X, y0 + 92); }
-      if (cal) paintLegendStack(g, X, y0 + (tail ? 200 : 120), CW);
+      fitFont(g, head, 800, 112, CW); g.fillText(head, X, y0);
+      if (tail) { fitFont(g, tail, 700, 60, CW); g.fillText(tail, X, y0 + 88); }
+      if (cal) paintLegendStack(g, X, y0 + (tail ? 196 : 120), CW);
       // a quiet line between the two halves
       g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(820, 170, 2, 700);
       if (cal) paintCal(g, 870, 920, 206, 228, 884);
-      else paintList(g, 900, 170, 880, 880, 66);
+      else paintList(g, 900, 170, 880, 860, 66);
     }
     paintFoot(g, W);
   }
@@ -607,49 +620,57 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   }
   // "Wednesdays 7:30~8:30pm · Saturdays 10:00~11:00am"
   function legendLine() {
-    return legendGroups().map(function (x) { return x[0] + (legendGroups().length > 1 ? ' ' : '  ') + x[1]; }).join('  ·  ');
+    var gs = legendGroups();
+    return gs.map(function (x) { return x[0] + (gs.length > 1 ? ' ' : '  ') + x[1]; }).join('  ·  ');
   }
   function paintLegendStack(g, x, y, maxW) {
-    var gs = legendGroups(), gap = gs.length > 3 ? 92 : 124;
+    var gs = legendGroups(), many = gs.length > 3, gap = many ? 92 : 124;
     gs.forEach(function (p, i) {
       var yy = y + gap * i;
-      g.fillStyle = 'rgba(255,255,255,.75)'; fitFont(g, p[0], 600, gs.length > 3 ? 32 : 38, maxW); g.fillText(p[0], x, yy);
-      g.fillStyle = '#fff'; fitFont(g, p[1], 700, gs.length > 3 ? 40 : 50, maxW); g.fillText(p[1], x, yy + (gs.length > 3 ? 44 : 58));
+      g.fillStyle = 'rgba(255,255,255,.62)'; fitFont(g, p[0], 600, many ? 30 : 36, maxW); g.fillText(p[0], x, yy);
+      g.fillStyle = '#fff'; fitFont(g, p[1], 700, many ? 40 : 50, maxW); g.fillText(p[1], x, yy + (many ? 44 : 58));
     });
   }
 
-  // his slide: one line a class, "12/02  7:30~8:30pm"; the dates white, the
-  // class off in gold, tighter when there are many. When the month mixes
-  // weekdays, each line says which day it is.
+  // his slide: one line a class — the date, the weekday (quieter, only when
+  // the month mixes days) and the time, each in its own column so the times
+  // line up; the class off in gold. Centred between the title and the foot.
   function paintList(g, x0, top, bottom, maxW, maxSize) {
     var list = monthDates(), n = Math.max(list.length, 1), mixed = usedDays(list).length > 1;
-    var step = Math.min(maxSize * 1.5, (bottom - top) / n), size = Math.round(Math.min(maxSize, step * 0.66));
-    var lines = list.map(function (d) {
+    var step = Math.min(maxSize * 1.5, (bottom - top) / n), S = Math.round(Math.min(maxSize, step * 0.66));
+    var rows = list.map(function (d) {
       var off = isOff(d);
-      return { a: mmdd(d) + (mixed ? ' (' + WD_SHORT[d.getDay()] + ')' : '') + '  ', b: off ? 'Class off' : timeText(d.getDay()), off: off };
+      return { d: mmdd(d), w: WD_SHORT[d.getDay()], t: off ? 'Class off' : timeText(d.getDay()), off: off };
     });
-    // keep the longest line inside the frame
-    g.font = '700 ' + size + 'px ' + SANS;
-    var widest = 0;
-    lines.forEach(function (l) { widest = Math.max(widest, g.measureText(l.a + l.b).width); });
-    if (widest > maxW) size = Math.floor(size * maxW / widest);
-    // on 16:9, a short list sits in the middle of its half
-    var y1 = top;
-    if (x0 > 800) y1 = top + Math.max(0, (bottom - top - step * n) / 2);
-    lines.forEach(function (l, i) {
-      var y = y1 + step * (i + 0.75);
-      g.font = '700 ' + size + 'px ' + SANS;
-      g.fillStyle = '#fff';
-      g.fillText(l.a, x0, y);
-      var dx = g.measureText(l.a).width;
-      g.fillStyle = l.off ? GOLD : '#fff';
-      g.fillText(l.b, x0 + dx, y);
+    function cols(S) {
+      var c = { S: S, ws: Math.round(S * 0.62) };
+      g.font = '700 ' + S + 'px ' + SANS;
+      c.dw = Math.max.apply(null, rows.map(function (r) { return g.measureText(r.d).width; }).concat([0]));
+      c.tw = Math.max.apply(null, rows.map(function (r) { return g.measureText(r.t).width; }).concat([0]));
+      g.font = '600 ' + c.ws + 'px ' + SANS;
+      c.ww = mixed ? Math.max.apply(null, rows.map(function (r) { return g.measureText(r.w).width; })) : 0;
+      c.xw = x0 + c.dw + S * 0.34;
+      c.xt = mixed ? c.xw + c.ww + S * 0.62 : x0 + c.dw + S * 0.72;
+      c.total = c.xt + c.tw - x0;
+      return c;
+    }
+    var c = cols(S);
+    if (c.total > maxW) c = cols(Math.floor(S * maxW / c.total));
+    var y1 = top + Math.max(0, (bottom - top - step * n) / 2);
+    rows.forEach(function (r, i) {
+      var y = y1 + step * (i + 0.72);
+      g.font = '700 ' + c.S + 'px ' + SANS; g.fillStyle = '#fff'; g.fillText(r.d, x0, y);
+      if (mixed) { g.font = '600 ' + c.ws + 'px ' + SANS; g.fillStyle = 'rgba(255,255,255,.6)'; g.fillText(r.w, c.xw, y); }
+      g.font = (r.off ? '700 ' : '600 ') + c.S + 'px ' + SANS; g.fillStyle = r.off ? GOLD : '#fff'; g.fillText(r.t, c.xt, y);
     });
     if (!list.length) { g.font = '600 40px ' + SANS; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText('—', x0, top + 90); }
   }
 
-  // the month as a calendar: class days in gold with the start time, the
-  // class off outlined
+  // "7:30pm", "10am": the start time, short enough to read inside a box
+  function shortT(m) { var x = m % 60; return ((Math.floor(m / 60) % 12) || 12) + (x ? ':' + ('0' + x).slice(-2) : '') + ap(m); }
+
+  // the month as a calendar: every day in a faint box, class days filled
+  // gold with the start time, the class off dashed and dimmed
   function paintCal(g, L, W, headY, top, bottom) {
     var list = monthDates(), ws = usedDays(list), days = allDays(), cw = W / 7;
 
@@ -657,7 +678,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     g.textAlign = 'center';
     g.font = '700 ' + (W > 900 ? 26 : 24) + 'px ' + SANS;
     ORDER.forEach(function (w, i) {
-      g.fillStyle = ws.indexOf(w) >= 0 ? GOLD : 'rgba(255,255,255,.6)';
+      g.fillStyle = ws.indexOf(w) >= 0 ? GOLD : 'rgba(255,255,255,.55)';
       g.fillText(WD_SHORT[w].toUpperCase(), L + cw * (i + 0.5), headY);
     });
 
@@ -667,19 +688,26 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       var c = (lead + i) % 7, r = Math.floor((lead + i) / 7);
       var x = L + cw * c, y = top + rh * r, cx = x + cw / 2;
       var on = !!st.picked[key(d)], off = on && isOff(d);
+      round(g, x + pad, y + pad, cw - pad * 2, rh - pad * 2, 14);
+      if (on && !off) { g.fillStyle = GOLD; g.fill(); }
+      else if (off) {
+        g.save(); g.setLineDash([8, 6]); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2.5; g.stroke(); g.restore();
+      } else { g.fillStyle = 'rgba(255,255,255,.06)'; g.fill(); }
+
+      var big = Math.round(Math.min(40, rh * 0.37));
       if (on) {
-        round(g, x + pad, y + pad, cw - pad * 2, rh - pad * 2, 14);
-        if (off) { g.strokeStyle = GOLD; g.lineWidth = 3; g.stroke(); }
-        else { g.fillStyle = GOLD; g.fill(); }
-      }
-      var big = Math.round(Math.min(40, rh * 0.38));
-      g.font = (on ? '800 ' : '500 ') + big + 'px ' + SANS;
-      g.fillStyle = on ? (off ? GOLD : NAVY) : 'rgba(255,255,255,.55)';
-      g.fillText(String(d.getDate()), cx, on ? y + rh * 0.5 : y + rh * 0.62);
-      if (on) {
-        var t = tm(d.getDay()).start, sm = Math.round(Math.min(22, rh * 0.2));
-        g.font = '700 ' + sm + 'px ' + SANS;
-        g.fillText(off ? 'Class off' : hm12(t) + ap(t), cx, y + rh * 0.78);
+        g.font = '800 ' + big + 'px ' + SANS;
+        g.fillStyle = off ? 'rgba(255,255,255,.5)' : NAVY;
+        g.fillText(String(d.getDate()), cx, y + rh * 0.47);
+        // as large as fits, with room either side
+        var label = off ? 'Class off' : shortT(tm(d.getDay()).start);
+        fitFont(g, label, 700, off ? Math.round(Math.min(21, rh * 0.2)) : Math.round(Math.min(27, rh * 0.25)), cw - pad * 2 - 22);
+        g.fillStyle = off ? GOLD : NAVY;
+        g.fillText(label, cx, y + rh * 0.8);
+      } else {
+        g.font = '500 ' + big + 'px ' + SANS;
+        g.fillStyle = 'rgba(255,255,255,.6)';
+        g.fillText(String(d.getDate()), cx, y + rh * 0.62);
       }
     });
     g.textAlign = 'left';
@@ -691,16 +719,20 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   }
 
   function paintFoot(g, W) {
-    // his logo, bottom left over the frame; the hashtag bottom right
+    // his logo, bottom left over the frame, in a thin white ring; the
+    // hashtag bottom right, smaller than the title
+    var cx = 130, cy = 950, r = 46;
     if (logo.complete && logo.naturalWidth) {
-      var cx = 130, cy = 950, r = 46, s = (2 * r) / (2 * logoR);
+      var s = (2 * r) / (2 * logoR);
       g.save(); g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.clip();
       g.drawImage(logo, cx - s / 2, cy - s / 2, s, s);
       g.restore();
     }
-    g.font = '700 50px "PingFang TC", "Heiti TC", "Noto Sans TC", ' + SANS;
+    g.beginPath(); g.arc(cx, cy, r + 1.5, 0, Math.PI * 2);
+    g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke();
+    g.font = '700 38px "PingFang TC", "Heiti TC", "Noto Sans TC", ' + SANS;
     g.fillStyle = GOLD; g.textAlign = 'right';
-    g.fillText('#職場英語教練', W - 102, 970);
+    g.fillText('#職場英語教練', W - 104, 964);
     g.textAlign = 'left';
   }
 
@@ -731,7 +763,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   function render(keepWheels) {
     var a = ym(), list = monthDates(), offs = list.filter(isOff);
     if (list.length) st.lastWs = usedDays(list);
-    if (!st.titleEdited) $('title').value = 'Class Time (' + MONTHS[a[1]] + ')';
+    if (!st.titleEdited) $('title').value = 'Class Time (' + MONTHS[a[1]] + ' ' + a[0] + ')';
     drawDays();
     drawCal(list);
     drawTime(list);
