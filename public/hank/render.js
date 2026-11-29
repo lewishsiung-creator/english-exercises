@@ -108,6 +108,22 @@ const COURT = `
 const ART = {
   court: `<svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">${COURT}</svg>`,
 
+  /* A stopwatch, for the three-minute drill. The orange arc runs 86% of the
+     way round: forty-three baskets out of fifty, the team's best so far. */
+  clock: `
+    <svg viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+      <g class="court-lines" fill="none">
+        <circle cx="150" cy="160" r="122"/>
+        <circle cx="150" cy="160" r="96"/>
+        <path d="M150 38V18M130 16H170"/>
+        <path d="M150 64v12M246 160h-12M150 256v-12M54 160h12"/>
+      </g>
+      <circle class="arc" cx="150" cy="160" r="122" fill="none" pathLength="100"
+              stroke-dasharray="86 100" transform="rotate(-90 150 160)"/>
+      <g class="arrow" fill="none"><path d="M150 160L98 104"/></g>
+      <circle class="bull" cx="150" cy="160" r="9"/>
+    </svg>`,
+
   target: `
     <svg viewBox="0 0 300 300" aria-hidden="true" focusable="false">
       <g class="court-lines" fill="none">
@@ -205,6 +221,10 @@ const ICONS = {
   ball: icon('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/>'),
   bag: icon('<path d="M5.5 8h13l1 12h-15z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),
   flag: icon('<path d="M5.5 21V4"/><path d="M5.5 5h12.5l-3 4 3 4H5.5"/>'),
+  book: icon('<path d="M12 6.5C9.5 5 6.5 5 4 6v12.5c2.5-1 5.5-1 8 .5 2.5-1.5 5.5-1.5 8-.5V6c-2.5-1-5.5-1-8 .5z"/><path d="M12 6.5V19"/>'),
+  pot: icon('<path d="M4 11.5h16v1.5a8 6.5 0 0 1-16 0z"/><path d="M2 11.5h2M20 11.5h2"/><path d="M9.5 8c-1-1.3 1-2.2 0-3.5M14.5 8c-1-1.3 1-2.2 0-3.5"/>'),
+  timer: icon('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 3h4M12 3v3"/>'),
+  plus: icon('<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/>'),
 };
 
 // ---------------------------------------------------------------- blocks
@@ -343,7 +363,7 @@ const BLOCKS = {
     <div class="timeline">
       ${label(b)}
       ${hint(b)}
-      <ol class="stops">
+      <ol class="stops" style="--stops:${b.items.length === 5 ? 5 : 4}">
         ${b.items.map((i, n) => `
           <li class="stop">
             <span class="stop-icon">${ICONS[i.icon] || ''}</span>

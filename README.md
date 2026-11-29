@@ -5766,6 +5766,46 @@ ways to say a thing tasted good, with a gap-fill on **where** each connector can
 stand (after a comma, at the end of a sentence, at the start of a new one). The
 revised essay keeps exactly one of each word — counted by script, not assumed.
 
+### Session 3 — a day off, hot pot, and training for the league
+
+29 November 2026. The same kind of source as session 2 — Hank's own journal,
+unrevised, pasted into chat — built the same way: `fix` for what is wrong,
+`contrast` for what was correct and is now better, a revision that adds no
+facts. It runs A–F. No lesson date was given, so the date is the day it was
+handed over.
+
+**What a third essay makes possible is a record to write against**, and the
+session uses it on purpose, in both directions:
+
+- **What he carried over and got right** opens the page: *the other two*
+  (session 1's *the other*), four correct `have been + -ing` — which get a note
+  of their own, since the tense was never taught here and he used it anyway —
+  and a paragraph about hot pot with no *delicious* in it.
+- **What came back** is named as coming back: *This Tuesday* is session 2's
+  *This Friday*, and the `fix` says "the same repair as" rather than explaining
+  it as if for the first time.
+
+Only **two** sentences needed a repair, against four last time, and the page
+tells him so. Nine more are in `contrast`.
+
+The writing focus counts words again. Session 2 counted *However* (four; he
+used three here). This one counts **`I think` (five) and `also` (six)**; the
+revision uses each once, checked by script. Part E gives the cheapest fix
+first — delete it — and then a gap-fill on **where** `also`, `too`, `as well`
+and `In addition` can stand.
+
+Two places where the revision deliberately did not guess. *During lunch break*
+is left as he wrote it, with a note asking whether he means resting on his
+desk — a reader in Taiwan can guess and nobody else can, which is session 1's
+"who is reading?" again. And *chemical formulas* became *compounds*, with the
+reason on the page: a formula is how a substance is written, and it is the
+substance that has properties.
+
+New for this session: the `clock` art (a stopwatch whose orange arc runs 86%
+of the way round — forty-three baskets out of fifty), four pictograms (`book`,
+`pot`, `timer`, `plus`), and a timeline of exactly five stops now takes one row
+of five instead of stranding the fifth (`--stops`).
+
 ## Winkle's pages — adult, one-to-one, a hub
 
 `public/winkle/` — **Winkle's Learning Notes · Winkle 的學習筆記** — is a small hub for one

@@ -171,7 +171,8 @@
    PICTURES
    --------
    A session may carry `art`, the name of a drawing in render.js (ART): it sits
-   behind the scoreboard under the session's title. 'court' and 'target' exist.
+   behind the scoreboard under the session's title. 'court', 'target' and
+   'clock' exist.
    The scoreboard's numbers are counted from the session's own blocks, so there
    is nothing to keep in step — add a card and the count moves.
 
@@ -202,6 +203,34 @@
 
    Her message is quoted in her own Chinese, with an English translation
    written for this page. The translation is the page's, not hers.
+
+   SESSION 3, AND WHAT A THIRD ESSAY MAKES POSSIBLE
+   ------------------------------------------------
+   Session 3 is the same kind of source as session 2 — Hank's own journal,
+   unrevised, pasted into chat — and is built the same way: `fix` for what is
+   wrong (two sentences this time), `contrast` for what was correct and is now
+   better (nine), a revision that adds no facts.
+
+   What is new is that there is now a RECORD to write against, and the session
+   uses it on purpose. Anything in a new essay that an earlier session already
+   taught should be named as such, in both directions:
+
+   - what he carried over and got right: "the other two" (session 1's "the
+     other"), four correct "have been + -ing", no repeated "delicious";
+   - what came back: "This Tuesday" is session 2's "This Friday" again, and
+     the `fix` says so rather than explaining it as if for the first time.
+
+   The writing focus counts words, as session 2's did ("However" four times,
+   then three here). This time it is "I think" (five) and "also" (six); the
+   revision uses each once, and that is checked by script, not by eye.
+
+   Two places where the revision deliberately did NOT guess. "During lunch
+   break" is left as he wrote it, with a note asking whether he means resting
+   on his desk — only he knows. And "chemical formulas" became "compounds"
+   with the reason given, because a formula has no properties; if he meant
+   something else, the note is where he will see it.
+
+   No lesson date was given. The date is the day the journal was handed over.
 
    SAMPLE BANNER
    -------------
@@ -2133,6 +2162,884 @@ const NOTEBOOK = {
           en: 'I got to try many new things, and I hope we can have another experience like this in the future.',
           zh: '我嘗試了很多新的東西，希望以後還能有這樣的體驗。',
           by: 'the last line of your essay 你這篇文章的最後一句',
+        },
+      ],
+    },
+
+    // ================================================================ 3
+    {
+      id: 's3',
+      n: 3,
+      dateEn: '29 November 2026',
+      dateZh: '2026 年 11 月 29 日',
+      en: 'A Day Off, Hot Pot, and Training for the League',
+      zh: '放假的一天、火鍋，和聯賽前的訓練',
+      art: 'clock',
+
+      focus: [
+        { en: 'have been + -ing', zh: 'have been + V-ing', to: 's3-been' },
+        { en: 'Two sentences, fixed', zh: '兩個句子，修過一遍', to: 's3-fix' },
+        { en: 'The revised journal', zh: '修改後的日誌', to: 's3-b' },
+        { en: 'Good → better', zh: '從不錯到更好', to: 's3-c' },
+        { en: '16 collocations', zh: '16 個搭配詞', to: 's3-d' },
+        { en: 'I think / also', zh: 'I think 與 also', to: 's3-e' },
+        { en: 'Five questions', zh: '五個問題', to: 's3-f' },
+      ],
+
+      blocks: [
+        {
+          t: 'lead',
+          en: 'You wrote about a day off and the week around it: studying chemistry in the morning, basketball and hot pot later, and a coach who has been training the team hard before the league. This page keeps that journal — two sentences that needed a repair, the revised version, the phrases worth keeping, and two small words you lean on.',
+          zh: '你寫了放假的那一天，和它前後的這個星期：早上讀化學、後來打球和吃火鍋，還有教練在聯賽前把球隊操得很兇。這一頁把那篇日誌留下來——兩個需要修正的句子、修改後的版本、值得記下來的片語，以及兩個你太常依賴的小字。',
+        },
+
+        {
+          t: 'summary',
+          en: 'This is your strongest piece so far, and three things show it. First, the drill. You explain it with numbers — three players, fifty baskets, three minutes, a best of forty-three — so a reader who has never seen it could run it. Second, only two sentences needed a repair. Last time there were four. Third, you used what we practiced: “One player does a layup, while the other two take jump shots” gets “the other” exactly right, and you described the hot pot without using “delicious” once.',
+          zh: '這是你目前寫得最好的一篇，有三件事可以證明。第一，那個訓練項目。你用數字把它說清楚了——三個人、五十球、三分鐘、最佳紀錄四十三球——所以沒看過的讀者也能照著做。第二，只有兩個句子需要修正，上次是四個。第三，你把練過的東西用上了：「One player does a layup, while the other two take jump shots」裡的 the other 用得完全正確，而且你描述火鍋時，一次都沒有用 delicious。',
+        },
+
+        {
+          t: 'note',
+          id: 's3-been',
+          en: 'have been + -ing: four times, and all four are right',
+          zh: 'have been + V-ing：用了四次，四次都對',
+          bodyEn: 'Look at these four from your journal: “the weather has been getting colder”, “I have been eating hot pot more often”, “our coach has been training us very hard”, “We have been doing more physical training.” This tense is for something that started a while ago and is still going on now. It likes words such as “recently”, “lately” and “this week”, and you used those too. Compare: “Our coach trained us hard” means the training is finished. “Our coach has been training us hard” means it is still happening this week. That is what you meant, and that is what you wrote.',
+          bodyZh: '看看你日誌裡的這四句：「the weather has been getting colder」、「I have been eating hot pot more often」、「our coach has been training us very hard」、「We have been doing more physical training」。這個時態用來表示「前一陣子開始、到現在還在持續」的事，常常和 recently、lately、this week 一起出現，而你也都用上了。比較一下：「Our coach trained us hard」表示訓練已經結束；「Our coach has been training us hard」表示這個星期還在持續。你想說的是後者，而你寫的也正是後者。',
+        },
+
+        // ------------------------------------------------------------ A
+        {
+          t: 'part',
+          id: 's3-a',
+          n: 'A',
+          en: 'Two sentences, fixed',
+          zh: '兩個句子，修過一遍',
+        },
+
+        {
+          t: 'fix',
+          id: 's3-fix',
+          en: 'Your own sentences, repaired',
+          zh: '你自己的句子，修過一遍',
+          hintEn: 'These two sentences are exactly as you wrote them. One of them has a mistake you have made before. Try to find it yourself first, then tap the sentence to check.',
+          hintZh: '這兩個句子和你寫的一模一樣，其中一句的錯誤你以前犯過。先自己找找看，再點一下句子對答案。',
+          items: [
+            {
+              wrong: 'This Tuesday, our school had a day off because we will have our school anniversary celebration later.',
+              right: 'On Tuesday, our school had a day off because we will have our school anniversary celebration later.',
+              whyEn: 'The same repair as “This Friday” in your last essay. With a day that is already over, write “On Tuesday” or “Last Tuesday”. “This Tuesday” makes a reader look ahead, and then “had” pulls them back.',
+              whyZh: '和你上一篇的 This Friday 是同一個修正。已經過去的那一天，要寫 On Tuesday 或 Last Tuesday。This Tuesday 會讓讀者往未來看，接著 had 又把他們拉回過去。',
+            },
+            {
+              wrong: 'Although I don’t know why, I recently hurt my lower back, and it hurts a lot whenever I lean forward during lunch break.',
+              right: 'I recently hurt my lower back, although I don’t know how, and it hurts a lot whenever I lean forward during lunch break.',
+              whyEn: 'Two repairs. For an injury, the question is “how” it happened, not “why”. And “although I don’t know how” is a small comment on the main news, so it goes after the news, not in front of it. The news is that your back hurts.',
+              whyZh: '這句有兩個修正。談受傷，要問的是「怎麼」發生的（how），不是「為什麼」（why）。另外，although I don’t know how 只是對主要訊息的一個小補充，所以要放在主要訊息的後面，而不是前面。主要訊息是：你的背受傷了。',
+            },
+          ],
+        },
+
+        {
+          t: 'note',
+          en: 'Who is reading? The lunch break',
+          zh: '誰在讀？關於午休',
+          bodyEn: 'One thing in that sentence was not changed, because only you know the answer. Why does your back hurt “during lunch break”? A reader in Taiwan can guess: students rest with their heads on their desks. A reader anywhere else cannot. If that is what you mean, say it: “whenever I lean forward to rest on my desk at lunch break.” It is the same rule as “call for a screen” in your first essay: write for someone who was not there.',
+          bodyZh: '那個句子裡有一個地方沒有改，因為只有你知道答案：為什麼是「午休的時候」背會痛？台灣的讀者猜得到——學生午休會趴在桌上休息。其他地方的讀者就猜不到了。如果你是這個意思，就把它寫出來：「whenever I lean forward to rest on my desk at lunch break.」這和你第一篇文章裡 call for a screen 是同一條規則：要為「不在場的人」而寫。',
+        },
+
+        // ------------------------------------------------------------ B
+        {
+          t: 'part',
+          id: 's3-b',
+          n: 'B',
+          en: 'The revised version',
+          zh: '修改後的版本',
+        },
+
+        {
+          t: 'note',
+          en: 'What changed, and what did not',
+          zh: '改了什麼，沒改什麼',
+          bodyEn: 'The ideas, the order and the voice are still yours, and nothing was added that you did not write about. Three things changed: the two repairs from Part A, a few words that are more exact, and two small words that appeared too often. Read it once for the story. Then read it again and count “I think” and “also”.',
+          bodyZh: '想法、順序和語氣都還是你的，沒有加進任何你沒寫到的事。改的有三件事：A 部分的兩個修正、幾個更精確的用字，以及兩個出現太多次的小字。先讀一遍，看故事；再讀一遍，數數看 I think 和 also 各出現了幾次。',
+        },
+
+        {
+          t: 'timeline',
+          en: 'The week, in five stops',
+          zh: '這個星期的五站',
+          hintEn: 'The orange words are the signposts in the journal. They tell a reader where in the week they are.',
+          hintZh: '橘色的字是日誌裡的「路標」，讓讀者知道現在講到這個星期的哪一段。',
+          items: [
+            { icon: 'book', word: 'In the morning', en: 'Studying for the exams', zh: '準備考試' },
+            { icon: 'ball', word: 'In the afternoon', en: 'Basketball with classmates', zh: '和同學打籃球' },
+            { icon: 'pot', word: 'In the evening', en: 'Hot pot', zh: '吃火鍋' },
+            { icon: 'timer', word: 'This week', en: 'Hard training for the league', zh: '為聯賽加強訓練' },
+            { icon: 'plus', word: 'Recently', en: 'A sore lower back', zh: '下背痛' },
+          ],
+        },
+
+        {
+          t: 'summary',
+          n: '1',
+          titleEn: 'A day off before the exams',
+          titleZh: '考試前的一天假',
+          en: 'On Tuesday, our school had a day off because we will have our school anniversary celebration later. Our exams are next week, so I stayed home and studied in the morning. There are still many things on the exams that I am not very familiar with. However, chemistry has become the easiest subject for me. The formulas for chemistry calculations are quite easy, and I am also comfortable drawing diagrams. Now, I only need to memorize some properties, such as those of different compounds, molecules, and elements. If I can remember all of them, I should be able to get a really high score in chemistry.',
+          zh: '星期二我們學校放假一天，因為之後要舉辦校慶。下星期就要考試了，所以我早上待在家裡讀書。考試範圍裡還有很多我不太熟的東西。不過，化學已經變成我最拿手的科目了。化學計算的公式對我來說滿簡單的，畫圖我也很上手。現在我只需要背一些性質，例如不同化合物、分子和元素的性質。如果能把它們全部記住，我的化學應該可以考到很高的分數。',
+        },
+
+        {
+          t: 'summary',
+          n: '2',
+          titleEn: 'Basketball, then hot pot',
+          titleZh: '打完球，吃火鍋',
+          en: 'In the afternoon, I went out to play basketball with my classmates. In the evening, we went out for hot pot. I really love hot pot, and I can eat it several times a week. Recently, the weather has been getting colder, so I have been eating it more often. I have realized that my favorite kind is not the one with clear broth, where you have to add your own ingredients. Instead, I prefer hot pot with a flavorful broth, such as spicy hot pot and milk hot pot. They taste better to me because the broth already has a lot of flavor, so I don’t need any dipping sauce.',
+          zh: '下午，我和同學出去打籃球。晚上，我們去吃火鍋。我真的很愛吃火鍋，一個星期可以吃好幾次。最近天氣越來越冷，所以我吃得更頻繁了。我發現我最喜歡的並不是那種要自己加料的清湯鍋；我比較喜歡湯頭有味道的火鍋，例如麻辣鍋和牛奶鍋。我覺得它們比較好吃，因為湯頭本身就很夠味，所以我不需要再沾醬。',
+        },
+
+        {
+          t: 'summary',
+          n: '3',
+          titleEn: 'Training for the league',
+          titleZh: '為聯賽而練',
+          en: 'Besides the exams next week, our basketball league starts soon. Because of this, our coach has been training us very hard this week. We have been doing more physical training and shooting practice. Our physical training includes shuttle runs, laps around the track, and wheelbarrow walks. For shooting practice, we do partner shooting drills and three-player fast breaks. In each fast-break drill, three players attack together. One player shoots a layup, while the other two take jump shots. Our goal is to make a total of 50 baskets within three minutes. So far, though, our best is only 43, and we still haven’t reached 50. If we fail to reach the goal, we have to do push-ups or burpees based on how many baskets we are short. Sometimes, when we are not shooting well, we only make around 20 baskets. That means a lot of burpees, which is absolutely exhausting! We repeat this drill four or five times in each practice, so it is very tiring. At the end of each practice, we play a five-on-five game between the junior high school team and the senior high school team.',
+          zh: '除了下星期的考試，我們的籃球聯賽也快要開始了。因此，教練這個星期把我們操得很兇。我們做了更多的體能訓練和投籃練習。體能訓練包括折返跑、跑操場，還有推車走。投籃練習的部分，我們會做兩人一組的投籃，以及三人快攻。每一次快攻練習都是三個人一起進攻：一個人上籃，另外兩個人跳投。我們的目標是在三分鐘內總共投進五十球。不過到目前為止，我們最好的成績只有四十三球，還沒達到五十。如果沒有達標，就要依照差幾球來做伏地挺身或波比跳。有時候手感不好，我們只投進二十球左右。那就代表要做一大堆波比跳，真的累到不行！這個項目每次練習要重複四到五次，所以非常累。每次練習的最後，國中隊和高中隊還會打一場五對五的比賽。',
+        },
+
+        {
+          t: 'summary',
+          n: '4',
+          titleEn: 'Hopes for next week',
+          titleZh: '對下星期的期待',
+          en: 'Even so, I think all this training will help us perform better in the league. I hope our team can play more consistently next week. I recently hurt my lower back, although I don’t know how, and it hurts a lot whenever I lean forward during lunch break. I have already seen a doctor, and I hope my back will get better by next week. Most of all, I want our team to play really well and get a good result in the league!',
+          zh: '即使如此，我認為這些訓練會讓我們在聯賽中表現得更好。我希望我們隊下星期可以打得更穩定。我最近傷到了下背，雖然不知道是怎麼弄的，而且每次午休往前趴的時候都很痛。我已經去看過醫生了，希望下星期之前背可以好起來。最重要的是，我希望我們隊能好好發揮，在聯賽中拿到好成績！',
+        },
+
+        {
+          t: 'mcq',
+          en: 'Did you get it?',
+          zh: '你讀懂了嗎？',
+          hintEn: 'Eight questions on the revised journal. If the Chinese is showing, hide it first with the 中文 switch. A wrong answer fades and the question stays open, so try again.',
+          hintZh: '關於修改後日誌的八個問題。如果中文是開著的，先用「中文」按鈕把它藏起來。答錯的選項會變淡，題目仍然開著，可以再試一次。',
+          items: [
+            {
+              q: 'Why did the school have a day off on Tuesday?',
+              qZh: '學校星期二為什麼放假？',
+              options: [
+                'Because the exams had just finished',
+                'Because of the school anniversary celebration that is coming later',
+                'Because the basketball league started that day',
+              ],
+              answer: 1,
+            },
+            {
+              q: 'Which subject has become the easiest for the writer?',
+              qZh: '對作者來說，哪一科變成最拿手的科目？',
+              options: ['Chemistry', 'English', 'Physical education'],
+              answer: 0,
+            },
+            {
+              q: 'What does he still need to do for chemistry?',
+              qZh: '化學這一科，他還需要做什麼？',
+              options: [
+                'Learn how to draw diagrams',
+                'Practice the calculation formulas',
+                'Memorize some properties',
+              ],
+              answer: 2,
+            },
+            {
+              q: 'Why has he been eating hot pot more often recently?',
+              qZh: '他最近為什麼更常吃火鍋？',
+              options: [
+                'The weather has been getting colder',
+                'A new restaurant opened near his school',
+                'His coach told the team to eat more',
+              ],
+              answer: 0,
+            },
+            {
+              q: 'Why does he prefer hot pot with a flavorful broth?',
+              qZh: '他為什麼比較喜歡湯頭有味道的火鍋？',
+              options: [
+                'It is cheaper than clear broth',
+                'The broth already has a lot of flavor, so he needs no dipping sauce',
+                'He can add more of his own ingredients',
+              ],
+              answer: 1,
+            },
+            {
+              q: 'In the fast-break drill, what do the three players do?',
+              qZh: '在快攻練習裡，三個球員分別做什麼？',
+              options: [
+                'All three shoot three-pointers',
+                'Two defend while one attacks',
+                'One shoots a layup, and the other two take jump shots',
+              ],
+              answer: 2,
+            },
+            {
+              q: 'What happens if the team does not make 50 baskets?',
+              qZh: '如果球隊沒有投進五十球，會怎麼樣？',
+              options: [
+                'They do push-ups or burpees, depending on how many baskets they are short',
+                'They run around the track for three minutes',
+                'They have to stop practice for the day',
+              ],
+              answer: 0,
+            },
+            {
+              q: 'The goal is 50 baskets. The team’s best so far is 43. How many baskets were they short?',
+              qZh: '目標是五十球，球隊目前最好的成績是四十三球。他們差了幾球？',
+              options: ['Forty-three', 'Seven', 'Fifty'],
+              answer: 1,
+              why: {
+                en: '“Short” is the gap between what you needed and what you got: 50 minus 43. You can say “We were seven baskets short” or “We fell seven short of the goal.” It works for money and time too: “I am ten dollars short.”',
+                zh: 'short 指的是「需要的」和「實際做到的」之間的差距：50 減 43。你可以說「We were seven baskets short」或「We fell seven short of the goal」。錢和時間也可以這樣用：「I am ten dollars short.」（我還差十塊錢。）',
+              },
+            },
+          ],
+        },
+
+        // ------------------------------------------------------------ C
+        {
+          t: 'part',
+          id: 's3-c',
+          n: 'C',
+          en: 'Good → better',
+          zh: '從不錯到更好',
+        },
+
+        {
+          t: 'lead',
+          en: 'These nine sentences were not wrong. A reader understands every one of them. The revised version is clearer, shorter, or uses a more exact word, so read the reason under each pair.',
+          zh: '這九個句子本來並沒有錯，讀者每一句都看得懂。修改後的版本只是更清楚、更簡短，或用了更精確的字，所以請讀每一組下面的原因。',
+        },
+
+        {
+          t: 'contrast',
+          en: 'Your sentence, and the revision',
+          zh: '你的句子，和修改後的句子',
+          hintEn: 'On the left, your sentence. On the right, the revised one. Both sides have a speaker button. Say the right-hand one out loud.',
+          hintZh: '左邊是你的句子，右邊是修改後的句子。兩邊都有喇叭按鈕可以聽。右邊那一句，請大聲唸出來。',
+          coldEn: 'You wrote',
+          coldZh: '你原本寫的',
+          warmEn: 'Revised',
+          warmZh: '修改後',
+          items: [
+            {
+              caseEn: 'Keep the detail next to its noun',
+              caseZh: '讓補充說明緊跟著它的名詞',
+              cold: { en: 'There are still many things that I am not very familiar with for the exams.', zh: '為了考試，還有很多我不太熟的東西。' },
+              warm: { en: 'There are still many things on the exams that I am not very familiar with.', zh: '考試範圍裡還有很多我不太熟的東西。' },
+              whyEn: '“For the exams” was a long way from “things”, the word it describes. Put the two together and the sentence reads in one go.',
+              whyZh: 'for the exams 離它要說明的 things 太遠了。把兩者放在一起，句子就能一口氣讀完。',
+            },
+            {
+              caseEn: 'Knowing it, or being good at it',
+              caseZh: '「知道」和「拿手」不一樣',
+              cold: { en: 'The formulas for chemistry calculations are quite easy for me, and I am also pretty familiar with drawing diagrams.', zh: '化學計算的公式對我來說滿簡單的，而我也對畫圖相當熟悉。' },
+              warm: { en: 'The formulas for chemistry calculations are quite easy, and I am also comfortable drawing diagrams.', zh: '化學計算的公式滿簡單的，畫圖我也很上手。' },
+              whyEn: '“Familiar with” means you have seen something and know it. For a skill you can do without trouble, English says “comfortable” or “good at”. It was also the second “familiar” in three sentences.',
+              whyZh: 'familiar with 是「看過、認識」某樣東西。如果是「做起來不費力」的技能，英文會說 comfortable 或 good at。而且這已經是三句話裡的第二個 familiar 了。',
+            },
+            {
+              caseEn: 'What has properties',
+              caseZh: '有「性質」的是什麼',
+              cold: { en: 'Now, I only need to memorize some properties, such as the properties of different chemical formulas, molecules, and elements.', zh: '現在我只需要背一些性質，例如不同化學式、分子和元素的性質。' },
+              warm: { en: 'Now, I only need to memorize some properties, such as those of different compounds, molecules, and elements.', zh: '現在我只需要背一些性質，例如不同化合物、分子和元素的性質。' },
+              whyEn: '“Those of” saves you from writing “properties” twice. And a formula is only how a substance is written down. The substance itself, a compound, is the thing that has properties.',
+              whyZh: 'those of 讓你不必把 properties 寫兩次。另外，化學式（formula）只是一種物質的「寫法」；真正有性質的，是物質本身，也就是化合物（compound）。',
+            },
+            {
+              caseEn: 'Dinner time is the evening',
+              caseZh: '晚餐時間是 evening',
+              cold: { en: 'At night, we went to eat hot pot.', zh: '夜裡，我們去吃火鍋。' },
+              warm: { en: 'In the evening, we went out for hot pot.', zh: '晚上，我們去吃火鍋。' },
+              whyEn: '“At night” is late, when people are in bed. Dinner happens “in the evening”. And “go out for” plus a food is the usual way to say it: go out for hot pot, go out for noodles.',
+              whyZh: 'at night 指的是很晚、大家都上床的時候。吃晚餐的時間是 in the evening。另外，「go out for + 食物」是最常見的說法：go out for hot pot、go out for noodles。',
+            },
+            {
+              caseEn: 'Say it directly',
+              caseZh: '直接說出來',
+              cold: { en: 'I think I am someone who really loves eating hot pot because I can eat it many times every week.', zh: '我想我是一個真的很愛吃火鍋的人，因為我每個星期可以吃很多次。' },
+              warm: { en: 'I really love hot pot, and I can eat it several times a week.', zh: '我真的很愛吃火鍋，一個星期可以吃好幾次。' },
+              whyEn: '“I think I am someone who” uses six words and says nothing new. You know what you love. Also, eating it often is not the reason you love it. It is the result, so “and” fits better than “because”.',
+              whyZh: 'I think I am someone who 用了六個字，卻沒有說出任何新東西——你愛什麼，你自己很清楚。另外，「常常吃」並不是你愛它的原因，而是結果，所以用 and 比 because 合適。',
+            },
+            {
+              caseEn: 'A league starts',
+              caseZh: '聯賽是「開始」',
+              cold: { en: 'Besides the exams next week, our basketball league is also coming soon.', zh: '除了下星期的考試，我們的籃球聯賽也快要來了。' },
+              warm: { en: 'Besides the exams next week, our basketball league starts soon.', zh: '除了下星期的考試，我們的籃球聯賽也快要開始了。' },
+              whyEn: 'A single day can be “coming”: an exam, a birthday, a holiday. A league is a whole season of games, so it “starts”. And “besides” already means “also”, so you only need one of them.',
+              whyZh: '單一的一天可以說 coming：考試、生日、假日。聯賽是一整季的比賽，所以要用 starts。另外，besides 本身就有「也、此外」的意思，兩個只需要留一個。',
+            },
+            {
+              caseEn: 'A list in one shape',
+              caseZh: '清單裡的項目，形式要一致',
+              cold: { en: 'Our physical training includes shuttle runs, running around the track, and wheelbarrow walks.', zh: '我們的體能訓練包括折返跑、繞著操場跑，還有推車走。' },
+              warm: { en: 'Our physical training includes shuttle runs, laps around the track, and wheelbarrow walks.', zh: '我們的體能訓練包括折返跑、跑操場，還有推車走。' },
+              whyEn: 'The first and third items are nouns: runs, walks. The middle one was an -ing form. Make all three the same shape and the list is easier to read: runs, laps, walks.',
+              whyZh: '第一項和第三項都是名詞：runs、walks，中間那一項卻是 -ing 形式。把三項改成同一種形式，清單就好讀多了：runs、laps、walks。',
+            },
+            {
+              caseEn: 'A record is already the best',
+              caseZh: 'record 本身就是「最好的」',
+              cold: { en: 'However, our best record so far is only 43 baskets, and we still haven’t reached 50.', zh: '然而，我們目前最好的紀錄只有四十三球，還沒達到五十。' },
+              warm: { en: 'So far, though, our best is only 43, and we still haven’t reached 50.', zh: '不過到目前為止，我們最好的成績只有四十三球，還沒達到五十。' },
+              whyEn: 'A record is the best result, so “best record” says it twice. Choose one: “our record” or “our best”. “Though” in the middle is one of the swaps for “However” from last time.',
+              whyZh: 'record 指的就是最好的成績，所以 best record 等於說了兩次。選一個就好：our record 或 our best。句中的 though，是上次學過、可以代替 However 的說法之一。',
+            },
+            {
+              caseEn: '“So many” wants an ending',
+              caseZh: 'so many 需要一個結尾',
+              cold: { en: 'That means we have to do so many burpees, which is absolutely exhausting!', zh: '那表示我們必須做這麼多波比跳，真的累到不行！' },
+              warm: { en: 'That means a lot of burpees, which is absolutely exhausting!', zh: '那就代表要做一大堆波比跳，真的累到不行！' },
+              whyEn: 'From last time: “so” waits for “that” and a result. On its own, “so many burpees” leaves the reader waiting. Either finish it, as in “so many burpees that we can hardly stand up”, or simply say “a lot of”.',
+              whyZh: '上次學過：so 後面會等著 that 和一個結果。單獨寫 so many burpees，讀者會覺得話沒說完。要嘛把它說完，例如「so many burpees that we can hardly stand up」，要嘛直接說 a lot of。',
+            },
+          ],
+        },
+
+        // ------------------------------------------------------------ D
+        {
+          t: 'part',
+          id: 's3-d',
+          n: 'D',
+          en: 'Sixteen collocations',
+          zh: '十六個搭配詞',
+        },
+
+        {
+          t: 'lead',
+          en: 'All sixteen are in your journal. Six of them are about training, and those are the ones you will need when someone asks you about your team.',
+          zh: '這十六個都出自你的日誌。其中六個和訓練有關，別人問起你的球隊時，你最用得上的就是它們。',
+        },
+
+        {
+          t: 'phrases',
+          en: 'Exams',
+          zh: '考試',
+          items: [
+            {
+              en: 'have a day off',
+              zh: '放一天假',
+              eg: 'On Tuesday, our school had a day off.',
+              egZh: '星期二我們學校放假一天。',
+            },
+            {
+              en: 'be familiar with',
+              zh: '熟悉',
+              eg: 'There are still many things that I am not very familiar with.',
+              egZh: '還有很多東西我不太熟。',
+            },
+            {
+              en: 'memorize the properties',
+              zh: '背性質',
+              eg: 'I only need to memorize the properties of some elements.',
+              egZh: '我只需要背一些元素的性質。',
+            },
+            {
+              en: 'get a high score',
+              zh: '拿高分',
+              eg: 'I should be able to get a really high score in chemistry.',
+              egZh: '我的化學應該可以考到很高的分數。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'Hot pot',
+          zh: '火鍋',
+          items: [
+            {
+              en: 'go out for hot pot',
+              zh: '出去吃火鍋',
+              eg: 'In the evening, we went out for hot pot.',
+              egZh: '晚上，我們去吃火鍋。',
+            },
+            {
+              en: 'a flavorful broth',
+              zh: '有味道的湯頭',
+              eg: 'I prefer hot pot with a flavorful broth.',
+              egZh: '我比較喜歡湯頭有味道的火鍋。',
+            },
+            {
+              en: 'dipping sauce',
+              zh: '沾醬',
+              eg: 'The broth has a lot of flavor, so I don’t need any dipping sauce.',
+              egZh: '湯頭本身很夠味，所以我不需要沾醬。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'Training',
+          zh: '訓練',
+          items: [
+            {
+              en: 'train someone hard',
+              zh: '嚴格訓練某人',
+              eg: 'Our coach has been training us very hard this week.',
+              egZh: '教練這個星期把我們操得很兇。',
+            },
+            {
+              en: 'shuttle runs',
+              zh: '折返跑',
+              eg: 'Our physical training includes shuttle runs and laps around the track.',
+              egZh: '我們的體能訓練包括折返跑和跑操場。',
+            },
+            {
+              en: 'a fast break',
+              zh: '快攻',
+              eg: 'In each fast-break drill, three players attack together.',
+              egZh: '每一次快攻練習，都是三個人一起進攻。',
+            },
+            {
+              en: 'take a jump shot',
+              zh: '跳投',
+              eg: 'One player shoots a layup, while the other two take jump shots.',
+              egZh: '一個人上籃，另外兩個人跳投。',
+            },
+            {
+              en: 'reach the goal',
+              zh: '達成目標',
+              eg: 'If we fail to reach the goal, we have to do burpees.',
+              egZh: '如果沒有達標，我們就要做波比跳。',
+            },
+            {
+              en: 'be seven baskets short',
+              zh: '差七球',
+              eg: 'Our best is 43, so we are still seven baskets short.',
+              egZh: '我們最好的成績是四十三球，所以還差七球。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'Your back',
+          zh: '你的背',
+          items: [
+            {
+              en: 'hurt my lower back',
+              zh: '傷到下背',
+              eg: 'I recently hurt my lower back.',
+              egZh: '我最近傷到了下背。',
+            },
+            {
+              en: 'see a doctor',
+              zh: '看醫生',
+              eg: 'I have already seen a doctor.',
+              egZh: '我已經去看過醫生了。',
+            },
+            {
+              en: 'get better',
+              zh: '好轉、康復',
+              eg: 'I hope my back will get better by next week.',
+              egZh: '希望下星期之前，我的背可以好起來。',
+            },
+          ],
+        },
+
+        {
+          t: 'match',
+          en: 'Put the halves together',
+          zh: '把兩半接起來',
+          hintEn: 'Tap a beginning on the left, then its ending on the right. A wrong pair shakes and lets go — try another.',
+          hintZh: '先點左邊的開頭，再點右邊對應的結尾。配錯會晃一下然後放開，再試別的就好。',
+          pairs: [
+            { a: 'have a day', b: 'off' },
+            { a: 'get a high', b: 'score' },
+            { a: 'go out for hot', b: 'pot' },
+            { a: 'add dipping', b: 'sauce' },
+            { a: 'take a jump', b: 'shot' },
+            { a: 'fail to reach the', b: 'goal' },
+            { a: 'hurt my lower', b: 'back' },
+            { a: 'go and see a', b: 'doctor' },
+          ],
+        },
+
+        {
+          t: 'gap',
+          en: 'Choose the piece that fits',
+          zh: '選出放得進去的那一個',
+          hintEn: 'Eight sentences, one blank each. The reason appears when you get it right.',
+          hintZh: '八個句子，每句一個空格。答對之後，原因就會出現。',
+          items: [
+            {
+              text: 'Recently, the weather has been ___ colder.',
+              textZh: '最近天氣越來越冷。',
+              options: ['got', 'getting', 'get'],
+              answer: 1,
+              why: {
+                en: '“Has been” + -ing: it started a while ago and it is still happening.',
+                zh: 'has been + -ing：前一陣子開始，到現在還在持續。',
+              },
+            },
+            {
+              text: 'I have been eating hot pot more often ___ the weather got colder.',
+              textZh: '自從天氣變冷之後，我就更常吃火鍋了。',
+              options: ['since', 'for', 'during'],
+              answer: 0,
+              why: {
+                en: '“Since” marks the starting point: since the weather got colder, since Monday. “For” takes a length of time: for two weeks.',
+                zh: 'since 標示的是「起點」：since the weather got colder、since Monday。for 後面接的是「一段時間」：for two weeks。',
+              },
+            },
+            {
+              text: 'One player shoots a layup, while ___ two take jump shots.',
+              textZh: '一個人上籃，另外兩個人跳投。',
+              options: ['another', 'others', 'the other'],
+              answer: 2,
+              why: {
+                en: 'There are exactly three players. After one, the two who are left are “the other two”. You wrote this one correctly yourself.',
+                zh: '總共剛好三個人。講完其中一個之後，剩下的兩個就是 the other two。這一句是你自己寫對的。',
+              },
+            },
+            {
+              text: 'Our goal is to make 50 baskets ___ three minutes.',
+              textZh: '我們的目標是在三分鐘內投進五十球。',
+              options: ['until', 'within', 'since'],
+              answer: 1,
+              why: {
+                en: '“Within” means inside a time limit: within three minutes, within a week.',
+                zh: 'within 表示「在時間限制之內」：within three minutes、within a week。',
+              },
+            },
+            {
+              text: 'We only made 43, so we were seven baskets ___.',
+              textZh: '我們只投進四十三球，所以差了七球。',
+              options: ['short', 'less', 'few'],
+              answer: 0,
+              why: {
+                en: '“Short” is the word for the gap below a target: seven baskets short, ten dollars short, two players short.',
+                zh: 'short 用來表示「離目標還差多少」：seven baskets short、ten dollars short、two players short。',
+              },
+            },
+            {
+              text: 'I am not very familiar ___ this chapter yet.',
+              textZh: '我對這一章還不太熟。',
+              options: ['to', 'about', 'with'],
+              answer: 2,
+              why: {
+                en: 'The preposition is always “with”: familiar with the rules, familiar with the formula.',
+                zh: '介系詞一定是 with：familiar with the rules、familiar with the formula。',
+              },
+            },
+            {
+              text: 'I have already ___ a doctor about my back.',
+              textZh: '我已經為了背的事去看過醫生了。',
+              options: ['watched', 'seen', 'looked'],
+              answer: 1,
+              why: {
+                en: 'You “see a doctor”. “Watch” is for something that moves in front of you, such as a game. “Look” needs “at”.',
+                zh: '看醫生是 see a doctor。watch 用在「看著會動的東西」，例如比賽；look 後面則要加 at。',
+              },
+            },
+            {
+              text: 'I hope my back will get better ___ next week.',
+              textZh: '希望下星期之前，我的背可以好起來。',
+              options: ['until', 'in', 'by'],
+              answer: 2,
+              why: {
+                en: '“By next week” means not later than next week. “Until next week” would mean it keeps getting better and then stops.',
+                zh: 'by next week 是「最晚到下星期」。until next week 的意思則變成「一直好轉到下星期，然後就停了」。',
+              },
+            },
+          ],
+        },
+
+        // ------------------------------------------------------------ E
+        {
+          t: 'part',
+          id: 's3-e',
+          n: 'E',
+          en: 'Two words you lean on',
+          zh: '兩個你太常依賴的小字',
+        },
+
+        {
+          t: 'lead',
+          en: 'Your journal used “I think” five times and “also” six times. Neither is wrong. They are the words that come out first, so they come out every time. The revised version uses each of them once. Last time the word was “However”, and it worked: you went from four to three. This time the target is one.',
+          zh: '你的日誌用了五次 I think、六次 also。兩個都沒有錯，只是它們是最先冒出來的字，所以每次都是它們。修改後的版本各只用了一次。上次要注意的是 However，而且有效果：你從四次降到了三次。這次的目標是一次。',
+        },
+
+        {
+          t: 'note',
+          en: 'The easiest fix: say nothing',
+          zh: '最簡單的改法：什麼都不加',
+          bodyEn: 'Most of the time you can simply delete “I think”. “I think chemistry has become the easiest subject for me” already has “for me” in it, so the reader knows it is your opinion: “Chemistry has become the easiest subject for me.” Keep “I think” for the one place where you are guessing about something you cannot know yet. In your journal that is the future: “I think all this training will help us perform better in the league.”',
+          bodyZh: '大多數時候，你可以直接把 I think 刪掉。「I think chemistry has become the easiest subject for me」裡已經有 for me，讀者知道這是你的看法：「Chemistry has become the easiest subject for me.」把 I think 留給唯一一個「你在猜測還不知道的事」的地方。在你的日誌裡，那就是關於未來的那一句：「I think all this training will help us perform better in the league.」',
+        },
+
+        {
+          t: 'phrases',
+          en: 'Instead of “I think”',
+          zh: '代替 I think',
+          items: [
+            {
+              en: 'For me,',
+              zh: '對我來說，',
+              eg: 'For me, chemistry has become the easiest subject.',
+              egZh: '對我來說，化學已經變成最拿手的科目。',
+            },
+            {
+              en: 'In my opinion,',
+              zh: '依我看，',
+              eg: 'In my opinion, hot pot with a flavorful broth tastes better.',
+              egZh: '依我看，湯頭有味道的火鍋比較好吃。',
+            },
+            {
+              en: 'I believe',
+              zh: '我相信',
+              eg: 'I believe all this training will help us in the league.',
+              egZh: '我相信這些訓練會在聯賽中幫上我們。',
+            },
+            {
+              en: 'It seems that',
+              zh: '看起來、似乎',
+              eg: 'It seems that fifty baskets is harder than it sounds.',
+              egZh: '看來五十球比聽起來難得多。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'Instead of “also”',
+          zh: '代替 also',
+          items: [
+            {
+              en: 'as well',
+              zh: '也（放在句尾）',
+              eg: 'At the end of practice, we play a five-on-five game as well.',
+              egZh: '練習的最後，我們也會打一場五對五。',
+            },
+            {
+              en: 'too',
+              zh: '也（放在句尾，比較口語）',
+              eg: 'The formulas are easy, and the diagrams are easy too.',
+              egZh: '公式很簡單，畫圖也很簡單。',
+            },
+            {
+              en: 'In addition,',
+              zh: '此外，（放在句首，比較正式）',
+              eg: 'In addition, our basketball league starts soon.',
+              egZh: '此外，我們的籃球聯賽也快要開始了。',
+            },
+          ],
+        },
+
+        {
+          t: 'gap',
+          en: 'Where does it go?',
+          zh: '它要放在哪裡？',
+          hintEn: 'All of these mean “also”. They do not all sit in the same place. Look at where the blank is.',
+          hintZh: '這些字的意思都是「也」，但是能放的位置不一樣。注意空格在句子的哪裡。',
+          items: [
+            {
+              text: 'I ___ hope our team can get a good result.',
+              textZh: '我也希望我們隊能拿到好成績。',
+              options: ['too', 'also', 'as well'],
+              answer: 1,
+              why: {
+                en: 'Between the subject and the verb, only “also” fits. “Too” and “as well” go at the end.',
+                zh: '主詞和動詞之間，只能放 also。too 和 as well 要放在句尾。',
+              },
+            },
+            {
+              text: 'At the end of practice, we play a five-on-five game ___.',
+              textZh: '練習的最後，我們也會打一場五對五。',
+              options: ['as well', 'also', 'in addition'],
+              answer: 0,
+              why: {
+                en: 'At the very end of a sentence, use “as well” or “too”.',
+                zh: '在句子的最後面，用 as well 或 too。',
+              },
+            },
+            {
+              text: '___, our basketball league starts soon.',
+              textZh: '此外，我們的籃球聯賽也快要開始了。',
+              options: ['Too', 'As well', 'In addition'],
+              answer: 2,
+              why: {
+                en: 'Only “In addition” can open a sentence, followed by a comma. It is the most formal of the three.',
+                zh: '只有 In addition 可以放在句首，後面加逗號。它是三個裡面最正式的。',
+              },
+            },
+            {
+              text: 'Chemistry is easy for me, and math is easy ___.',
+              textZh: '化學對我來說很簡單，數學也很簡單。',
+              options: ['also', 'too', 'in addition'],
+              answer: 1,
+              why: {
+                en: 'At the end of a short, relaxed sentence, “too” sounds the most natural.',
+                zh: '在簡短、輕鬆的句子結尾，用 too 聽起來最自然。',
+              },
+            },
+          ],
+        },
+
+        // ------------------------------------------------------------ F
+        {
+          t: 'part',
+          id: 's3-f',
+          n: 'F',
+          en: 'Talk about it',
+          zh: '說說看',
+        },
+
+        {
+          t: 'steps',
+          en: 'The fast-break drill, in four facts',
+          zh: '快攻練習的四個重點',
+          hintEn: 'This is why a reader can follow your drill: who, what, the goal, and what it costs to miss. The first topic below asks you to explain another one the same way.',
+          hintZh: '讀者之所以看得懂你的訓練項目，是因為你交代了：誰、做什麼、目標，以及沒達標的代價。下面的第一個題目，就是請你用同樣的方式說明另一個項目。',
+          items: [
+            {
+              titleEn: 'Who',
+              titleZh: '誰',
+              en: 'Three players attack together.',
+              zh: '三個人一起進攻。',
+            },
+            {
+              titleEn: 'What',
+              titleZh: '做什麼',
+              en: 'One player shoots a layup, while the other two take jump shots.',
+              zh: '一個人上籃，另外兩個人跳投。',
+            },
+            {
+              titleEn: 'The goal',
+              titleZh: '目標',
+              en: 'Our goal is to make a total of 50 baskets within three minutes.',
+              zh: '我們的目標是在三分鐘內總共投進五十球。',
+            },
+            {
+              titleEn: 'The price',
+              titleZh: '代價',
+              en: 'If we fail to reach the goal, we have to do push-ups or burpees.',
+              zh: '如果沒有達標，就要做伏地挺身或波比跳。',
+            },
+          ],
+        },
+
+        {
+          t: 'discuss',
+          en: 'Five follow-up questions',
+          zh: '五個延伸問題',
+          items: [
+            {
+              en: 'Chemistry has become your easiest subject. What changed, and which subject is still the hardest?',
+              zh: '化學變成了你最拿手的科目。是什麼改變了？哪一科現在還是最難的？',
+              starters: [
+                { en: 'It became easier when I…', zh: '當我……之後，它就變簡單了。' },
+                { en: 'I am comfortable with…, but I am not familiar with…', zh: '我對……很上手，但對……還不熟。' },
+                { en: 'The hardest subject for me is still…', zh: '對我來說，最難的科目還是……' },
+              ],
+            },
+            {
+              en: 'Describe your perfect hot pot. Which broth, and what goes into it first?',
+              zh: '描述你心目中最完美的火鍋：什麼湯頭？最先下鍋的是什麼？',
+              starters: [
+                { en: 'I would start with a… broth.', zh: '我會先選……的湯頭。' },
+                { en: 'The first thing I put in is…', zh: '我最先放進去的是……' },
+                { en: 'It has so much flavor that…', zh: '它的味道濃到……' },
+              ],
+            },
+            {
+              en: 'Explain another drill your team does, so that someone who has never played could follow it.',
+              zh: '說明你們隊的另一個訓練項目，讓從來沒打過球的人也聽得懂。',
+              starters: [
+                { en: 'In this drill, … players…', zh: '在這個項目裡，……個人……' },
+                { en: 'One player…, while the others…', zh: '一個人……，其他人則……' },
+                { en: 'The goal is to… within…', zh: '目標是在……之內……' },
+              ],
+            },
+            {
+              en: 'Your best is 43 baskets in three minutes. What would the team have to change to reach 50?',
+              zh: '你們最好的成績是三分鐘四十三球。球隊要改變什麼，才有可能達到五十球？',
+              starters: [
+                { en: 'We are still seven baskets short because…', zh: '我們還差七球，因為……' },
+                { en: 'We would have to…', zh: '我們必須……' },
+                { en: 'If we played more consistently, we could…', zh: '如果我們表現得更穩定，就可以……' },
+              ],
+            },
+            {
+              en: 'Next week you have exams, league games and a sore back. How will you manage all three?',
+              zh: '下星期你有考試、有聯賽，背還在痛。這三件事你打算怎麼兼顧？',
+              starters: [
+                { en: 'First, I will…', zh: '首先，我會……' },
+                { en: 'I have been… , so I should be able to…', zh: '我最近一直在……，所以應該可以……' },
+                { en: 'If my back still hurts, I will…', zh: '如果背還是痛，我會……' },
+              ],
+            },
+          ],
+        },
+
+        {
+          t: 'task',
+          en: 'Explain it so a stranger could do it',
+          zh: '說明到連陌生人都做得出來',
+          instructionEn: 'Choose one topic. Write six to eight sentences, or say them out loud for about one minute. Two rules: use “I think” no more than once, and give at least two numbers. Use at least three phrases from the tick-list.',
+          instructionZh: '選一個題目，寫六到八句話，或是開口說大約一分鐘。兩條規則：I think 最多只能用一次，而且至少要出現兩個數字。至少用上「目標片語」裡的三個。',
+          prompts: [
+            {
+              en: 'Another drill your team does: who does what, the goal, and what happens if you miss it.',
+              zh: '你們隊的另一個訓練項目：誰做什麼、目標是什麼、沒達標會怎樣。',
+            },
+            {
+              en: 'How to eat hot pot your way, step by step, for someone who has never tried it.',
+              zh: '用你自己的方式吃火鍋，一步一步說給從來沒吃過的人聽。',
+            },
+            {
+              en: 'How you study for a chemistry exam, from the first day to the night before.',
+              zh: '你怎麼準備化學考試：從第一天到考前一晚。',
+            },
+            {
+              en: 'What you have been doing this week to get ready for the league.',
+              zh: '為了準備聯賽，你這個星期一直在做些什麼。',
+            },
+          ],
+          checklist: [
+            { en: 'have been + -ing', zh: '一直在……' },
+            { en: 'be familiar with', zh: '熟悉' },
+            { en: 'reach the goal', zh: '達成目標' },
+            { en: 'be … short', zh: '還差……' },
+            { en: 'within three minutes', zh: '在三分鐘之內' },
+            { en: 'the other two', zh: '另外兩個' },
+            { en: 'so far', zh: '到目前為止' },
+            { en: 'even so', zh: '即使如此' },
+          ],
+          frames: [
+            {
+              en: 'In this drill, three players…',
+              zh: '在這個項目裡，三個人……',
+            },
+            {
+              en: 'Our goal is to… within…',
+              zh: '我們的目標是在……之內……',
+            },
+            {
+              en: 'So far, our best is only…, so we are still… short.',
+              zh: '到目前為止，我們最好的成績只有……，所以還差……',
+            },
+            {
+              en: 'Even so, I think all this training will…',
+              zh: '即使如此，我認為這些訓練會……',
+            },
+          ],
+        },
+
+        {
+          t: 'quote',
+          en: 'Our goal is to make a total of 50 baskets within three minutes.',
+          zh: '我們的目標是在三分鐘內總共投進五十球。',
+          by: 'the number your whole team is chasing 你們全隊都在追的那個數字',
         },
       ],
     },

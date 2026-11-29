@@ -593,6 +593,7 @@ body.mode-self .card.known .know {
 .poster .court-lines { stroke: #3a3a3c; }
 .poster .hoop { stroke: var(--accent); stroke-width: 2.5; }
 .bull { fill: var(--accent); }
+.poster .arc { stroke: var(--accent); stroke-width: 7; stroke-linecap: round; }
 .arrow { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
 
 .poster-k {
@@ -771,7 +772,9 @@ body.mode-self .score-known {
 .timeline { margin: 26px 0 34px; }
 .stops {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Four to a row, except a timeline of exactly five, which takes one row of
+     five rather than leaving the fifth stop alone on a second line. */
+  grid-template-columns: repeat(var(--stops, 4), minmax(0, 1fr));
   gap: 26px 0;
   list-style: none;
   margin: 6px 0 0;
@@ -1261,4 +1264,11 @@ button.legend-n:hover { transform: scale(1.12); }
   .shot-say { color: #111; background: #fff; border: 2px solid #111; }
   .shot-say .zh, .shot-by { color: #111; }
   .lightbox { display: none !important; }
+}
+
+/* The stopwatch has a bright arc, which the court and the target do not. On a
+   phone the scoreboard wraps under it, so it sits further into the corner and
+   quieter, where it cannot run behind a numeral. */
+@media (max-width: 899px) {
+  .poster-clock .poster-art { right: -112px; top: -96px; width: 230px; opacity: .7; }
 }
