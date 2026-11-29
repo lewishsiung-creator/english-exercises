@@ -7611,6 +7611,9 @@ a form where Lewis types a student's name and class time and gets that page.
   month as a calendar, class days in gold with their start time, a class off
   outlined in gold with 「Class off」, and the times spelled out under the
   title, e.g. 「Wednesdays 7:30~8:30pm · Saturdays 10:00~11:00am」).
+  The 16:9 picture is full-bleed navy (no cream margin, since 2026-11-30): the
+  title stacked on the left — with the times under it for 月曆 — and the dates
+  or the calendar on the right, a thin line between.
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no

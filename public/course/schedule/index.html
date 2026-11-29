@@ -18,7 +18,7 @@
 
      The picture is drawn in his slide's design — navy square, white frame,
      gold title, his logo, #職場英語教練 — square for LINE or 16:9 like the
-     slide, then shared or saved. The messages fill in the dates and stay
+     slide (full-bleed navy, title left, dates right), then shared or saved. The messages fill in the dates and stay
      editable.
 
      Nothing is stored and nothing leaves the browser. -->
@@ -545,37 +545,85 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   };
   logo.src = '../share.png?v=1';
 
-  var NAVY = '#3a4387', GOLD = '#f4b63f', CREAM = '#f5f3ee';
+  var NAVY = '#3a4387', GOLD = '#f4b63f';
   var SANS = '-apple-system, "SF Pro Display", "Helvetica Neue", Arial, "PingFang TC", sans-serif';
 
+  // Square: his slide (1080 × 1080). 16:9: full-bleed navy (1920 × 1080),
+  // the title on the left and the dates or the calendar on the right.
   function paint() {
-    var cv = $('pic'), wide = st.size === 'wide';
-    cv.width = wide ? 1920 : 1080; cv.height = 1080;
+    var cv = $('pic'), wide = st.size === 'wide', cal = st.look === 'cal';
+    var W = wide ? 1920 : 1080;
+    cv.width = W; cv.height = 1080;
     var g = cv.getContext('2d');
-    if (wide) { g.fillStyle = CREAM; g.fillRect(0, 0, 1920, 1080); }
-    g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1080);
+    g.fillStyle = NAVY; g.fillRect(0, 0, W, 1080);
     // white frame
-    g.strokeStyle = '#fff'; g.lineWidth = 3; g.strokeRect(66, 66, 948, 948);
+    g.strokeStyle = '#fff'; g.lineWidth = 3; g.strokeRect(66, 66, W - 132, 948);
+    g.textBaseline = 'alphabetic';
 
-    // title: "Class Time" big, "(November)" smaller
-    var cal = st.look === 'cal', tx = cal ? 124 : 196, ty = cal ? 186 : 256;
-    var title = $('title').value.trim(), m = /^(.*?)(\s*\(.*\))$/.exec(title);
-    g.textBaseline = 'alphabetic'; g.fillStyle = GOLD;
-    g.font = '700 66px ' + SANS;
+    var title = $('title').value.trim(), m = /^(.*?)\s*(\(.*\))$/.exec(title);
     var head = m ? m[1] : title, tail = m ? m[2] : '';
-    g.fillText(head, tx, ty);
-    if (tail) { var w = g.measureText(head).width; g.font = '700 50px ' + SANS; g.fillText(tail, tx + w, ty); }
 
-    if (cal) paintCal(g); else paintList(g);
-    paintFoot(g);
+    if (!wide) {
+      // "Class Time" big, "(November)" smaller, on one line
+      var tx = cal ? 124 : 196, ty = cal ? 186 : 256;
+      g.fillStyle = GOLD; g.font = '700 66px ' + SANS;
+      g.fillText(head, tx, ty);
+      if (tail) { var w = g.measureText(head + ' ').width; g.font = '700 50px ' + SANS; g.fillText(tail, tx + w, ty); }
+      if (cal) {
+        var ls = 34, lg = legendLine();
+        g.font = '600 ' + ls + 'px ' + SANS;
+        while (ls > 20 && g.measureText(lg).width > 832) { ls--; g.font = '600 ' + ls + 'px ' + SANS; }
+        g.fillStyle = '#fff'; g.fillText(lg, 124, 246);
+        paintCal(g, 124, 832, 318, 338, 884);
+      } else paintList(g, 196, 330, 860, 790, 60);
+    } else {
+      // left: the title, stacked; for the calendar, the times under it
+      var X = 150, CW = 610, y0 = cal ? 350 : 500;
+      g.fillStyle = GOLD;
+      fitFont(g, head, 700, 112, CW); g.fillText(head, X, y0);
+      if (tail) { fitFont(g, tail, 700, 64, CW); g.fillText(tail, X, y0 + 92); }
+      if (cal) paintLegendStack(g, X, y0 + (tail ? 200 : 120), CW);
+      // a quiet line between the two halves
+      g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(820, 170, 2, 700);
+      if (cal) paintCal(g, 870, 920, 206, 228, 884);
+      else paintList(g, 900, 170, 880, 880, 66);
+    }
+    paintFoot(g, W);
+  }
+  function fitFont(g, text, weight, size, maxW) {
+    g.font = weight + ' ' + size + 'px ' + SANS;
+    while (size > 16 && g.measureText(text).width > maxW) { size--; g.font = weight + ' ' + size + 'px ' + SANS; }
+    return size;
   }
 
-  // his slide: one line a class, "12/02  7:30~8:30pm"
-  function paintList(g) {
-    // the dates: white, the class off in gold; tighter when there are many.
-    // When the month mixes weekdays, each line says which day it is.
+  // the times by weekday: [["Wednesdays", "7:30~8:30pm"], …], or one group
+  // when every class is at the same time
+  function legendGroups() {
+    var ws = usedDays(monthDates()), plural = function (w) { return WD_EN[w] + 's'; };
+    if (!ws.length) return [];
+    var same = ws.every(function (w) { return timeText(w) === timeText(ws[0]); });
+    if (same) return [[ws.map(plural).join(' & '), timeText(ws[0])]];
+    return ws.map(function (w) { return [plural(w), timeText(w)]; });
+  }
+  // "Wednesdays 7:30~8:30pm · Saturdays 10:00~11:00am"
+  function legendLine() {
+    return legendGroups().map(function (x) { return x[0] + (legendGroups().length > 1 ? ' ' : '  ') + x[1]; }).join('  ·  ');
+  }
+  function paintLegendStack(g, x, y, maxW) {
+    var gs = legendGroups(), gap = gs.length > 3 ? 92 : 124;
+    gs.forEach(function (p, i) {
+      var yy = y + gap * i;
+      g.fillStyle = 'rgba(255,255,255,.75)'; fitFont(g, p[0], 600, gs.length > 3 ? 32 : 38, maxW); g.fillText(p[0], x, yy);
+      g.fillStyle = '#fff'; fitFont(g, p[1], 700, gs.length > 3 ? 40 : 50, maxW); g.fillText(p[1], x, yy + (gs.length > 3 ? 44 : 58));
+    });
+  }
+
+  // his slide: one line a class, "12/02  7:30~8:30pm"; the dates white, the
+  // class off in gold, tighter when there are many. When the month mixes
+  // weekdays, each line says which day it is.
+  function paintList(g, x0, top, bottom, maxW, maxSize) {
     var list = monthDates(), n = Math.max(list.length, 1), mixed = usedDays(list).length > 1;
-    var top = 330, bottom = 860, step = Math.min(92, (bottom - top) / n), size = Math.round(Math.min(60, step * 0.66));
+    var step = Math.min(maxSize * 1.5, (bottom - top) / n), size = Math.round(Math.min(maxSize, step * 0.66));
     var lines = list.map(function (d) {
       var off = isOff(d);
       return { a: mmdd(d) + (mixed ? ' (' + WD_SHORT[d.getDay()] + ')' : '') + '  ', b: off ? 'Class off' : timeText(d.getDay()), off: off };
@@ -584,46 +632,37 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     g.font = '700 ' + size + 'px ' + SANS;
     var widest = 0;
     lines.forEach(function (l) { widest = Math.max(widest, g.measureText(l.a + l.b).width); });
-    if (widest > 790) size = Math.floor(size * 790 / widest);
+    if (widest > maxW) size = Math.floor(size * maxW / widest);
+    // on 16:9, a short list sits in the middle of its half
+    var y1 = top;
+    if (x0 > 800) y1 = top + Math.max(0, (bottom - top - step * n) / 2);
     lines.forEach(function (l, i) {
-      var y = top + step * (i + 0.75);
+      var y = y1 + step * (i + 0.75);
       g.font = '700 ' + size + 'px ' + SANS;
       g.fillStyle = '#fff';
-      g.fillText(l.a, 196, y);
+      g.fillText(l.a, x0, y);
       var dx = g.measureText(l.a).width;
       g.fillStyle = l.off ? GOLD : '#fff';
-      g.fillText(l.b, 196 + dx, y);
+      g.fillText(l.b, x0 + dx, y);
     });
-    if (!list.length) { g.font = '600 40px ' + SANS; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText('—', 196, 420); }
+    if (!list.length) { g.font = '600 40px ' + SANS; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText('—', x0, top + 90); }
   }
 
   // the month as a calendar: class days in gold with the start time, the
-  // class off outlined, and the times spelled out under the title
-  function paintCal(g) {
-    var list = monthDates(), ws = usedDays(list), days = allDays();
-    var L = 124, W = 832, cw = W / 7;
-
-    // "Wednesdays 7:30~8:30pm · Saturdays 10:00~11:00am"
-    var same = ws.every(function (w) { return timeText(w) === timeText(ws[0]); });
-    var plural = function (w) { return WD_EN[w] + 's'; };
-    var legend = !ws.length ? '' : same
-      ? ws.map(plural).join(' & ') + '  ' + timeText(ws[0])
-      : ws.map(function (w) { return plural(w) + ' ' + timeText(w); }).join('  ·  ');
-    var ls = 34;
-    g.font = '600 ' + ls + 'px ' + SANS;
-    while (ls > 20 && g.measureText(legend).width > W) { ls--; g.font = '600 ' + ls + 'px ' + SANS; }
-    g.fillStyle = '#fff'; g.fillText(legend, L, 246);
+  // class off outlined
+  function paintCal(g, L, W, headY, top, bottom) {
+    var list = monthDates(), ws = usedDays(list), days = allDays(), cw = W / 7;
 
     // weekday heads, Monday first
     g.textAlign = 'center';
-    g.font = '700 24px ' + SANS;
+    g.font = '700 ' + (W > 900 ? 26 : 24) + 'px ' + SANS;
     ORDER.forEach(function (w, i) {
       g.fillStyle = ws.indexOf(w) >= 0 ? GOLD : 'rgba(255,255,255,.6)';
-      g.fillText(WD_SHORT[w].toUpperCase(), L + cw * (i + 0.5), 318);
+      g.fillText(WD_SHORT[w].toUpperCase(), L + cw * (i + 0.5), headY);
     });
 
     var lead = ORDER.indexOf(days[0].getDay()), rows = Math.ceil((lead + days.length) / 7);
-    var top = 338, rh = Math.min(104, (884 - top) / rows), pad = 5;
+    var rh = Math.min(120, (bottom - top) / rows), pad = 5;
     days.forEach(function (d, i) {
       var c = (lead + i) % 7, r = Math.floor((lead + i) / 7);
       var x = L + cw * c, y = top + rh * r, cx = x + cw / 2;
@@ -633,12 +672,12 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         if (off) { g.strokeStyle = GOLD; g.lineWidth = 3; g.stroke(); }
         else { g.fillStyle = GOLD; g.fill(); }
       }
-      var big = Math.round(Math.min(38, rh * 0.38));
+      var big = Math.round(Math.min(40, rh * 0.38));
       g.font = (on ? '800 ' : '500 ') + big + 'px ' + SANS;
       g.fillStyle = on ? (off ? GOLD : NAVY) : 'rgba(255,255,255,.55)';
       g.fillText(String(d.getDate()), cx, on ? y + rh * 0.5 : y + rh * 0.62);
       if (on) {
-        var t = tm(d.getDay()).start, sm = Math.round(Math.min(20, rh * 0.2));
+        var t = tm(d.getDay()).start, sm = Math.round(Math.min(22, rh * 0.2));
         g.font = '700 ' + sm + 'px ' + SANS;
         g.fillText(off ? 'Class off' : hm12(t) + ap(t), cx, y + rh * 0.78);
       }
@@ -651,7 +690,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
   }
 
-  function paintFoot(g) {
+  function paintFoot(g, W) {
     // his logo, bottom left over the frame; the hashtag bottom right
     if (logo.complete && logo.naturalWidth) {
       var cx = 130, cy = 950, r = 46, s = (2 * r) / (2 * logoR);
@@ -661,7 +700,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     }
     g.font = '700 50px "PingFang TC", "Heiti TC", "Noto Sans TC", ' + SANS;
     g.fillStyle = GOLD; g.textAlign = 'right';
-    g.fillText('#職場英語教練', 978, 970);
+    g.fillText('#職場英語教練', W - 102, 970);
     g.textAlign = 'left';
   }
 
