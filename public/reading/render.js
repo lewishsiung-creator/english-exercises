@@ -202,7 +202,7 @@ const BLOCKS = {
           ${(p.blanks || []).map((q) => `
             <div class="q cloze" data-n="${q.n}" data-answer="${q.answer}"${q.bank ? ` data-bank="${text(q.bank)}"` : ''}${q.need ? ` data-need="${text(q.need)}"` : ''}>
               <p class="q-n">第 ${shown(q.n)} 題</p>
-              ${options(q, 'choice-row')}
+              ${options(q, q.options.some((o) => o.length > 30) ? 'choice-list' : 'choice-row')}
             </div>`).join('')}`).join('')}
       </div>`;
   },
@@ -605,7 +605,7 @@ function markUsed(bank) {
   $$(`.q.cloze[data-bank="${bank}"]:not(.solved) .opt`).forEach((b) => {
     const at = used[b.dataset.i];
     b.classList.toggle('used', at != null);
-    if (at != null) b.dataset.no = `這個字已經用在第 ${at} 題了。`;
+    if (at != null) b.dataset.no = `這個選項已經用在第 ${at} 題了。`;
   });
 }
 

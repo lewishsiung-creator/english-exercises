@@ -36,15 +36,15 @@ const RD = {
   titleZh: '高中英文閱讀',
   title: 'Texts, Read Closely',
   intro: {
-    zh: '一次讀一篇。先試著直接讀英文，點虛線字看字義，整段卡住再點「中」。前三篇後面有寫作句型和四關單字複習；Unit 13 的三篇是學測題型練習：綜合測驗、文意選填和混合題。',
-    en: 'One text at a time. Read the English first, tap a dotted word for its meaning, and open the 中 only when a whole paragraph has stopped you. The first three texts are followed by writing patterns and a word review; the three Unit 13 texts practise exam question types.',
+    zh: '一次讀一篇。先試著直接讀英文，點虛線字看字義，整段卡住再點「中」。前三篇後面有寫作句型和四關單字複習；Unit 13 的三篇是學測題型練習：綜合測驗、文意選填和混合題；最後兩篇是 112 年學測的真題：篇章結構和閱讀測驗。',
+    en: 'One text at a time. Read the English first, tap a dotted word for its meaning, and open the 中 only when a whole paragraph has stopped you. The first three texts are followed by writing patterns and a word review; the three Unit 13 texts practise exam question types, and the last two are from the 2023 (112) GSAT: sentence insertion and reading comprehension.',
   },
   /* What a student can do after this page, and how to pace it. Shown on the
      cover as three short columns, like the word pages' plan. */
   plan: [
     { k: '讀完以後', v: '你會更會抓文章的主旨、判斷作者的立場、從上下文猜生字——這些正是學測閱讀測驗和克漏字在考的能力。' },
     { k: '每次讀多久', v: '一篇大約 30 分鐘：先讀英文、做閱讀測驗，看不懂再看中譯。最後的四關複習大約 20 分鐘。' },
-    { k: '要多久', v: '前三篇加上複習，一週內就能做完。隔幾天再回來做一次四關複習，答錯過的字會記得更牢。Unit 13 的三篇每篇約 15 分鐘。' },
+    { k: '要多久', v: '前三篇加上複習，一週內就能做完。隔幾天再回來做一次四關複習，答錯過的字會記得更牢。Unit 13 和 112 學測的每篇約 15 分鐘。' },
   ],
 
 
@@ -54,13 +54,19 @@ const RD = {
     { href: 'junior-vocab/', zh: '國中單字：教育部 2,000 字 →', en: 'The junior-high curriculum list' },
   ],
   sourceNote: {
-    zh: '前三篇文章的英文與中譯、字彙表和寫作句型來自老師提供的資料，第二篇的原文在第二段中途中斷。閱讀測驗、第三篇的選項、筆記與單字複習是本頁另外編寫的，不是原出處的題目。Unit 13 三篇的英文和題目來自老師提供的練習本；標題、中譯、答案與解說、字彙表和討論題是本頁編寫的。',
-    en: 'The English and Chinese of the first three texts, the word tables and the writing patterns come from material supplied by the teacher; the second text breaks off partway through its second paragraph. The questions, the choices for the third text, the notes and the review were written for this page. In Unit 13, the English and the questions come from a workbook supplied by the teacher; the titles, translations, answers, explanations, word lists and discussion prompts were written for this page.',
+    zh: '前三篇文章的英文與中譯、字彙表和寫作句型來自老師提供的資料，第二篇的原文在第二段中途中斷。閱讀測驗、第三篇的選項、筆記與單字複習是本頁另外編寫的，不是原出處的題目。Unit 13 三篇的英文和題目來自老師提供的練習本；標題、中譯、答案與解說、字彙表和討論題是本頁編寫的。112 學測兩篇的英文和題目來自大考中心 112 學年度學科能力測驗英文考科，答案依大考中心公布；中譯、解說、字彙表和討論題是本頁編寫的，第 44 題的地圖改以文字描述。',
+    en: 'The English and Chinese of the first three texts, the word tables and the writing patterns come from material supplied by the teacher; the second text breaks off partway through its second paragraph. The questions, the choices for the third text, the notes and the review were written for this page. In Unit 13, the English and the questions come from a workbook supplied by the teacher; the titles, translations, answers, explanations, word lists and discussion prompts were written for this page. The two 112 GSAT texts and their questions are from the CEEC’s 2023 exam paper, with its published answers; the translations, explanations, word lists and discussion prompts were written for this page, and the map in question 44 is described in words.',
   },
 
   /* A 文意選填 text's blanks all share one set of choices, named by `bank`. */
   banks: {
     mandala: ['cope', 'examining', 'positive', 'manage', 'achieving', 'noticed', 'feature', 'relaxed', 'indicate', 'focus'],
+    synesthesia: [
+      'This consistency serves as a proof that synesthesia is real.',
+      'Meanwhile, environmental influences seem to shape a person’s synesthesia.',
+      'People with synesthesia used to be accused of making their experiences up.',
+      'Some studies even show that people may all be synesthetic to some degree.',
+    ],
   },
 
   passages: [
@@ -1419,6 +1425,393 @@ const RD = {
               items: [
                 { en: 'Which of the four people do you agree with most? Why?', zh: '四個人當中，你最同意誰？為什麼？' },
                 { en: 'Is it ever right to damage nature to get cleaner energy? Give a reason.', zh: '為了更乾淨的能源而破壞自然，有可能是對的嗎？說出一個理由。' },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    // ======================================================= 112 學測 (2026-11-29)
+    /* Two question groups from the 112 學年度學科能力測驗 English paper, sent by
+       Lewis as photos of a past-paper book, with no translation or key: the
+       English and the questions are the exam's, word for word; the titles,
+       every 中譯, the explanations, the glossed words, the word lists and the
+       discussion prompts are this page's own. The answers are the published
+       ones (31 C, 32 A, 33 B, 34 D; 43 C, 44 B, 45 B, 46 C).
+
+       Blanks are keyed 11231–11234 (year + question) so they meet nothing
+       else; `show` is the exam's own number. The 篇章結構 choices are whole
+       sentences shared by all four blanks (`bank`), so they are listed one per
+       line. Question 44 is a map in the exam; its four places are described
+       in words here, and the lead says so. */
+
+    // ---------------------------------------------------- 112 學測 · 篇章結構
+    {
+      id: 'synesthesia',
+      label: '112 學測 · 篇章結構',
+      icon: '🌈',
+      en: 'Synesthesia: When the Senses Mix',
+      zh: '聯覺：當感官混在一起',
+      sub: '聽到音樂就看見顏色、讀到文字就嚐到味道——這是想像，還是真的？',
+      words: [
+        { w: 'synesthesia', pos: 'n.', zh: '聯覺；共感覺（一種感官刺激引發另一種感官的感受）' },
+        { w: 'intermix', pos: 'v.', zh: '互相混合' },
+        { w: 'sensation', pos: 'n.', zh: '感覺；知覺' },
+        { w: 'synesthetic', pos: 'adj.', zh: '有聯覺的；聯覺的' },
+        { w: 'evoke', find: 'evoked', pos: 'v.', zh: '喚起；引起' },
+        { w: 'persistently', pos: 'adv.', zh: '一貫地；持續地' },
+        { w: 'compelling', pos: 'adj.', zh: '令人信服的；有說服力的' },
+        { w: 'brain scan', find: 'brain scans', pos: 'n.', zh: '腦部掃描' },
+        { w: 'light up', pos: 'phr.', zh: '亮起來' },
+        { w: 'inherit', find: 'inherited', pos: 'v.', zh: '遺傳；繼承' },
+        { w: 'acquire', find: 'acquired', pos: 'v.', zh: '（後天）獲得；習得' },
+        { w: 'run in families', find: 'runs in families', pos: 'phr.', zh: '在家族中代代出現；家族遺傳' },
+        { w: 'identify', find: 'identified', pos: 'v.', zh: '找出；確認' },
+        { w: 'more often than not', pos: 'phr.', zh: '往往；多半' },
+        { w: 'infancy', pos: 'n.', zh: '嬰兒期' },
+      ],
+      vocab: {
+        themeEn: 'The Senses and the Brain',
+        themeZh: '感官與大腦',
+        words: [
+          { w: 'condition', pos: 'n.', zh: '（身體的）狀況；症狀', use: 'a medical condition', useZh: '一種病症', star: true },
+          { w: 'sensation', pos: 'n.', zh: '感覺；知覺', use: 'a burning sensation', useZh: '灼熱的感覺', star: true },
+          { w: 'evoke', pos: 'v.', zh: '喚起；引起', use: 'evoke memories', useZh: '喚起回憶' },
+          { w: 'compelling', pos: 'adj.', zh: '令人信服的', use: 'compelling evidence', useZh: '令人信服的證據', star: true },
+          { w: 'genetic', pos: 'adj.', zh: '基因的；遺傳的', use: 'a genetic disease', useZh: '遺傳疾病', star: true },
+          { w: 'inherit', pos: 'v.', zh: '遺傳；繼承', use: 'inherit a trait', useZh: '遺傳到一項特徵', star: true },
+          { w: 'acquire', pos: 'v.', zh: '（後天）獲得；習得', use: 'acquire a skill', useZh: '學會一項技能', star: true },
+          { w: 'identify', pos: 'v.', zh: '找出；辨認', use: 'identify the cause', useZh: '找出原因', star: true },
+          { w: 'consistency', pos: 'n.', zh: '一致性', use: 'consistency in quality', useZh: '品質一致', star: true, after: 11232 },
+          { w: 'accuse', pos: 'v.', zh: '指控；指責', use: 'accuse someone of lying', useZh: '指控某人說謊', star: true, after: 11231 },
+          { w: 'infancy', pos: 'n.', zh: '嬰兒期', use: 'in infancy', useZh: '在嬰兒時期' },
+        ],
+        phrases: [
+          { w: 'run in the family', zh: '家族遺傳；家族裡常見', eg: 'Being tall runs in my family.', star: true },
+          { w: 'light up', zh: '亮起來；（臉）發亮', eg: 'Her face lit up when she saw the gift.', star: true },
+          { w: 'more often than not', zh: '往往；多半', eg: 'More often than not, the bus is late on rainy days.', star: true },
+          { w: 'make up', zh: '編造；捏造', eg: 'He made up an excuse for missing class.', star: true, after: 11231 },
+          { w: 'associate A with B', zh: '把 A 和 B 聯想在一起', eg: 'I always associate summer with watermelon.', star: true },
+          { w: 'to some degree', zh: '在某種程度上', eg: 'I agree with you to some degree.', star: true, after: 11234 },
+        ],
+        terms: [
+          { w: 'synesthesia', zh: '聯覺；共感覺' },
+          { w: 'brain scan', zh: '腦部掃描' },
+        ],
+      },
+      parts: [
+        {
+          id: 'syn-text',
+          zh: '原文與篇章結構',
+          en: 'The text, with four missing sentences',
+          blocks: [
+            {
+              t: 'lead',
+              zh: '篇章結構：四個空格各少了一整句，四個選項共用、每句只用一次。先讀空格「後面」那一句，看它接著說什麼，再回頭找哪一句能接得上。已經用掉的句子會變灰。',
+              en: 'Four sentences are missing, and the four choices are shared. Read the sentence after each gap first, then find the one that leads into it.',
+            },
+            {
+              t: 'text',
+              paras: [
+                {
+                  en: 'Have you ever thought of “coloring” the names of the days of the week? When you listen to someone speaking, do you see a rainbow of colors? Or perhaps Mozart’s music tastes like an apple pie to you? If so, it is very likely that you have synesthesia.',
+                  zh: '你曾經想過替一週七天的名稱「上色」嗎？聽別人說話的時候，你會看見一道彩虹般的顏色嗎？或者，莫札特的音樂對你來說嚐起來像蘋果派？如果是這樣，你很可能有聯覺。',
+                },
+                {
+                  en: 'Synesthesia is a condition in which people’s senses intermix. In some cases, people with synesthesia may experience colors when they hear, read, or even think of letters and numbers. In others, words can trigger a real sensation of taste on their tongue.',
+                  zh: '聯覺是一種感官互相混合的狀況。有些人在聽到、讀到，甚至只是想到字母和數字時，會感受到顏色；另一些人則是文字會在舌頭上引發真實的味覺。',
+                },
+                {
+                  en: '__11231.__ In the early 1990s, however, scientists noticed that synesthetic colors do not change over time. When asked what color is evoked by a letter or number, synesthetic people would persistently give the same answer even if tested months or years apart. __11232.__ The most compelling support, however, comes from brain scans, which show that color processing areas in the brain light up when these people listen to certain words.',
+                  zh: '__11231.__ 然而，到了 1990 年代初期，科學家注意到聯覺的顏色不會隨時間改變。被問到某個字母或數字會喚起什麼顏色時，即使兩次測試相隔好幾個月甚至好幾年，有聯覺的人總是給出同樣的答案。__11232.__ 不過，最有說服力的證據來自腦部掃描：掃描顯示，這些人聽到某些字時，大腦裡處理顏色的區域會亮起來。',
+                  blanks: [
+                    { n: 11231, show: 31, bank: 'synesthesia', zhFill: '有聯覺的人過去常被指控是在捏造自己的感受。',
+                      need: '空格後面那一句有 however（然而），表示它和空格這一句意思相反。科學家後來發現了什麼？那之前大家怎麼看？', answer: 2,
+                      why: '後一句用 however 轉折：科學家「發現顏色不會變」，所以前面應該是相反的看法——大家以前以為這些人是編出來的。be accused of making… up ＝ 被指控捏造。' },
+                    { n: 11232, show: 32, bank: 'synesthesia', zhFill: '這種一致性證明了聯覺是真實的。',
+                      need: '空格前說他們「總是給出同樣的答案」，空格後說「最有說服力的證據（support）」。哪一句接得住「同樣的答案」，又是一種證據？', answer: 0,
+                      why: 'This consistency 指的就是前一句「隔了幾個月、幾年，答案都一樣」。它是一個證據（a proof），所以下一句才說「不過，最有說服力的證據（The most compelling support）來自腦部掃描」。' },
+                  ],
+                },
+                {
+                  en: 'Is synesthesia genetically inherited or acquired after birth? Scientists agree that synesthesia has a genetic basis, because it frequently runs in families. But an actual synesthesia gene (or genes) has not been identified yet. __11233.__ For example, the flavors people with taste-word synesthesia experience are usually childhood flavors, such as chocolate or strawberries. Also, people with color-music synesthesia more often than not have had early musical training.',
+                  zh: '聯覺是基因遺傳的，還是出生後才有的？科學家都同意聯覺有遺傳的基礎，因為它常在同一個家族裡出現。但真正的聯覺基因（一個或多個）到現在還沒有被找到。__11233.__ 例如，有「文字—味覺」聯覺的人所嚐到的味道，通常是童年的味道，像巧克力或草莓。此外，有「顏色—音樂」聯覺的人，多半從小就受過音樂訓練。',
+                  blanks: [
+                    { n: 11233, show: 33, bank: 'synesthesia', zhFill: '同時，環境的影響似乎也會塑造一個人的聯覺。',
+                      need: '空格後面是 For example，舉的例子是「童年的味道」和「從小學音樂」。這兩件事是天生的，還是後天環境給的？', answer: 1,
+                      why: '這段先問「遺傳還是後天」，前面講完遺傳，Meanwhile 轉到另一邊：環境的影響。後面的兩個例子（童年吃的東西、小時候的音樂訓練）都是環境，不是基因。' },
+                  ],
+                },
+                {
+                  en: 'Once thought to be extremely rare, synesthesia is now found to affect about one to four percent of the population. __11234.__ As is often observed, most of us tend to associate lower notes with darker colors and higher notes with brighter colors. Researchers further point out that in most people synesthesia is active only during the first months of their infancy, while this ability remains forever in certain individuals.',
+                  zh: '聯覺曾被認為極為罕見，現在則發現大約有百分之一到四的人有聯覺。__11234.__ 正如常被觀察到的，我們大多數人都傾向把較低的音和較暗的顏色聯想在一起，把較高的音和較亮的顏色聯想在一起。研究人員進一步指出，大多數人的聯覺只在出生後的頭幾個月活躍，而某些人則會一輩子保有這種能力。',
+                  blanks: [
+                    { n: 11234, show: 34, bank: 'synesthesia', zhFill: '有些研究甚至顯示，每個人在某種程度上可能都有聯覺。',
+                      need: '空格後面說「我們大多數人（most of us）」都會把低音和暗色連在一起。這是在說少數人，還是幾乎每個人？', answer: 3,
+                      why: '空格前說「約百分之一到四的人有聯覺」，空格這句再推一步：even 每個人都可能有一點。後面的 most of us 把音高和明暗連在一起、以及「大多數人在嬰兒期都有聯覺」，都在支持這一句。' },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'syn-notes',
+          zh: '讀懂題型',
+          en: 'How the questions work',
+          blocks: [
+            {
+              t: 'note',
+              zh: '篇章結構：答案常常藏在空格「後面」',
+              en: 'The clue is usually after the gap',
+              bodyZh: '這四題的線索都在空格後面：31 題靠 however（前後相反），32 題靠 support（前一句是一種證據），33 題靠 For example（後面的例子是什麼，空格就在說什麼），34 題靠 most of us（後面在說大多數人）。另外，選項開頭的字本身就是線索：This consistency 要接在講「一致」的句子後面，Meanwhile 要接在講另一面的句子後面。',
+            },
+          ],
+        },
+        {
+          id: 'syn-list',
+          zh: '字彙表',
+          en: 'Word list',
+          blocks: [{ t: 'vocab' }],
+        },
+        {
+          id: 'syn-talk',
+          zh: '想一想、說說看',
+          en: 'Talk about it',
+          blocks: [
+            {
+              t: 'talk',
+              items: [
+                { en: 'If a number had a color, what color would 7 be for you? Why?', zh: '如果數字有顏色，7 對你來說是什麼顏色？為什麼？' },
+                { en: 'Which do you think shapes a person more: their genes or their childhood? Give an example.', zh: '你覺得哪一個對一個人的影響比較大：基因還是童年？舉個例子。' },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    // ---------------------------------------------------- 112 學測 · 閱讀測驗
+    {
+      id: 'zanzibar',
+      label: '112 學測 · 閱讀測驗',
+      icon: '🏝️',
+      en: 'Zanzibar: Islands on the Spice Route',
+      zh: '桑吉巴：香料之路上的群島',
+      sub: '今天是白沙灘度假勝地，過去卻是誰掌控了它，誰就能致富的貿易重鎮。',
+      words: [
+        { w: 'situated', find: 'Situated', pos: 'adj.', zh: '位於……的' },
+        { w: 'Tanzania', pos: 'n.', zh: '坦尚尼亞（非洲東部國家）' },
+        { w: 'tropical', pos: 'adj.', zh: '熱帶的' },
+        { w: 'comprised of', pos: 'phr.', zh: '由……組成' },
+        { w: 'scattered', pos: 'adj.', zh: '分散的' },
+        { w: 'slender', pos: 'adj.', zh: '細長的' },
+        { w: 'turquoise', pos: 'adj.', zh: '藍綠色的' },
+        { w: 'unimaginable', pos: 'adj.', zh: '難以想像的' },
+        { w: 'hotspot', pos: 'n.', zh: '熱點；熱門地區' },
+        { w: 'permanent', pos: 'adj.', zh: '永久的' },
+        { w: 'settler', find: 'settlers', pos: 'n.', zh: '移居者；定居者' },
+        { w: 'mainland', pos: 'n.', zh: '大陸；本土' },
+        { w: 'Persian', pos: 'adj.', zh: '波斯的' },
+        { w: 'commerce', pos: 'n.', zh: '商業；貿易' },
+        { w: 'boom', find: 'boomed', pos: 'v.', zh: '蓬勃發展' },
+        { w: 'craze', pos: 'n.', zh: '狂熱；熱潮' },
+        { w: 'sea lane', find: 'sea lanes', pos: 'n.', zh: '海上航線' },
+        { w: 'voyage', pos: 'n.', zh: '航行；航程' },
+        { w: 'southernmost', pos: 'adj.', zh: '最南端的' },
+        { w: 'crossroads', pos: 'n.', zh: '交會處；十字路口' },
+        { w: 'dock', find: 'docked', pos: 'v.', zh: '（船）停靠' },
+        { w: 'transaction', pos: 'n.', zh: '交易' },
+        { w: 'scented', pos: 'adj.', zh: '帶有香氣的' },
+        { w: 'aroma', pos: 'n.', zh: '香味；香氣' },
+        { w: 'clove', find: 'cloves', pos: 'n.', zh: '丁香（一種香料）' },
+        { w: 'cinnamon', pos: 'n.', zh: '肉桂' },
+      ],
+      vocab: {
+        themeEn: 'Trade and Travel',
+        themeZh: '貿易與航海',
+        words: [
+          { w: 'tropical', pos: 'adj.', zh: '熱帶的', use: 'tropical fruit', useZh: '熱帶水果', star: true },
+          { w: 'destination', pos: 'n.', zh: '目的地', use: 'a popular tourist destination', useZh: '熱門的觀光景點', star: true },
+          { w: 'permanent', pos: 'adj.', zh: '永久的', use: 'a permanent job', useZh: '一份長期的工作', star: true },
+          { w: 'merchant', pos: 'n.', zh: '商人', use: 'a rich merchant', useZh: '富有的商人', star: true },
+          { w: 'settlement', pos: 'n.', zh: '聚落；定居地', use: 'an early settlement', useZh: '早期的聚落', star: true },
+          { w: 'commerce', pos: 'n.', zh: '商業；貿易', use: 'international commerce', useZh: '國際貿易', star: true },
+          { w: 'explorer', pos: 'n.', zh: '探險家', use: 'a famous explorer', useZh: '著名的探險家', star: true },
+          { w: 'voyage', pos: 'n.', zh: '航行；航程', use: 'a long sea voyage', useZh: '長途的海上航行', star: true },
+          { w: 'transaction', pos: 'n.', zh: '交易', use: 'an online transaction', useZh: '一筆網路交易', star: true },
+          { w: 'intersection', pos: 'n.', zh: '交會；十字路口', use: 'a busy intersection', useZh: '繁忙的十字路口', star: true },
+          { w: 'aroma', pos: 'n.', zh: '香味', use: 'the aroma of coffee', useZh: '咖啡的香味', star: true },
+          { w: 'archipelago', pos: 'n.', zh: '群島', use: 'the Penghu archipelago', useZh: '澎湖群島' },
+        ],
+        phrases: [
+          { w: 'be situated off', zh: '位於……外海', eg: 'Green Island is situated off the east coast of Taiwan.' },
+          { w: 'be comprised of', zh: '由……組成', eg: 'The team is comprised of five students.' },
+          { w: 'give rise to', zh: '引起；促成', eg: 'Smartphones have given rise to many new jobs.', star: true },
+          { w: 'at the crossroads of', zh: '位於……的交會處', eg: 'The old town sits at the crossroads of two rivers.' },
+          { w: 'come under the rule of', zh: '受……統治', eg: 'The island came under the rule of the Dutch in the 1600s.', star: true },
+          { w: 'leave a mark on', zh: '在……留下印記', eg: 'The trip left a mark on me.', star: true },
+          { w: 'go far beyond', zh: '遠遠超過', eg: 'Her talent goes far beyond singing.', star: true },
+        ],
+        terms: [
+          { w: 'the Spice Route', zh: '香料之路（連接歐洲與遠東的海上貿易航線）' },
+          { w: 'the Age of Exploration', zh: '大航海時代（15–17 世紀）' },
+          { w: 'Vasco da Gama', zh: '達伽馬（葡萄牙航海家，第一位經海路到達印度的歐洲人）' },
+        ],
+      },
+      parts: [
+        {
+          id: 'zan-text',
+          zh: '原文',
+          en: 'The text',
+          blocks: [
+            {
+              t: 'lead',
+              zh: '閱讀測驗：先看一眼下面四題在問什麼，再讀文章。讀到年代和人名時，記下「誰、什麼時候、做了什麼」。',
+              en: 'Glance at the four questions first, then read. Note who did what, and when.',
+            },
+            {
+              t: 'text',
+              paras: [
+                {
+                  en: 'Situated off the coast of Tanzania and washed by the warm, clean waters of the Indian Ocean, Zanzibar is a tropical archipelago comprised of several scattered islands. This popular beach destination is now famous for its white sand beaches, slender palms, and turquoise seas. But few people know that in the past, control of Zanzibar meant access to unimaginable wealth.',
+                  zh: '桑吉巴位於坦尚尼亞外海，受印度洋溫暖清澈的海水沖刷，是由幾座分散的島嶼組成的熱帶群島。這個熱門的海灘度假勝地，如今以白沙灘、細長的棕櫚樹和藍綠色的海水聞名。但很少人知道，過去誰掌控了桑吉巴，就等於握有難以想像的財富。',
+                },
+                {
+                  en: 'From ancient times, Zanzibar has been a trading hotspot, thanks to its location on the trade route between Arabia and Africa. Traders from Asia had already visited the islands 900 years before the arrival of its first permanent settlers from the African mainland (around 1000 AD). In the 8th century, Persian merchants built settlements here, which grew over the next four centuries into their trading posts. Between the 12th and 15th centuries, trade increased between Arabia, Persia, and Zanzibar, bringing the archipelago both wealth and power.',
+                  zh: '從古代開始，桑吉巴就因為位在阿拉伯和非洲之間的貿易路線上，成為貿易熱點。第一批來自非洲大陸的永久居民在西元 1000 年左右抵達，而早在那之前的 900 年，亞洲的商人就已經來過這些島嶼。西元 8 世紀，波斯商人在這裡建立聚落，之後四百年間，這些聚落發展成他們的貿易站。12 到 15 世紀之間，阿拉伯、波斯和桑吉巴之間的貿易增加，為這片群島帶來財富與權力。',
+                },
+                {
+                  en: 'During the Age of Exploration, commerce in Zanzibar quickly boomed, largely due to the rise of the spice trade. At the close of the 15th century, Europeans’ craze for spices gave rise to the Spice Route, a network of sea lanes joining Europe with the Far East, where most spices came from. In 1498, Portuguese explorer Vasco da Gama made the first sea voyage to India, via the southernmost tip of Africa. In 1499, he arrived at Zanzibar, an archipelago sitting at the crossroads of the Spice Route. The islands soon attracted traders from different lands. Hundreds of ships sailing the Spice Route docked here, bringing spices and goods for transaction, and Zanzibar became one of the biggest trading centers in the world.',
+                  zh: '大航海時代，桑吉巴的商業迅速蓬勃發展，主要是因為香料貿易興起。15 世紀末，歐洲人對香料的狂熱催生了「香料之路」：一個把歐洲和遠東連在一起的海上航線網絡，而大部分的香料就來自遠東。1498 年，葡萄牙探險家達伽馬經由非洲最南端，完成了第一趟前往印度的海上航行。1499 年，他抵達桑吉巴，一個位在香料之路交會處的群島。這些島嶼很快就吸引了來自各地的商人。數百艘航行在香料之路上的船隻在這裡停靠，帶來香料和貨物進行交易，桑吉巴也成為世界上最大的貿易中心之一。',
+                },
+                {
+                  en: 'Since the 16th century, Zanzibar has come under the rule of the Portuguese, the Arabians, and then the British, each leaving a mark on the place. The paths of various religions also crossed here: Muslims have lived peacefully with Christians and Buddhists on the islands for centuries. The unique cultural intersections, scented with the aroma of cloves, vanilla, and cinnamon floating in the air, give these jewels on the Indian Ocean an amazing charm that goes far beyond tropical beach fun.',
+                  zh: '從 16 世紀起，桑吉巴先後受到葡萄牙人、阿拉伯人，再來是英國人的統治，每一方都在這裡留下了印記。各種宗教的道路也在這裡交會：幾百年來，穆斯林和基督徒、佛教徒在島上和平共處。獨特的文化交會，加上空氣中飄散的丁香、香草和肉桂的香氣，讓這些印度洋上的寶石擁有一種遠遠超越熱帶海灘樂趣的迷人魅力。',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'zan-quiz',
+          zh: '閱讀測驗',
+          en: 'Questions 43–46',
+          blocks: [
+            {
+              t: 'lead',
+              zh: '題號是本頁的 1–4，對應考卷的第 43–46 題。第 44 題在考卷上是一張世界地圖，標了 A–D 四個位置，這裡改用文字描述那四個位置。',
+              en: 'Questions 1–4 here are 43–46 in the exam. Question 44 is a world map in the exam; its four marked places are described in words here.',
+            },
+            {
+              t: 'mcq',
+              items: [
+                {
+                  en: 'Which of the following is true about the earliest traders in Zanzibar?',
+                  zh: '（第 43 題）關於桑吉巴最早的商人，下列何者正確？',
+                  options: [
+                    'The earliest traders arrived around 900 AD.',
+                    'Most of the earliest merchants came from Africa.',
+                    'Asian merchants arrived centuries before the African settlers.',
+                    'Traders from Persia settled down permanently around 1000 AD.',
+                  ],
+                  answer: 2,
+                  no: {
+                    0: '900 不是年份，是「900 年之前」：非洲居民約西元 1000 年到，亞洲商人比他們早 900 年，所以是西元 100 年左右。',
+                    1: '最早來的是亞洲（Asia）的商人，非洲大陸的人是之後才來定居的。',
+                    3: '約西元 1000 年來永久定居的是「非洲大陸」的人；波斯商人是 8 世紀來建聚落的。',
+                  },
+                  why: '亞洲商人比約西元 1000 年到的非洲定居者早了 900 年，900 年就是好幾個世紀（centuries）。這題考的是讀數字：900 years before 指「早 900 年」，不是「西元 900 年」。',
+                  ev: ['Traders from Asia had already visited the islands 900 years before the arrival of its first permanent settlers from the African mainland (around 1000 AD).'],
+                },
+                {
+                  en: 'According to the passage, where is Zanzibar most likely located on the map?',
+                  zh: '（第 44 題）根據本文，桑吉巴最可能位在地圖上的哪個位置？',
+                  options: [
+                    'A: between Europe and Africa, where the Mediterranean meets the Atlantic',
+                    'B: off the east coast of Africa, in the Indian Ocean',
+                    'C: off the southern tip of India',
+                    'D: at the southern end of Madagascar, near the bottom of Africa',
+                  ],
+                  answer: 1,
+                  no: {
+                    0: 'A 在大西洋，文章說桑吉巴在印度洋（the Indian Ocean）。',
+                    2: 'C 在印度旁邊。文章說它在坦尚尼亞外海，坦尚尼亞在非洲。',
+                    3: 'D 在馬達加斯加南端。坦尚尼亞在非洲東岸，比那裡北邊得多。',
+                  },
+                  why: '第一句就說了：off the coast of Tanzania（坦尚尼亞外海），而且在 the Indian Ocean（印度洋）。坦尚尼亞在非洲東岸，所以是非洲東邊海上的 B。這種地圖題要找的是文中的「地名＋方位」。',
+                  ev: ['Situated off the coast of Tanzania and washed by the warm, clean waters of the Indian Ocean'],
+                },
+                {
+                  en: 'Which of the following can be inferred from the passage about Zanzibar?',
+                  zh: '（第 45 題）從本文可以推論出關於桑吉巴的哪一件事？',
+                  options: [
+                    'For centuries, Zanzibar has been a heaven for beach lovers.',
+                    'Cloves, vanilla, and cinnamon are common spices in Zanzibar.',
+                    'Besides spices, Zanzibar is well known for a great variety of jewelry.',
+                    'Vasco da Gama was Zanzibar’s first foreign ruler during the Age of Exploration.',
+                  ],
+                  answer: 1,
+                  no: {
+                    0: '文章說它「現在（now）」以海灘聞名；幾百年來它出名的是貿易。',
+                    2: 'jewels 是比喻：these jewels on the Indian Ocean 指這些島本身像寶石，不是說那裡有很多珠寶。',
+                    3: '達伽馬是探險家，1499 年只是「抵達」桑吉巴。統治從 16 世紀才開始，文中也沒說他統治過。',
+                  },
+                  why: '最後一段說空氣中飄著丁香、香草和肉桂的香味，可以推論這些是島上常見的香料。推論題的答案不會一字不差寫在文中，但一定找得到支持它的句子。',
+                  ev: ['scented with the aroma of cloves, vanilla, and cinnamon floating in the air'],
+                },
+                {
+                  en: 'Which set of words is used in the passage to refer to Zanzibar?',
+                  zh: '（第 46 題）文中用哪一組字來指稱桑吉巴？',
+                  options: [
+                    'islands, settlements, posts, crossroads',
+                    'islands, posts, jewels, destination',
+                    'archipelago, islands, jewels, destination',
+                    'archipelago, settlements, paths, islands',
+                  ],
+                  answer: 2,
+                  no: {
+                    0: 'settlements 和 posts 是波斯商人建的聚落和貿易站，是島上的東西，不是桑吉巴本身；crossroads 說的是它「位在」香料之路的交會處。',
+                    1: 'posts（貿易站）是波斯人建的，不是指桑吉巴。',
+                    3: 'settlements 是聚落，paths 是宗教的「道路」，都不是指桑吉巴。',
+                  },
+                  why: '四個都在指桑吉巴：a tropical archipelago、This popular beach destination、The islands soon attracted traders、these jewels on the Indian Ocean。指涉題要一個一個代回去：把字換成「桑吉巴」，句子還通，就是指它。',
+                  ev: ['Zanzibar is a tropical archipelago', 'This popular beach destination', 'The islands soon attracted traders', 'these jewels on the Indian Ocean'],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'zan-notes',
+          zh: '讀懂題型',
+          en: 'How the questions work',
+          blocks: [
+            {
+              t: 'note',
+              zh: '閱讀測驗：一篇四題，常是四種題型',
+              en: 'Four questions, four kinds',
+              bodyZh: '43 題是細節題（小心數字：900 years before 不是 900 AD），44 題是地圖／位置題（找地名和方位），45 題是推論題（答案沒有直接寫，但有一句話支持它），46 題是指涉題（把每個字代回句子裡，看是不是在說同一個東西）。文中的比喻也要留意：jewels 在這裡是「寶石般的島嶼」，不是珠寶。',
+            },
+          ],
+        },
+        {
+          id: 'zan-list',
+          zh: '字彙表',
+          en: 'Word list',
+          blocks: [{ t: 'vocab' }],
+        },
+        {
+          id: 'zan-talk',
+          zh: '想一想、說說看',
+          en: 'Talk about it',
+          blocks: [
+            {
+              t: 'talk',
+              items: [
+                { en: 'Taiwan was also once a busy trading stop. What other places can you name that grew rich from trade?', zh: '台灣過去也是熱鬧的貿易據點。你還知道哪些因為貿易而致富的地方？' },
+                { en: 'Would you rather visit Zanzibar for its beaches or for its history? Why?', zh: '去桑吉巴，你比較想看海灘還是歷史？為什麼？' },
               ],
             },
           ],
