@@ -7607,6 +7607,10 @@ a form where Lewis types a student's name and class time and gets that page.
   swipe wheels (時段 早上/中午/下午/晚上 · 點 · 分 in 5-minute steps), one time
   per weekday, so a Saturday class can be in the morning. When a month mixes
   days, the picture adds (Wed)/(Sat) to each line and shrinks to fit the frame.
+  The picture has two styles, 清單 (his slide: one line a class) and 月曆 (the
+  month as a calendar, class days in gold with their start time, a class off
+  outlined in gold with 「Class off」, and the times spelled out under the
+  title, e.g. 「Wednesdays 7:30~8:30pm · Saturdays 10:00~11:00am」).
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no
