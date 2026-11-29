@@ -7641,6 +7641,15 @@ a form where Lewis types a student's name and class time and gets that page.
   月曆 gives the day a soft white box with a gold tick in place of the time.
   The start-of-month note's 「See you on …」 now names the next class still to
   come.
+  停課原因 (2026-11-30): under the calendar, each class off gets reason chips —
+  不寫原因, 第 5 週 (the default for the fifth of a weekday), 國定假日, 連假,
+  農曆新年, 老師出差, 老師請假, 颱風, 其他 (「Because of …」 in his own English
+  words) — with the reminder's sentence shown under them. The reason writes
+  the day-before reminder (e.g. 「Because of the long weekend, we'll take one
+  day off tomorrow (12/30).」), goes in brackets in the start-of-month note
+  (「no class on 12/30 (long weekend)」), sits small in gold after 「Class off」
+  on the 清單 picture, and on the 月曆 picture as a gold line under the times
+  (「12/30 Class off · Long weekend」). Remembered with the dates (`why`).
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no

@@ -198,6 +198,18 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
 .tick { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 600 14px var(--font-zh); color: var(--ink-soft); cursor: pointer; }
 .tick input { width: 18px; height: 18px; margin: 0; accent-color: var(--navy); }
 
+/* the reason for each class off */
+#why-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.why { padding: 12px 0; border-top: 1px dashed var(--line); }
+.why:first-of-type { border-top: 0; padding-top: 4px; }
+.why-d { display: flex; align-items: center; gap: 8px; font: 700 15px var(--font-ui); color: #8a5a14; margin-bottom: 8px; }
+.why-d::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: #fff8eb; border: 1.5px dashed #dda54a; }
+.why .chip { min-height: 34px; padding: 5px 11px; font-size: 13.5px; }
+.why .chip[aria-pressed="true"] { background: #8a5a14; border-color: #8a5a14; }
+.why-other { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.why-other span { font: 600 15px var(--font-ui); color: var(--ink-soft); flex: none; }
+.why-ex { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-faint); font-style: italic; }
+
 /* computer: controls left, the picture kept in view on the right,
    messages under the controls */
 .layout { grid-template-areas: "ctl pic" "msg pic"; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); }
@@ -262,6 +274,11 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       </div>
       <p class="cal-sum" id="cal-sum"></p>
       <p class="done-sum" id="done-sum" hidden></p>
+
+      <div id="why-box" hidden>
+        <span class="lab">停課原因<span class="hint">會寫進 LINE 訊息和圖片</span></span>
+        <div id="why-list"></div>
+      </div>
     </section>
 
     <section class="panel">
@@ -354,7 +371,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     times: { 1: { start: 19 * 60 + 30, len: 60 } },   // one time per weekday
     def: { start: 19 * 60 + 30, len: 60 },            // for a weekday not set yet
     editW: 1, lastWs: [1],
-    size: 'square', look: 'list', showDone: true, titleEdited: false, m1Edited: false, m2Edited: false
+    size: 'square', look: 'list', showDone: true, why: {}, titleEdited: false, m1Edited: false, m2Edited: false
   };
 
   // the month to start on: this one in its first week, otherwise the next
@@ -392,6 +409,43 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   }
   // the fifth of a weekday is off when it came from 快速選; a day he tapped on
   // the calendar is a class until he says otherwise
+  // why a class is off: the chip, the reminder's sentence (tomorrow = D),
+  // the words in the start-of-month note, and the words on the picture
+  var WHY = [
+    ['none',    '不寫原因', null,                                                     '',                     ''],
+    ['fifth',   '第 5 週',  function (d, D) { return 'Since there are 5 ' + WD_EN[d.getDay()] + 's this month, we’ll take one day off tomorrow (' + D + ').'; }, '', ''],
+    ['holiday', '國定假日', function (d, D) { return 'Tomorrow (' + D + ') is a national holiday, so we’ll take one day off.'; }, 'national holiday', 'Holiday'],
+    ['long',    '連假',     function (d, D) { return 'Because of the long weekend, we’ll take one day off tomorrow (' + D + ').'; }, 'long weekend', 'Long weekend'],
+    ['lny',     '農曆新年', function (d, D) { return 'Because of the Lunar New Year holiday, we’ll take one day off tomorrow (' + D + ').'; }, 'Lunar New Year', 'Lunar New Year'],
+    ['trip',    '老師出差', function (d, D) { return 'Since I’ll be away on a business trip, we’ll take one day off tomorrow (' + D + ').'; }, 'I’ll be away on a business trip', 'Teacher away'],
+    ['leave',   '老師請假', function (d, D) { return 'Since I need to take a day off, we won’t have class tomorrow (' + D + ').'; }, 'I’m taking a day off', 'Teacher away'],
+    ['typhoon', '颱風',     function (d, D) { return 'Because of the typhoon, we’ll take one day off tomorrow (' + D + '). Please stay safe!'; }, 'typhoon', 'Typhoon'],
+    ['other',   '其他',     null,                                                     '',                     '']
+  ];
+  function whyRow(id) { return WHY.filter(function (w) { return w[0] === id; })[0] || WHY[0]; }
+  // the reason for a class off: what he chose, or 「第 5 週」 for the fifth
+  // of a weekday
+  function whyOf(d) {
+    var w = st.why[key(d)];
+    if (w && w.r) return w;
+    return { r: Math.ceil(d.getDate() / 7) === 5 ? 'fifth' : 'none', t: '' };
+  }
+  // 「其他」: "Because of <his words>"
+  function otherText(w) { return (w.t || '').trim().replace(/[.。]+$/, ''); }
+  function whySentence(d) {
+    var w = whyOf(d), row = whyRow(w.r), D = md(d);
+    if (w.r === 'other' && otherText(w)) return 'Because of ' + otherText(w) + ', we’ll take one day off tomorrow (' + D + ').';
+    if (row[2]) return row[2](d, D);
+    return 'We’ll take one day off tomorrow (' + D + ').';
+  }
+  function whyWords(d) { var w = whyOf(d); return w.r === 'other' ? otherText(w) : whyRow(w.r)[3]; }
+  function whyShort(d) {
+    var w = whyOf(d);
+    if (w.r !== 'other') return whyRow(w.r)[4];
+    var t = otherText(w);
+    return t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
+  }
+
   // a class is finished once its end time has passed
   function isDone(d) {
     if (!st.picked[key(d)] || isOff(d)) return false;
@@ -429,7 +483,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   var SAVE = 'course-schedule-v1';
   function store() {
     try {
-      localStorage.setItem(SAVE, JSON.stringify({ picked: st.picked, off: st.off, times: st.times, def: st.def,
+      localStorage.setItem(SAVE, JSON.stringify({ picked: st.picked, off: st.off, why: st.why, times: st.times, def: st.def,
         lastWs: st.lastWs, look: st.look, size: st.size, showDone: st.showDone }));
     } catch (e) {}
   }
@@ -442,6 +496,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       var keep = function (k) { var p = k.split('-'); return +p[0] * 12 + (+p[1] - 1) >= cut; };
       Object.keys(o.picked || {}).forEach(function (k) { if (keep(k)) st.picked[k] = true; });
       Object.keys(o.off || {}).forEach(function (k) { if (keep(k)) st.off[k] = o.off[k]; });
+      Object.keys(o.why || {}).forEach(function (k) { if (keep(k)) st.why[k] = o.why[k]; });
       if (o.times) st.times = o.times;
       if (o.def) st.def = o.def;
       if (o.lastWs && o.lastWs.length) st.lastWs = o.lastWs;
@@ -696,7 +751,11 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         var lg = legendLine();
         fitFont(g, lg, 600, 32, 832);
         g.fillStyle = 'rgba(255,255,255,.88)'; g.fillText(lg, 124, 244);
-        paintCal(g, 124, 832, 318, 338, 884);
+        // and the classes off with a reason, small, in gold
+        var notes = offNotes().join('   ·   ');
+        if (notes) { fitFont(g, notes, 600, 24, 832); g.fillStyle = GOLD; g.fillText(notes, 124, 284); }
+        // the calendar moves down a little to make room for that line
+        if (notes) paintCal(g, 124, 832, 342, 360, 888); else paintCal(g, 124, 832, 318, 338, 884);
       } else paintList(g, 196, 300, 880, 790, 60);
     } else {
       // left: the title, stacked; for the calendar, the times under it
@@ -733,12 +792,21 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     var gs = legendGroups();
     return gs.map(function (x) { return x[0] + (gs.length > 1 ? ' ' : '  ') + x[1]; }).join('  ·  ');
   }
+  // 「12/30 Class off · Holiday」 for each class off that has a reason
+  function offNotes() {
+    return monthDates().filter(isOff).filter(function (d) { return whyShort(d); })
+      .map(function (d) { return md(d) + ' Class off · ' + whyShort(d); });
+  }
   function paintLegendStack(g, x, y, maxW) {
     var gs = legendGroups(), many = gs.length > 3, gap = many ? 92 : 124;
     gs.forEach(function (p, i) {
       var yy = y + gap * i;
       g.fillStyle = 'rgba(255,255,255,.62)'; fitFont(g, p[0], 600, many ? 30 : 36, maxW); g.fillText(p[0], x, yy);
       g.fillStyle = '#fff'; fitFont(g, p[1], 700, many ? 40 : 50, maxW); g.fillText(p[1], x, yy + (many ? 44 : 58));
+    });
+    var ny = y + gap * gs.length;
+    offNotes().slice(0, 3).forEach(function (t, i) {
+      g.fillStyle = GOLD; fitFont(g, t, 600, 30, maxW); g.fillText(t, x, ny + 42 * i);
     });
   }
 
@@ -751,14 +819,18 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     var rows = list.map(function (d) {
       var off = isOff(d);
       return { d: mmdd(d), w: WD_SHORT[d.getDay()], t: off ? 'Class off' : timeText(d.getDay()), off: off,
-               done: st.showDone && isDone(d) };
+               why: off ? whyShort(d) : '', done: st.showDone && isDone(d) };
     });
     var anyDone = rows.some(function (r) { return r.done; });
     function cols(S) {
       var c = { S: S, ws: Math.round(S * 0.62) };
       g.font = '700 ' + S + 'px ' + SANS;
       c.dw = Math.max.apply(null, rows.map(function (r) { return g.measureText(r.d).width; }).concat([0]));
-      c.tw = Math.max.apply(null, rows.map(function (r) { return g.measureText(r.t).width; }).concat([0]));
+      c.tw = Math.max.apply(null, rows.map(function (r) {
+        g.font = '700 ' + S + 'px ' + SANS; var x = g.measureText(r.t).width;
+        if (r.why) { g.font = '600 ' + c.ws + 'px ' + SANS; x += S * 0.3 + g.measureText(r.why).width; }
+        return x;
+      }).concat([0]));
       g.font = '600 ' + c.ws + 'px ' + SANS;
       c.ww = mixed ? Math.max.apply(null, rows.map(function (r) { return g.measureText(r.w).width; })) : 0;
       c.xw = x0 + c.dw + S * 0.34;
@@ -777,6 +849,11 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       if (mixed) { g.font = '600 ' + c.ws + 'px ' + SANS; g.fillStyle = r.done ? 'rgba(255,255,255,.3)' : 'rgba(255,255,255,.6)'; g.fillText(r.w, c.xw, y); }
       g.font = (r.off ? '700 ' : '600 ') + c.S + 'px ' + SANS; g.fillStyle = r.off ? GOLD : ink; g.fillText(r.t, c.xt, y);
       if (r.done) tick(g, c.xt + g.measureText(r.t).width + c.S * 0.32, y - c.S * 0.04, c.S * 0.62, GOLD);
+      // the reason, smaller, after 「Class off」
+      if (r.why) {
+        var rx = c.xt + g.measureText(r.t).width + c.S * 0.3;
+        g.font = '600 ' + c.ws + 'px ' + SANS; g.fillStyle = 'rgba(244,182,63,.8)'; g.fillText(r.why, rx, y);
+      }
     });
     if (!list.length) { g.font = '600 40px ' + SANS; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText('—', x0, top + 90); }
   }
@@ -873,31 +950,68 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     var a = ym(), offs = list.filter(isOff);
     var first = list.filter(function (d) { return !isOff(d) && !isDone(d); })[0];
     var txt = 'Hi everyone,\n\nHere’s our class schedule for ' + MONTHS[a[1]] + ' 🙂\n';
-    if (offs.length) txt += 'Please note there’s no class on ' + offs.map(md).join(' and ') + '.\n';
+    // 「12/30 (national holiday)」
+    if (offs.length) txt += 'Please note there’s no class on ' + offs.map(function (d) {
+      var w = whyWords(d); return md(d) + (w ? ' (' + w + ')' : '');
+    }).join(' and ') + '.\n';
     if (first) txt += '\nSee you on ' + WD_EN[first.getDay()] + ' (' + md(first) + ')!';
     return txt.replace(/\s+$/, '');
   }
   // his note from the day before a class off, with the dates filled in
   function writeM2(off, list) {
     if (!off) return '';
-    var nx = nextClass(off, list), wd = WD_EN[off.getDay()];
-    var fifth = Math.ceil(off.getDate() / 7) === 5 && usedDays(list).length === 1;
-    var why = fifth ? 'Since there are 5 ' + wd + 's this month, we’ll take one day off tomorrow (' + md(off) + ').'
-                    : 'We’ll take one day off tomorrow (' + md(off) + ').';
+    var nx = nextClass(off, list), why = whySentence(off);
     return 'Hi everyone,\n\n' + why + '\n\n' +
       (nx ? 'Look forward to talking to you all next ' + WD_EN[nx.getDay()] + ' (' + md(nx) + ').\n\n' : '') +
       'Have a nice evening. 🙂';
   }
 
   // the dates or times changed: messages are written again
+  function drawWhy(list) {
+    var offs = list.filter(isOff), box = $('why-list');
+    $('why-box').hidden = !offs.length;
+    box.textContent = '';
+    offs.forEach(function (d) {
+      var k = key(d), w = whyOf(d);
+      var item = document.createElement('div'); item.className = 'why';
+      var h = document.createElement('div'); h.className = 'why-d'; h.textContent = mmdd(d) + '（' + WD[d.getDay()] + '）停課';
+      item.appendChild(h);
+      var chips = document.createElement('div'); chips.className = 'row-chips';
+      WHY.forEach(function (row) {
+        chips.appendChild(chip(row[1], w.r === row[0], function () {
+          st.why[k] = { r: row[0], t: (st.why[k] && st.why[k].t) || '' };
+          changed(true);
+          if (row[0] === 'other') { var i = $('why-in-' + k); if (i) i.focus(); }
+        }));
+      });
+      item.appendChild(chips);
+      if (w.r === 'other') {
+        var o = document.createElement('div'); o.className = 'why-other';
+        var lb = document.createElement('span'); lb.textContent = 'Because of';
+        var inp = document.createElement('input'); inp.id = 'why-in-' + k; inp.value = w.t || '';
+        inp.placeholder = 'the company event'; inp.setAttribute('aria-label', '停課原因（英文）');
+        // typing only redraws the picture and the messages, so the box keeps focus
+        inp.oninput = function () { st.why[k] = { r: 'other', t: inp.value }; st.m1Edited = st.m2Edited = false; render(true, true); };
+        o.appendChild(lb); o.appendChild(inp); item.appendChild(o);
+      }
+      // the sentence the reminder will use
+      var ex = document.createElement('p'); ex.className = 'why-ex'; ex.textContent = whySentence(d);
+      ex.id = 'why-ex-' + k;
+      item.appendChild(ex);
+      box.appendChild(item);
+    });
+  }
+
   function changed(keepWheels) { st.m1Edited = st.m2Edited = false; render(keepWheels); }
 
-  function render(keepWheels) {
+  function render(keepWheels, keepWhy) {
     var a = ym(), list = monthDates(), offs = list.filter(isOff);
     if (list.length) st.lastWs = usedDays(list);
     if (!st.titleEdited) $('title').value = 'Class Time (' + MONTHS[a[1]] + ' ' + a[0] + ')';
     drawDays();
     drawCal(list);
+    if (!keepWhy) drawWhy(list);
+    else list.filter(isOff).forEach(function (d) { var e = $('why-ex-' + key(d)); if (e) e.textContent = whySentence(d); });
     $('show-done-wrap').hidden = !list.some(isDone);
     drawTime(list);
     if (!keepWheels) syncWheels();
