@@ -7599,8 +7599,7 @@ a form where Lewis types a student's name and class time and gets that page.
   start-of-month note to go with the picture, and his day-before note — 「Since
   there are 5 Mondays this month, we'll take one day off tomorrow (11/30). Look
   forward to talking to you all next Monday (12/7). Have a nice evening. 🙂」 —
-  with the next class found even when it falls in the next month. Nothing is
-  stored. Linked from 學員清單's header.
+  with the next class found even when it falls in the next month. Linked from 學員清單's header.
   Since 2026-11-30 the dates are picked on a month calendar, so one class can
   mix days (e.g. three Wednesdays and two Saturdays); 「快速選」 fills every
   Monday etc. and only then applies the fifth-is-off rule. The time is set on
@@ -7622,6 +7621,17 @@ a form where Lewis types a student's name and class time and gets that page.
   「7:30pm」, fitted to the box), and the class off dashed and dimmed so it no
   longer reads as a class; the logo has a white ring, #職場英語教練 is 38px;
   the title carries the year — 「Class Time (December 2026)」.
+  UX pass (2026-11-30): four numbered steps (上課日期 · 上課時間 · 課表圖片 ·
+  LINE 訊息); ‹ › either side of the month; the calendar alone sets each date —
+  tap 上課 → 停課 → 取消, with a legend — so the separate 上課／停課 list is
+  gone; on a phone a bar at the bottom keeps a live thumbnail (tap → the
+  picture), 分享圖片 and 複製公告, and slides away while the picture is on
+  screen; on a computer the picture panel is sticky beside the controls, sized
+  to fit the screen. The share sheet opens from a picture made in advance, so
+  iPhone counts it as part of the tap. This device remembers each month's
+  dates (two months back onward), every weekday's time and the picture style
+  in localStorage (`course-schedule-v1`) — so the day-before reminder can be
+  written weeks later — and nothing leaves the browser.
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no

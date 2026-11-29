@@ -21,7 +21,15 @@
      slide (full-bleed navy, title left, dates right), then shared or saved. The messages fill in the dates and stay
      editable.
 
-     Nothing is stored and nothing leaves the browser. -->
+     UX pass (2026-11-30): four numbered steps; the calendar alone sets
+     上課 → 停課 → 取消 (the separate 上課／停課 list is gone); on a phone a
+     bar at the bottom keeps a live thumbnail with 分享圖片 and 複製公告; on a
+     computer the picture stays in view while the left side is edited.
+
+     This device remembers the class dates of each month, the time of each
+     weekday and the picture style (localStorage only), so the day-before
+     reminder can be written weeks later from the same dates. Nothing leaves
+     the browser. -->
 <meta name="robots" content="noindex, nofollow">
 <title>團體班課表｜Lewis Biz English</title>
 <meta name="theme-color" content="#2f3c7e">
@@ -134,19 +142,6 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--navy); outl
 .wd-seg button[aria-pressed="true"] small { color: rgba(255,255,255,.8); }
 
 /* the dates of the month: tap to switch class / class off */
-.dates { display: grid; gap: 6px; }
-.date {
-  appearance: none; cursor: pointer; width: 100%;
-  display: flex; align-items: center; gap: 12px;
-  padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff;
-  font: 600 16px var(--font-ui); color: var(--ink); text-align: left;
-}
-.date .d { min-width: 4.6em; }
-.date .t { color: var(--ink-soft); font-weight: 500; }
-.date .s { margin-left: auto; font: 700 13px var(--font-zh); padding: 3px 10px; border-radius: var(--pill); background: #e7f3ec; color: #1f7a4d; flex: none; }
-.date.off { background: #fff8eb; border-color: #f3dcb0; }
-.date.off .t { text-decoration: line-through; color: var(--ink-faint); }
-.date.off .s { background: #fde9c4; color: #8a5a14; }
 .empty { color: var(--ink-faint); font-size: 14px; margin: 0; }
 
 .seg { display: inline-flex; background: #e9e6df; border-radius: var(--pill); padding: 3px; }
@@ -167,6 +162,62 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
 .note-s { font-size: 13px; color: var(--ink-faint); margin: 8px 0 0; }
 .msg-pick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
 .msg-pick select { width: auto; flex: 1; min-width: 160px; }
+
+/* ---------- UX pass (2026-11-30) ---------- */
+/* numbered steps */
+.panel h2::before { display: none; }
+.panel h2 i {
+  font-style: normal; flex: none; width: 24px; height: 24px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--navy); color: #fff; font: 700 13px var(--font-ui);
+}
+/* one month back / forward, either side of the month field */
+.month-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; }
+.mbtn {
+  appearance: none; cursor: pointer; height: 44px; border-radius: 12px; border: 1px solid var(--line);
+  background: #fff; color: var(--ink); font: 600 22px/1 var(--font-ui);
+}
+.mbtn:active { background: #f4f3ef; }
+/* the calendar's 停課 matches the picture: dashed */
+.cal button.off { background: #fff8eb; border: 1.5px dashed #dda54a; color: #8a5a14; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.legend .k-on { background: var(--navy); }
+.legend .k-off { background: #fff8eb; border: 1.5px dashed #dda54a; }
+.legend .k-today { width: 6px; height: 6px; border-radius: 50%; background: var(--copper); }
+.cal-sum { padding-top: 10px; border-top: 1px solid var(--line); }
+.pic-panel label { margin-top: 14px; }
+
+/* computer: controls left, the picture kept in view on the right,
+   messages under the controls */
+.layout { grid-template-areas: "ctl pic" "msg pic"; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); }
+.ctl { grid-area: ctl; } .msg { grid-area: msg; }
+.pic { grid-area: pic; grid-row: 1 / span 2; position: sticky; top: 16px; align-self: start; }
+/* the whole picture panel fits on the screen, buttons included */
+@media (min-width: 901px) { .pic canvas { width: auto; max-width: 100%; max-height: calc(100vh - 250px); margin: 0 auto; } }
+@media (max-width: 900px) {
+  .layout { grid-template-areas: "ctl" "pic" "msg"; grid-template-columns: 1fr;
+            padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+  .pic { grid-row: auto; position: static; }
+}
+
+/* phone: a bar that keeps the picture and the two things to send in reach */
+.mbar { display: none; }
+@media (max-width: 900px) {
+  .mbar {
+    display: flex; align-items: center; gap: 8px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    padding: 10px max(14px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -18px rgba(29,32,51,.35);
+    transition: transform .25s ease;
+  }
+  .mbar.away { transform: translateY(110%); }
+  .mbar .thumb { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; flex: none; line-height: 0; }
+  .mbar canvas { height: 48px; width: auto; border-radius: 6px; box-shadow: 0 2px 8px -3px rgba(29,32,51,.5); }
+  .mbar .btn { flex: 1; min-height: 46px; padding: 8px 10px; font-size: 15px; white-space: nowrap; }
+}
 </style>
 </head>
 <body>
@@ -180,22 +231,30 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
 </header>
 
 <div class="layout">
-  <div>
+  <div class="ctl">
     <section class="panel">
-      <h2>這個月的課</h2>
-      <span class="lab">月份</span>
-      <input id="month" type="month">
+      <h2><i>1</i>上課日期</h2>
+      <div class="month-row">
+        <button type="button" class="mbtn" id="m-prev" aria-label="上個月">‹</button>
+        <input id="month" type="month" aria-label="月份">
+        <button type="button" class="mbtn" id="m-next" aria-label="下個月">›</button>
+      </div>
 
-      <span class="lab">快速選<span class="hint">選整個月的每週一、每週三…</span></span>
+      <span class="lab" style="margin-top:16px">快速選<span class="hint">整個月的每週一、每週三…</span></span>
       <div class="days" id="days"></div>
 
-      <span class="lab">上課日期<span class="hint">點日期加入或取消</span></span>
+      <span class="lab">月曆<span class="hint">點一下：上課 → 停課 → 取消</span></span>
       <div class="cal" id="cal"></div>
+      <div class="legend">
+        <span><i class="k-on"></i>上課</span>
+        <span><i class="k-off"></i>停課</span>
+        <span><i class="k-today"></i>今天</span>
+      </div>
       <p class="cal-sum" id="cal-sum"></p>
     </section>
 
     <section class="panel">
-      <h2>上課時間</h2>
+      <h2><i>2</i>上課時間</h2>
       <div class="wd-seg" id="wd-seg" hidden></div>
       <div class="time-now"><b id="time-now"></b><span id="time-for"></span></div>
       <div class="wheel-heads"><span>時段</span><span>點</span><span>分</span></div>
@@ -208,20 +267,12 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       <div class="row-chips" id="lens"></div>
       <p class="note-s" id="same-wrap" hidden><button type="button" class="linkbtn" id="same">把這個時間套用到所有星期</button></p>
     </section>
-
-    <section class="panel">
-      <h2>上課／停課</h2>
-      <p class="note-s" style="margin:0 0 10px">點一下切換「上課／停課」。用「快速選」時，同一個星期幾有 5 次，第 5 次會先標成停課。</p>
-      <div class="dates" id="dates"></div>
-      <label for="title">圖片標題</label>
-      <input id="title">
-    </section>
   </div>
 
-  <div>
-    <section class="panel">
+  <div class="pic">
+    <section class="panel pic-panel" id="pic-panel">
       <div class="pic-head">
-        <h2>課表圖片</h2>
+        <h2><i>3</i>課表圖片</h2>
         <span class="seg" id="seg-style" role="group" aria-label="圖片樣式">
           <button type="button" data-v="list" aria-pressed="true">清單</button>
           <button type="button" data-v="cal" aria-pressed="false">月曆</button>
@@ -239,21 +290,32 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         <button type="button" class="btn" id="save">下載圖片</button>
       </div>
       <p class="note-s" id="share-note">在 iPhone 上按「分享圖片」，可以直接選 LINE 傳到群組。</p>
+      <label for="title">圖片標題<span class="hint">可以改；換月份時會重新寫好</span></label>
+      <input id="title">
     </section>
+  </div>
 
-    <section class="panel">
-      <h2>訊息</h2>
-      <label for="m1">月初公告<span class="hint">和課表圖片一起傳</span></label>
+  <div class="msg">
+    <section class="panel" id="msg-panel">
+      <h2><i>4</i>LINE 訊息</h2>
+      <label for="m1" style="margin-top:0">月初公告<span class="hint">和課表圖片一起傳</span></label>
       <textarea id="m1" rows="6"></textarea>
-      <div class="btns"><button type="button" class="btn" data-copy="m1">複製訊息</button></div>
+      <div class="btns"><button type="button" class="btn" data-copy="m1">複製公告</button></div>
 
       <label for="m2">停課前一天提醒</label>
       <div class="msg-pick" id="off-pick-wrap"><select id="off-pick" aria-label="哪一天停課"></select></div>
       <textarea id="m2" rows="7"></textarea>
-      <div class="btns"><button type="button" class="btn" data-copy="m2">複製訊息</button></div>
+      <div class="btns"><button type="button" class="btn" data-copy="m2">複製提醒</button></div>
       <p class="note-s">訊息可以直接修改；換月份或日期時會重新寫好。</p>
     </section>
   </div>
+</div>
+
+<!-- phone only: the picture and the two things to send, always in reach -->
+<div class="mbar" id="mbar">
+  <button type="button" class="thumb" id="thumb" aria-label="看課表圖片"><canvas id="mini" width="96" height="96"></canvas></button>
+  <button type="button" class="btn primary" id="share2">分享圖片</button>
+  <button type="button" class="btn" id="copy2">複製公告</button>
 </div>
 
 <script>
@@ -337,8 +399,37 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   }
   // fill the month with every one of these weekdays
   function fillWeekdays(ws) {
-    st.picked = {}; st.off = {};
+    clearMonth();
     allDays().forEach(function (d) { if (ws.indexOf(d.getDay()) >= 0) { st.picked[key(d)] = true; addWeekdayTime(d.getDay()); } });
+  }
+
+  // forget this month's dates (other months are kept)
+  function clearMonth() { allDays().forEach(function (d) { delete st.picked[key(d)]; delete st.off[key(d)]; }); }
+  function hasMonth() { return allDays().some(function (d) { return st.picked[key(d)]; }); }
+
+  // ---------------- remembered on this device ----------------
+  var SAVE = 'course-schedule-v1';
+  function store() {
+    try {
+      localStorage.setItem(SAVE, JSON.stringify({ picked: st.picked, off: st.off, times: st.times, def: st.def,
+        lastWs: st.lastWs, look: st.look, size: st.size }));
+    } catch (e) {}
+  }
+  function restore() {
+    try {
+      var o = JSON.parse(localStorage.getItem(SAVE) || 'null');
+      if (!o) return;
+      // keep months from two months ago onward
+      var t = new Date(), cut = t.getFullYear() * 12 + t.getMonth() - 2;
+      var keep = function (k) { var p = k.split('-'); return +p[0] * 12 + (+p[1] - 1) >= cut; };
+      Object.keys(o.picked || {}).forEach(function (k) { if (keep(k)) st.picked[k] = true; });
+      Object.keys(o.off || {}).forEach(function (k) { if (keep(k)) st.off[k] = o.off[k]; });
+      if (o.times) st.times = o.times;
+      if (o.def) st.def = o.def;
+      if (o.lastWs && o.lastWs.length) st.lastWs = o.lastWs;
+      if (o.look === 'cal' || o.look === 'list') st.look = o.look;
+      if (o.size === 'wide' || o.size === 'square') st.size = o.size;
+    } catch (e) {}
   }
 
   // ---------------- chips and calendar ----------------
@@ -360,7 +451,9 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         else { mine.forEach(function (d) { st.picked[key(d)] = true; delete st.off[key(d)]; }); addWeekdayTime(w); st.editW = w; }
         changed();
       });
-      if (n && !all) { b.classList.add('some'); b.textContent = '週' + WD[w] + ' ' + n; }
+      // the number counts classes, as the summary under the calendar does
+      var cls = mine.filter(function (d) { return st.picked[key(d)] && !isOff(d); }).length;
+      if (n && !all) { b.classList.add('some'); b.textContent = '週' + WD[w] + ' ' + cls; }
       box.appendChild(b);
     });
   }
@@ -380,9 +473,11 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       if (off) { var s = document.createElement('small'); s.textContent = '停課'; b.appendChild(s); }
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.setAttribute('aria-label', (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日（' + WD[d.getDay()] + '）' + (on ? (off ? '停課' : '上課') : ''));
+      // 上課 → 停課 → 取消
       b.onclick = function () {
-        if (on) { delete st.picked[k]; delete st.off[k]; }
-        else { st.picked[k] = true; st.off[k] = false; addWeekdayTime(d.getDay()); st.editW = d.getDay(); }
+        if (!on) { st.picked[k] = true; st.off[k] = false; addWeekdayTime(d.getDay()); st.editW = d.getDay(); }
+        else if (!off) st.off[k] = true;
+        else { delete st.picked[k]; delete st.off[k]; }
         changed();
       };
       box.appendChild(b);
@@ -390,7 +485,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     // 「週三 3 次・週六 2 次」
     var ws = usedDays(list), sum = $('cal-sum');
     sum.textContent = '';
-    if (!list.length) { sum.textContent = '還沒有選上課日期。'; return; }
+    if (!list.length) { sum.textContent = '還沒有上課日期：點月曆上的日期，或用「快速選」。'; return; }
     ws.forEach(function (w, i) {
       var c = list.filter(function (d) { return d.getDay() === w && !isOff(d); }).length;
       if (i) sum.appendChild(document.createTextNode('・'));
@@ -401,7 +496,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     if (offs) sum.appendChild(document.createTextNode('・停課 ' + offs + ' 次'));
     sum.appendChild(document.createTextNode('　'));
     var clr = document.createElement('button'); clr.type = 'button'; clr.className = 'linkbtn'; clr.textContent = '全部清除';
-    clr.onclick = function () { st.picked = {}; st.off = {}; changed(); };
+    clr.onclick = function () { clearMonth(); changed(); };
     sum.appendChild(clr);
   }
 
@@ -518,21 +613,6 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     changed();
   };
 
-  function drawDates(list) {
-    var box = $('dates'); box.textContent = '';
-    if (!list.length) { var p = document.createElement('p'); p.className = 'empty'; p.textContent = '在上面的月曆點選上課日期。'; box.appendChild(p); return; }
-    list.forEach(function (d) {
-      var off = isOff(d), b = document.createElement('button');
-      b.type = 'button'; b.className = 'date' + (off ? ' off' : '');
-      var a = document.createElement('span'); a.className = 'd'; a.textContent = mmdd(d) + '（' + WD[d.getDay()] + '）';
-      var t = document.createElement('span'); t.className = 't'; t.textContent = timeText(d.getDay());
-      var s = document.createElement('span'); s.className = 's'; s.textContent = off ? '停課' : '上課';
-      b.appendChild(a); b.appendChild(t); b.appendChild(s);
-      b.onclick = function () { st.off[key(d)] = !off; changed(); };
-      box.appendChild(b);
-    });
-  }
-
   // ---------------- the picture ----------------
   var logo = new Image(), logoR = 0.5;   // the logo's circle, as a share of the image
   logo.onload = function () {
@@ -602,6 +682,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       else paintList(g, 900, 170, 880, 860, 66);
     }
     paintFoot(g, W);
+    drawMini(); prepare();
   }
   function fitFont(g, text, weight, size, maxW) {
     g.font = weight + ' ' + size + 'px ' + SANS;
@@ -768,7 +849,6 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     drawCal(list);
     drawTime(list);
     if (!keepWheels) syncWheels();
-    drawDates(list);
     paint();
     if (!st.m1Edited) $('m1').value = writeM1(list);
     // which class off the reminder is for
@@ -779,10 +859,17 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       pick.appendChild(o);
     });
     if (was && offs.some(function (d) { return key(d) === was; })) pick.value = was;
+    else {
+      // the next class off from today
+      var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+      var up = offs.filter(function (d) { return d >= t0; })[0];
+      if (up) pick.value = key(up);
+    }
     $('off-pick-wrap').hidden = offs.length < 2;
     var chosen = offs.filter(function (d) { return key(d) === pick.value; })[0] || offs[0];
     if (!st.m2Edited) $('m2').value = offs.length ? writeM2(chosen, list) : '（這個月沒有停課，不需要提醒。）';
     grow($('m1')); grow($('m2'));
+    store();
   }
   // message boxes show the whole message
   function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
@@ -790,10 +877,19 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   window.addEventListener('resize', function () { grow($('m1')); grow($('m2')); });
 
   // a new month starts on the same weekdays as the one before
+  // (or the dates this device remembers for it)
   $('month').addEventListener('change', function () {
-    fillWeekdays(st.lastWs);
-    st.m1Edited = st.m2Edited = false; render();
+    if (!$('month').value) return;
+    if (!hasMonth()) fillWeekdays(st.lastWs);
+    st.titleEdited = false; st.m1Edited = st.m2Edited = false; render();
   });
+  function stepMonth(n) {
+    var a = ym(), d = new Date(a[0], a[1] + n, 1);
+    $('month').value = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2);
+    $('month').dispatchEvent(new Event('change'));
+  }
+  $('m-prev').onclick = function () { stepMonth(-1); };
+  $('m-next').onclick = function () { stepMonth(1); };
   $('title').addEventListener('input', function () { st.titleEdited = !!$('title').value.trim(); paint(); });
   $('m1').addEventListener('input', function () { st.m1Edited = true; });
   $('m2').addEventListener('input', function () { st.m2Edited = true; });
@@ -802,14 +898,26 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     $(p[0]).addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       st[p[1]] = b.dataset.v;
-      $(p[0]).querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      paint();
+      pressSegs();
+      paint(); store();
     });
   });
+  function pressSegs() {
+    [['seg-size', 'size'], ['seg-style', 'look']].forEach(function (p) {
+      $(p[0]).querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === st[p[1]] ? 'true' : 'false'); });
+    });
+  }
 
   // ---------------- share / save / copy ----------------
   function fileName() { var a = ym(); return 'class-time-' + a[0] + '-' + ('0' + (a[1] + 1)).slice(-2) + '.png'; }
-  function blob() { return new Promise(function (r) { $('pic').toBlob(r, 'image/png'); }); }
+  function blob() { return ready ? Promise.resolve(ready) : new Promise(function (r) { $('pic').toBlob(r, 'image/png'); }); }
+  // the finished picture, made a moment after each change, so that 分享圖片
+  // opens the share sheet straight from the tap (iPhone is strict about that)
+  var ready = null, readyT = null;
+  function prepare() {
+    ready = null; clearTimeout(readyT);
+    readyT = setTimeout(function () { $('pic').toBlob(function (b) { ready = b; }, 'image/png'); }, 250);
+  }
   function save() {
     blob().then(function (b) {
       var a = document.createElement('a');
@@ -819,8 +927,8 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     });
   }
   $('save').onclick = save;
-  $('share').onclick = function () {
-    blob().then(function (b) {
+  function share() {
+    function go(b) {
       var f = new File([b], fileName(), { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [f] })) {
         navigator.share({ files: [f] }).catch(function () {});
@@ -828,18 +936,41 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         save();
         $('share-note').textContent = '這台裝置不能直接分享，已改成下載圖片。';
       }
-    });
-  };
+    }
+    if (ready) go(ready); else blob().then(go);
+  }
+  $('share').onclick = share;
+  $('share2').onclick = share;
   document.querySelectorAll('[data-copy]').forEach(function (b) {
-    b.onclick = function () {
-      var t = $(b.dataset.copy).value, label = b.textContent;
+    b.onclick = function () { copyFrom(b.dataset.copy, b); };
+  });
+  $('copy2').onclick = function () { copyFrom('m1', $('copy2')); };
+  function copyFrom(id, b) {
+    {
+      var t = $(id).value, label = b.textContent;
       function done(ok) { b.textContent = ok ? '已複製 ✓' : '請手動複製'; setTimeout(function () { b.textContent = label; }, 1800); }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); });
       else done(false);
-    };
-  });
+    }
+  }
 
-  fillWeekdays([1]);
+  // ---------------- the phone bar ----------------
+  function drawMini() {
+    var big = $('pic'), mini = $('mini'), h = 96, w = Math.round(h * big.width / big.height);
+    mini.width = w; mini.height = h;
+    mini.getContext('2d').drawImage(big, 0, 0, w, h);
+  }
+  $('thumb').onclick = function () { $('pic-panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  // out of the way while the picture itself is on screen
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { $('mbar').classList.toggle('away', e.isIntersecting); });
+    }, { threshold: 0.35 }).observe($('pic'));
+  }
+
+  restore();
+  pressSegs();
+  if (!hasMonth()) fillWeekdays(st.lastWs);
   render();
 })();
 </script>
