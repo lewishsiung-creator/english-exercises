@@ -7601,6 +7601,12 @@ a form where Lewis types a student's name and class time and gets that page.
   forward to talking to you all next Monday (12/7). Have a nice evening. 🙂」 —
   with the next class found even when it falls in the next month. Nothing is
   stored. Linked from 學員清單's header.
+  Since 2026-11-30 the dates are picked on a month calendar, so one class can
+  mix days (e.g. three Wednesdays and two Saturdays); 「快速選」 fills every
+  Monday etc. and only then applies the fifth-is-off rule. The time is set on
+  swipe wheels (時段 早上/中午/下午/晚上 · 點 · 分 in 5-minute steps), one time
+  per weekday, so a Saturday class can be in the morning. When a month mixes
+  days, the picture adds (Wed)/(Sat) to each line and shrinks to fit the frame.
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no
