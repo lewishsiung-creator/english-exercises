@@ -124,10 +124,15 @@ body { background: var(--paper); }
     box.appendChild(p);
   }
 
+  // …/course/list/#new: forget this device's passcode and ask for one — for
+  // setting a new passcode after a reset, so an old remembered one can't
+  // quietly become the passcode again
+  var fresh = location.hash === '#new';
+  if (fresh) { forgetPass(); history.replaceState(null, '', location.pathname); }
   function load() {
     var pass = getPass();
     if (!pass) {
-      pass = (prompt('請輸入短連結密碼（和表單用的是同一組）。') || '').trim();
+      pass = (prompt(fresh ? '請設定新的密碼（至少 6 個字）。如果密碼已經設定過，請輸入那組密碼。' : '請輸入短連結密碼（和表單用的是同一組）。') || '').trim();
       if (!pass) return message('需要密碼才能看到學員清單。', false, true);
     }
     message('載入中…');
