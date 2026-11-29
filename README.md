@@ -7632,6 +7632,15 @@ a form where Lewis types a student's name and class time and gets that page.
   dates (two months back onward), every weekday's time and the picture style
   in localStorage (`course-schedule-v1`) — so the day-before reminder can be
   written weeks later — and nothing leaves the browser.
+  已完成 (2026-11-30): a class counts as finished once its end time has
+  passed (date + that weekday's start + length). The calendar shows it pale
+  navy with 「✓ 完成」 (legend: 已完成); under the summary a line lists the
+  dates — 「已完成 4 次：11/2（一）、… ・還有 1 次」. On the picture (switch
+  「圖片上標出已完成的課（✓）」, on by default, shown only when the month has a
+  finished class, remembered): 清單 dims the line and adds a drawn gold tick;
+  月曆 gives the day a soft white box with a gold tick in place of the time.
+  The start-of-month note's 「See you on …」 now names the next class still to
+  come.
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no

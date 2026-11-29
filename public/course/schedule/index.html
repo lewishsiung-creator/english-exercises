@@ -189,6 +189,15 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
 .cal-sum { padding-top: 10px; border-top: 1px solid var(--line); }
 .pic-panel label { margin-top: 14px; }
 
+/* a class already finished (its end time has passed) */
+.cal button.done { background: #c5c9e4; color: #2b3270; }
+.cal button.done small { color: #2b3270; }
+.legend .k-done { background: #c5c9e4; }
+.done-sum { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
+.done-sum b { color: var(--ink); }
+.tick { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 600 14px var(--font-zh); color: var(--ink-soft); cursor: pointer; }
+.tick input { width: 18px; height: 18px; margin: 0; accent-color: var(--navy); }
+
 /* computer: controls left, the picture kept in view on the right,
    messages under the controls */
 .layout { grid-template-areas: "ctl pic" "msg pic"; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); }
@@ -247,10 +256,12 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       <div class="cal" id="cal"></div>
       <div class="legend">
         <span><i class="k-on"></i>上課</span>
+        <span><i class="k-done"></i>已完成</span>
         <span><i class="k-off"></i>停課</span>
         <span><i class="k-today"></i>今天</span>
       </div>
       <p class="cal-sum" id="cal-sum"></p>
+      <p class="done-sum" id="done-sum" hidden></p>
     </section>
 
     <section class="panel">
@@ -284,6 +295,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
           <button type="button" data-v="wide" aria-pressed="false">16:9（簡報）</button>
         </span>
       </div>
+      <label class="tick" id="show-done-wrap" hidden><input type="checkbox" id="show-done" checked>圖片上標出已完成的課（✓）</label>
       <canvas id="pic" width="1080" height="1080" aria-label="課表圖片預覽"></canvas>
       <div class="btns">
         <button type="button" class="btn primary" id="share">分享圖片</button>
@@ -342,7 +354,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     times: { 1: { start: 19 * 60 + 30, len: 60 } },   // one time per weekday
     def: { start: 19 * 60 + 30, len: 60 },            // for a weekday not set yet
     editW: 1, lastWs: [1],
-    size: 'square', look: 'list', titleEdited: false, m1Edited: false, m2Edited: false
+    size: 'square', look: 'list', showDone: true, titleEdited: false, m1Edited: false, m2Edited: false
   };
 
   // the month to start on: this one in its first week, otherwise the next
@@ -380,6 +392,12 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   }
   // the fifth of a weekday is off when it came from 快速選; a day he tapped on
   // the calendar is a class until he says otherwise
+  // a class is finished once its end time has passed
+  function isDone(d) {
+    if (!st.picked[key(d)] || isOff(d)) return false;
+    var t = tm(d.getDay()), end = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, t.start + t.len);
+    return end <= new Date();
+  }
   function isOff(d) {
     var k = key(d);
     if (k in st.off) return st.off[k];
@@ -412,7 +430,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   function store() {
     try {
       localStorage.setItem(SAVE, JSON.stringify({ picked: st.picked, off: st.off, times: st.times, def: st.def,
-        lastWs: st.lastWs, look: st.look, size: st.size }));
+        lastWs: st.lastWs, look: st.look, size: st.size, showDone: st.showDone }));
     } catch (e) {}
   }
   function restore() {
@@ -429,6 +447,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       if (o.lastWs && o.lastWs.length) st.lastWs = o.lastWs;
       if (o.look === 'cal' || o.look === 'list') st.look = o.look;
       if (o.size === 'wide' || o.size === 'square') st.size = o.size;
+      if (o.showDone === false) st.showDone = false;
     } catch (e) {}
   }
 
@@ -466,13 +485,13 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     });
     for (var i = 0; i < ORDER.indexOf(days[0].getDay()); i++) { var e = document.createElement('div'); e.className = 'blank'; box.appendChild(e); }
     days.forEach(function (d) {
-      var k = key(d), on = !!st.picked[k], off = on && isOff(d), b = document.createElement('button');
+      var k = key(d), on = !!st.picked[k], off = on && isOff(d), done = on && isDone(d), b = document.createElement('button');
       b.type = 'button';
-      b.className = (on ? (off ? 'off' : 'on') : '') + (k === today ? ' today' : '');
+      b.className = (on ? (off ? 'off' : done ? 'done' : 'on') : '') + (k === today ? ' today' : '');
       b.textContent = d.getDate();
-      if (off) { var s = document.createElement('small'); s.textContent = '停課'; b.appendChild(s); }
+      if (off || done) { var s = document.createElement('small'); s.textContent = off ? '停課' : '✓ 完成'; b.appendChild(s); }
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.setAttribute('aria-label', (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日（' + WD[d.getDay()] + '）' + (on ? (off ? '停課' : '上課') : ''));
+      b.setAttribute('aria-label', (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日（' + WD[d.getDay()] + '）' + (on ? (off ? '停課' : done ? '已完成' : '上課') : ''));
       // 上課 → 停課 → 取消
       b.onclick = function () {
         if (!on) { st.picked[k] = true; st.off[k] = false; addWeekdayTime(d.getDay()); st.editW = d.getDay(); }
@@ -485,7 +504,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     // 「週三 3 次・週六 2 次」
     var ws = usedDays(list), sum = $('cal-sum');
     sum.textContent = '';
-    if (!list.length) { sum.textContent = '還沒有上課日期：點月曆上的日期，或用「快速選」。'; return; }
+    if (!list.length) { sum.textContent = '還沒有上課日期：點月曆上的日期，或用「快速選」。'; $('done-sum').hidden = true; return; }
     ws.forEach(function (w, i) {
       var c = list.filter(function (d) { return d.getDay() === w && !isOff(d); }).length;
       if (i) sum.appendChild(document.createTextNode('・'));
@@ -498,6 +517,16 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     var clr = document.createElement('button'); clr.type = 'button'; clr.className = 'linkbtn'; clr.textContent = '全部清除';
     clr.onclick = function () { clearMonth(); changed(); };
     sum.appendChild(clr);
+
+    // 「已完成 2 次：12/2（三）、12/5（六）・還有 3 次」
+    var done = list.filter(isDone), left = list.filter(function (d) { return !isOff(d) && !isDone(d); }).length;
+    var ds = $('done-sum'); ds.textContent = ''; ds.hidden = !done.length;
+    if (done.length) {
+      var b1 = document.createElement('b'); b1.textContent = '已完成 ' + done.length + ' 次';
+      ds.appendChild(b1);
+      ds.appendChild(document.createTextNode('：' + done.map(function (d) { return md(d) + '（' + WD[d.getDay()] + '）'; }).join('、') +
+        (left ? '・還有 ' + left + ' 次' : '・這個月的課都上完了')));
+    }
   }
 
   // ---------------- swipe wheels ----------------
@@ -721,8 +750,10 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     var step = Math.min(maxSize * 1.5, (bottom - top) / n), S = Math.round(Math.min(maxSize, step * 0.66));
     var rows = list.map(function (d) {
       var off = isOff(d);
-      return { d: mmdd(d), w: WD_SHORT[d.getDay()], t: off ? 'Class off' : timeText(d.getDay()), off: off };
+      return { d: mmdd(d), w: WD_SHORT[d.getDay()], t: off ? 'Class off' : timeText(d.getDay()), off: off,
+               done: st.showDone && isDone(d) };
     });
+    var anyDone = rows.some(function (r) { return r.done; });
     function cols(S) {
       var c = { S: S, ws: Math.round(S * 0.62) };
       g.font = '700 ' + S + 'px ' + SANS;
@@ -732,7 +763,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       c.ww = mixed ? Math.max.apply(null, rows.map(function (r) { return g.measureText(r.w).width; })) : 0;
       c.xw = x0 + c.dw + S * 0.34;
       c.xt = mixed ? c.xw + c.ww + S * 0.62 : x0 + c.dw + S * 0.72;
-      c.total = c.xt + c.tw - x0;
+      c.total = c.xt + c.tw - x0 + (anyDone ? S * 1.05 : 0);
       return c;
     }
     var c = cols(S);
@@ -740,11 +771,23 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     var y1 = top + Math.max(0, (bottom - top - step * n) / 2);
     rows.forEach(function (r, i) {
       var y = y1 + step * (i + 0.72);
-      g.font = '700 ' + c.S + 'px ' + SANS; g.fillStyle = '#fff'; g.fillText(r.d, x0, y);
-      if (mixed) { g.font = '600 ' + c.ws + 'px ' + SANS; g.fillStyle = 'rgba(255,255,255,.6)'; g.fillText(r.w, c.xw, y); }
-      g.font = (r.off ? '700 ' : '600 ') + c.S + 'px ' + SANS; g.fillStyle = r.off ? GOLD : '#fff'; g.fillText(r.t, c.xt, y);
+      // a finished class is dimmed, with a gold tick after its time
+      var ink = r.done ? 'rgba(255,255,255,.45)' : '#fff';
+      g.font = '700 ' + c.S + 'px ' + SANS; g.fillStyle = ink; g.fillText(r.d, x0, y);
+      if (mixed) { g.font = '600 ' + c.ws + 'px ' + SANS; g.fillStyle = r.done ? 'rgba(255,255,255,.3)' : 'rgba(255,255,255,.6)'; g.fillText(r.w, c.xw, y); }
+      g.font = (r.off ? '700 ' : '600 ') + c.S + 'px ' + SANS; g.fillStyle = r.off ? GOLD : ink; g.fillText(r.t, c.xt, y);
+      if (r.done) tick(g, c.xt + g.measureText(r.t).width + c.S * 0.32, y - c.S * 0.04, c.S * 0.62, GOLD);
     });
     if (!list.length) { g.font = '600 40px ' + SANS; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText('—', x0, top + 90); }
+  }
+
+  // a drawn tick (no font needed): x, baseline y, width
+  function tick(g, x, y, w, color) {
+    g.save();
+    g.beginPath();
+    g.moveTo(x, y - w * 0.42); g.lineTo(x + w * 0.36, y - w * 0.08); g.lineTo(x + w, y - w * 0.8);
+    g.strokeStyle = color; g.lineWidth = Math.max(3, w * 0.17); g.lineCap = 'round'; g.lineJoin = 'round';
+    g.stroke(); g.restore();
   }
 
   // "7:30pm", "10am": the start time, short enough to read inside a box
@@ -768,15 +811,23 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     days.forEach(function (d, i) {
       var c = (lead + i) % 7, r = Math.floor((lead + i) / 7);
       var x = L + cw * c, y = top + rh * r, cx = x + cw / 2;
-      var on = !!st.picked[key(d)], off = on && isOff(d);
+      var on = !!st.picked[key(d)], off = on && isOff(d), done = on && st.showDone && isDone(d);
       round(g, x + pad, y + pad, cw - pad * 2, rh - pad * 2, 14);
-      if (on && !off) { g.fillStyle = GOLD; g.fill(); }
+      if (done) { g.fillStyle = 'rgba(255,255,255,.16)'; g.fill(); }
+      else if (on && !off) { g.fillStyle = GOLD; g.fill(); }
       else if (off) {
         g.save(); g.setLineDash([8, 6]); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2.5; g.stroke(); g.restore();
       } else { g.fillStyle = 'rgba(255,255,255,.06)'; g.fill(); }
 
       var big = Math.round(Math.min(40, rh * 0.37));
-      if (on) {
+      if (done) {
+        // finished: the number, and a tick where the time was
+        g.font = '800 ' + big + 'px ' + SANS;
+        g.fillStyle = 'rgba(255,255,255,.85)';
+        g.fillText(String(d.getDate()), cx, y + rh * 0.47);
+        var tw2 = Math.min(30, rh * 0.26);
+        tick(g, cx - tw2 / 2, y + rh * 0.8, tw2, GOLD);
+      } else if (on) {
         g.font = '800 ' + big + 'px ' + SANS;
         g.fillStyle = off ? 'rgba(255,255,255,.5)' : NAVY;
         g.fillText(String(d.getDate()), cx, y + rh * 0.47);
@@ -820,11 +871,11 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   // ---------------- messages ----------------
   function writeM1(list) {
     var a = ym(), offs = list.filter(isOff);
-    var first = list.filter(function (d) { return !isOff(d); })[0];
+    var first = list.filter(function (d) { return !isOff(d) && !isDone(d); })[0];
     var txt = 'Hi everyone,\n\nHere’s our class schedule for ' + MONTHS[a[1]] + ' 🙂\n';
     if (offs.length) txt += 'Please note there’s no class on ' + offs.map(md).join(' and ') + '.\n';
     if (first) txt += '\nSee you on ' + WD_EN[first.getDay()] + ' (' + md(first) + ')!';
-    return txt;
+    return txt.replace(/\s+$/, '');
   }
   // his note from the day before a class off, with the dates filled in
   function writeM2(off, list) {
@@ -847,6 +898,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     if (!st.titleEdited) $('title').value = 'Class Time (' + MONTHS[a[1]] + ' ' + a[0] + ')';
     drawDays();
     drawCal(list);
+    $('show-done-wrap').hidden = !list.some(isDone);
     drawTime(list);
     if (!keepWheels) syncWheels();
     paint();
@@ -902,7 +954,9 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       paint(); store();
     });
   });
+  $('show-done').addEventListener('change', function () { st.showDone = $('show-done').checked; paint(); store(); });
   function pressSegs() {
+    $('show-done').checked = st.showDone;
     [['seg-size', 'size'], ['seg-style', 'look']].forEach(function (p) {
       $(p[0]).querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === st[p[1]] ? 'true' : 'false'); });
     });
