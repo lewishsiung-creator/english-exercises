@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- 團體班課表：the monthly "Class Time" picture and the messages that go with
+     it, for Lewis's group classes. Asked for 2026-11-29 with his November
+     slide and the note he sends the day before a class off.
+
+     Pick the month, the class days and the time; every class date of the
+     month is listed, and the fifth of a weekday is marked 「停課」 to start
+     with (his rule: a month with five Mondays has one Monday off). Tap a date
+     to switch it. The picture is drawn in his slide's design — navy square,
+     white frame, gold title, his logo, #職場英語教練 — square for LINE or
+     16:9 like the slide, then shared or saved. The messages fill in the dates
+     and stay editable.
+
+     Nothing is stored and nothing leaves the browser. -->
+<meta name="robots" content="noindex, nofollow">
+<title>團體班課表｜Lewis Biz English</title>
+<meta name="theme-color" content="#2f3c7e">
+<link rel="icon" href="../../logo.png">
+<link rel="stylesheet" href="../course.css?v=16">
+<link rel="stylesheet" href="../../type.css">
+<style>
+body { background: var(--paper); }
+.top {
+  background: radial-gradient(70% 160% at 100% 0%, rgba(244,182,63,.16), rgba(244,182,63,0) 60%), var(--navy);
+  color: #fff; padding: 18px max(20px, env(safe-area-inset-right)) 18px max(20px, env(safe-area-inset-left));
+}
+.top .row { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.top img { width: 32px; height: 32px; border-radius: 50%; }
+.top h1 { margin: 0; font-size: 19px; letter-spacing: .02em; }
+.top a { margin-left: auto; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: var(--pill); white-space: nowrap; }
+
+.layout {
+  max-width: 1100px; margin: 0 auto;
+  padding: 20px max(16px, env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 22px; align-items: start;
+}
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; max-width: 640px; } }
+.panel { background: #fff; border-radius: 20px; padding: 18px 18px 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(29,32,51,.04), 0 10px 30px -18px rgba(29,32,51,.22); }
+.panel h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 17px; color: var(--ink); letter-spacing: .04em; }
+.panel h2::before { content: ""; width: 4px; height: 17px; border-radius: 2px; background: var(--copper); }
+label, .lab { display: block; font-size: 14px; font-weight: 700; margin: 14px 0 6px; }
+.lab:first-of-type { margin-top: 0; }
+.hint { font-weight: 400; color: var(--ink-faint); margin-left: 6px; font-size: 13px; }
+input, textarea, select {
+  width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+  padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+}
+input[type="month"] { -webkit-appearance: none; appearance: none; min-height: 44px; }
+textarea { resize: vertical; line-height: 1.6; min-height: 120px; }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--navy); outline-offset: -1px; border-color: transparent; }
+
+.row-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.chip {
+  appearance: none; cursor: pointer; min-height: 38px; padding: 6px 12px;
+  border: 1px solid var(--line); border-radius: var(--pill); background: #fff; color: var(--ink);
+  font: 600 14px var(--font-zh);
+}
+.days .chip { padding: 6px 0; }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.grp { margin: 10px 0 6px; font-size: 12.5px; font-weight: 700; color: var(--ink-faint); }
+
+/* the dates of the month: tap to switch class / class off */
+.dates { display: grid; gap: 6px; }
+.date {
+  appearance: none; cursor: pointer; width: 100%;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff;
+  font: 600 16px var(--font-ui); color: var(--ink); text-align: left;
+}
+.date .d { min-width: 4.6em; }
+.date .t { color: var(--ink-soft); font-weight: 500; }
+.date .s { margin-left: auto; font: 700 13px var(--font-zh); padding: 3px 10px; border-radius: var(--pill); background: #e7f3ec; color: #1f7a4d; }
+.date.off { background: #fff8eb; border-color: #f3dcb0; }
+.date.off .t { text-decoration: line-through; color: var(--ink-faint); }
+.date.off .s { background: #fde9c4; color: #8a5a14; }
+.empty { color: var(--ink-faint); font-size: 14px; }
+
+.seg { display: inline-flex; background: #e9e6df; border-radius: var(--pill); padding: 3px; }
+.seg button { appearance: none; border: 0; background: none; cursor: pointer; padding: 7px 14px; border-radius: var(--pill); font: 600 13.5px var(--font-zh); color: var(--ink-soft); }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.pic-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.pic-head h2 { margin: 0; }
+.pic-head .seg { margin-left: auto; }
+canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 30px -16px rgba(29,32,51,.45); background: #3a4387; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn {
+  appearance: none; cursor: pointer; min-height: 44px; padding: 10px 18px;
+  border: 1px solid var(--line); border-radius: var(--pill); background: #fff; color: var(--ink);
+  font: 600 15px var(--font-zh);
+}
+.btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.note-s { font-size: 13px; color: var(--ink-faint); margin: 8px 0 0; }
+.msg-pick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.msg-pick select { width: auto; flex: 1; min-width: 160px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="row">
+    <img src="../../logo.png" alt="">
+    <h1>團體班課表</h1>
+    <a href="../list/">學員清單 →</a>
+  </div>
+</header>
+
+<div class="layout">
+  <div>
+    <section class="panel">
+      <h2>這個月的課</h2>
+      <span class="lab">月份</span>
+      <input id="month" type="month">
+
+      <span class="lab">上課星期<span class="hint">可多選</span></span>
+      <div class="days" id="days"></div>
+
+      <span class="lab">上課時間</span>
+      <div id="starts"></div>
+      <div class="grp">每次上課</div>
+      <div class="row-chips" id="lens"></div>
+    </section>
+
+    <section class="panel">
+      <h2>上課日期</h2>
+      <p class="note-s" style="margin:0 0 10px">點一下切換「上課／停課」。同一個星期幾有 5 次時，第 5 次會先標成停課。</p>
+      <div class="dates" id="dates"></div>
+      <label for="title">圖片標題</label>
+      <input id="title">
+    </section>
+  </div>
+
+  <div>
+    <section class="panel">
+      <div class="pic-head">
+        <h2>課表圖片</h2>
+        <span class="seg" role="group" aria-label="圖片尺寸">
+          <button type="button" data-size="square" aria-pressed="true">正方形（LINE）</button>
+          <button type="button" data-size="wide" aria-pressed="false">16:9（簡報）</button>
+        </span>
+      </div>
+      <canvas id="pic" width="1080" height="1080" aria-label="課表圖片預覽"></canvas>
+      <div class="btns">
+        <button type="button" class="btn primary" id="share">分享圖片</button>
+        <button type="button" class="btn" id="save">下載圖片</button>
+      </div>
+      <p class="note-s" id="share-note">在 iPhone 上按「分享圖片」，可以直接選 LINE 傳到群組。</p>
+    </section>
+
+    <section class="panel">
+      <h2>訊息</h2>
+      <label for="m1">月初公告<span class="hint">和課表圖片一起傳</span></label>
+      <textarea id="m1" rows="6"></textarea>
+      <div class="btns"><button type="button" class="btn" data-copy="m1">複製訊息</button></div>
+
+      <label for="m2">停課前一天提醒</label>
+      <div class="msg-pick" id="off-pick-wrap"><select id="off-pick" aria-label="哪一天停課"></select></div>
+      <textarea id="m2" rows="7"></textarea>
+      <div class="btns"><button type="button" class="btn" data-copy="m2">複製訊息</button></div>
+      <p class="note-s">訊息可以直接修改；換月份或日期時會重新寫好。</p>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var WD = ['日', '一', '二', '三', '四', '五', '六'];
+  var WD_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var STARTS = [
+    ['早上', ['7:00', '7:30', '8:00', '9:00', '10:00']],
+    ['中午', ['12:00', '12:30']],
+    ['下午', ['14:00', '15:00', '16:00', '17:00']],
+    ['晚上', ['18:30', '19:00', '19:30', '20:00', '20:30', '21:00']]
+  ];
+  var LENS = [[60, '1 小時'], [90, '1.5 小時'], [120, '2 小時']];
+
+  // his November slide: Mondays, 7:30~8:30pm
+  var st = { days: [1], start: '19:30', len: 60, off: {}, size: 'square', titleEdited: false, m1Edited: false, m2Edited: false };
+
+  // the month to start on: this one in its first week, otherwise the next
+  (function () {
+    var t = new Date(), y = t.getFullYear(), m = t.getMonth();
+    if (t.getDate() > 7) { m++; if (m > 11) { m = 0; y++; } }
+    $('month').value = y + '-' + ('0' + (m + 1)).slice(-2);
+  })();
+
+  function mins(hm) { var a = hm.split(':'); return +a[0] * 60 + +a[1]; }
+  function hm12(m) { var h = Math.floor(m / 60) % 24, mm = m % 60; return ((h % 12) || 12) + ':' + ('0' + mm).slice(-2); }
+  function ap(m) { return Math.floor(m / 60) % 24 < 12 ? 'am' : 'pm'; }
+  // "7:30~8:30pm", as on his slide
+  function timeText() {
+    var a = mins(st.start), b = a + st.len;
+    return ap(a) === ap(b) ? hm12(a) + '~' + hm12(b) + ap(b) : hm12(a) + ap(a) + '~' + hm12(b) + ap(b);
+  }
+  function key(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function mmdd(d) { return ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2); }
+  function md(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
+
+  function ym() { var v = $('month').value.split('-'); return [+v[0], +v[1] - 1]; }
+  // every class date in the month, in order
+  function monthDates() {
+    var a = ym(), out = [], d = new Date(a[0], a[1], 1);
+    while (d.getMonth() === a[1]) {
+      if (st.days.indexOf(d.getDay()) >= 0) out.push(new Date(d));
+      d.setDate(d.getDate() + 1);
+    }
+    return out;
+  }
+  // the fifth of a weekday is off unless he has said otherwise
+  function isOff(d) {
+    var k = key(d);
+    if (k in st.off) return st.off[k];
+    return Math.ceil(d.getDate() / 7) === 5;
+  }
+  // the next class after a date, into the following month if need be
+  function nextClass(after) {
+    var d = new Date(after);
+    for (var i = 0; i < 60; i++) {
+      d.setDate(d.getDate() + 1);
+      if (st.days.indexOf(d.getDay()) >= 0 && !isOff(d)) return d;
+    }
+    return null;
+  }
+
+  // ---------------- chips ----------------
+  function chip(text, on, click) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = text;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.onclick = click;
+    return b;
+  }
+  function drawChips() {
+    var days = $('days'); days.textContent = '';
+    [1, 2, 3, 4, 5, 6, 0].forEach(function (w) {
+      days.appendChild(chip('週' + WD[w], st.days.indexOf(w) >= 0, function () {
+        var i = st.days.indexOf(w);
+        if (i >= 0) { if (st.days.length > 1) st.days.splice(i, 1); } else st.days.push(w);
+        render();
+      }));
+    });
+    var s = $('starts'); s.textContent = '';
+    STARTS.forEach(function (g) {
+      var h = document.createElement('div'); h.className = 'grp'; h.textContent = g[0];
+      var r = document.createElement('div'); r.className = 'row-chips';
+      g[1].forEach(function (t) {
+        r.appendChild(chip(hm12(mins(t)) + ' ' + ap(mins(t)), st.start === t, function () { st.start = t; render(); }));
+      });
+      s.appendChild(h); s.appendChild(r);
+    });
+    var l = $('lens'); l.textContent = '';
+    LENS.forEach(function (x) { l.appendChild(chip(x[1], st.len === x[0], function () { st.len = x[0]; render(); })); });
+  }
+
+  function drawDates(list) {
+    var box = $('dates'); box.textContent = '';
+    if (!list.length) { var p = document.createElement('p'); p.className = 'empty'; p.textContent = '這個月沒有選到的星期。'; box.appendChild(p); return; }
+    list.forEach(function (d) {
+      var off = isOff(d), b = document.createElement('button');
+      b.type = 'button'; b.className = 'date' + (off ? ' off' : '');
+      var a = document.createElement('span'); a.className = 'd'; a.textContent = mmdd(d) + '（' + WD[d.getDay()] + '）';
+      var t = document.createElement('span'); t.className = 't'; t.textContent = timeText();
+      var s = document.createElement('span'); s.className = 's'; s.textContent = off ? '停課' : '上課';
+      b.appendChild(a); b.appendChild(t); b.appendChild(s);
+      b.onclick = function () { st.off[key(d)] = !off; st.m2Edited = false; st.m1Edited = false; render(); };
+      box.appendChild(b);
+    });
+  }
+
+  // ---------------- the picture ----------------
+  var logo = new Image(), logoR = 0.5;   // the logo's circle, as a share of the image
+  logo.onload = function () {
+    // share.png is the round logo on white: find where the circle starts
+    try {
+      var c = document.createElement('canvas'), n = logo.naturalWidth;
+      c.width = n; c.height = 1;
+      var x = c.getContext('2d');
+      x.drawImage(logo, 0, -n / 2, n, n);
+      var px = x.getImageData(0, 0, n, 1).data, i = 0;
+      while (i < n / 2 && px[i * 4] > 240 && px[i * 4 + 1] > 240 && px[i * 4 + 2] > 240) i++;
+      logoR = (n / 2 - i - 1) / n;
+    } catch (e) {}
+    paint();
+  };
+  logo.src = '../share.png?v=1';
+
+  var NAVY = '#3a4387', GOLD = '#f4b63f', CREAM = '#f5f3ee';
+  var SANS = '-apple-system, "SF Pro Display", "Helvetica Neue", Arial, "PingFang TC", sans-serif';
+
+  function paint() {
+    var cv = $('pic'), wide = st.size === 'wide';
+    cv.width = wide ? 1920 : 1080; cv.height = 1080;
+    var g = cv.getContext('2d');
+    if (wide) { g.fillStyle = CREAM; g.fillRect(0, 0, 1920, 1080); }
+    g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1080);
+    // white frame
+    g.strokeStyle = '#fff'; g.lineWidth = 3; g.strokeRect(66, 66, 948, 948);
+
+    // title: "Class Time" big, "(November)" smaller
+    var title = $('title').value.trim(), m = /^(.*?)(\s*\(.*\))$/.exec(title);
+    g.textBaseline = 'alphabetic'; g.fillStyle = GOLD;
+    g.font = '700 66px ' + SANS;
+    var head = m ? m[1] : title, tail = m ? m[2] : '';
+    g.fillText(head, 196, 256);
+    if (tail) { var w = g.measureText(head).width; g.font = '700 50px ' + SANS; g.fillText(tail, 196 + w, 256); }
+
+    // the dates: white, the class off in gold; tighter when there are many
+    var list = monthDates(), n = Math.max(list.length, 1);
+    var top = 330, bottom = 860, step = Math.min(92, (bottom - top) / n), size = Math.round(Math.min(60, step * 0.66));
+    list.forEach(function (d, i) {
+      var y = top + step * (i + 0.75), off = isOff(d);
+      g.font = '700 ' + size + 'px ' + SANS;
+      g.fillStyle = '#fff';
+      var dt = mmdd(d) + '  ';
+      g.fillText(dt, 196, y);
+      var dx = g.measureText(dt).width;
+      g.fillStyle = off ? GOLD : '#fff';
+      g.fillText(off ? 'Class off' : timeText(), 196 + dx, y);
+    });
+    if (!list.length) { g.font = '600 40px ' + SANS; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText('—', 196, 420); }
+
+    // his logo, bottom left over the frame; the hashtag bottom right
+    if (logo.complete && logo.naturalWidth) {
+      var cx = 130, cy = 950, r = 46, s = (2 * r) / (2 * logoR);
+      g.save(); g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.clip();
+      g.drawImage(logo, cx - s / 2, cy - s / 2, s, s);
+      g.restore();
+    }
+    g.font = '700 50px "PingFang TC", "Heiti TC", "Noto Sans TC", ' + SANS;
+    g.fillStyle = GOLD; g.textAlign = 'right';
+    g.fillText('#職場英語教練', 978, 970);
+    g.textAlign = 'left';
+  }
+
+  // ---------------- messages ----------------
+  function writeM1(list) {
+    var a = ym(), offs = list.filter(isOff);
+    var first = list.filter(function (d) { return !isOff(d); })[0];
+    var txt = 'Hi everyone,\n\nHere’s our class schedule for ' + MONTHS[a[1]] + ' 🙂\n';
+    if (offs.length) txt += 'Please note there’s no class on ' + offs.map(md).join(' and ') + '.\n';
+    if (first) txt += '\nSee you on ' + WD_EN[first.getDay()] + ' (' + md(first) + ')!';
+    return txt;
+  }
+  // his note from the day before a class off, with the dates filled in
+  function writeM2(off) {
+    if (!off) return '';
+    var nx = nextClass(off), wd = WD_EN[off.getDay()];
+    var fifth = Math.ceil(off.getDate() / 7) === 5 && st.days.length === 1;
+    var why = fifth ? 'Since there are 5 ' + wd + 's this month, we’ll take one day off tomorrow (' + md(off) + ').'
+                    : 'We’ll take one day off tomorrow (' + md(off) + ').';
+    return 'Hi everyone,\n\n' + why + '\n\n' +
+      (nx ? 'Look forward to talking to you all next ' + WD_EN[nx.getDay()] + ' (' + md(nx) + ').\n\n' : '') +
+      'Have a nice evening. 🙂';
+  }
+
+  function render() {
+    var a = ym(), list = monthDates(), offs = list.filter(isOff);
+    if (!st.titleEdited) $('title').value = 'Class Time (' + MONTHS[a[1]] + ')';
+    drawChips();
+    drawDates(list);
+    paint();
+    if (!st.m1Edited) $('m1').value = writeM1(list);
+    // which class off the reminder is for
+    var pick = $('off-pick'), was = pick.value;
+    pick.textContent = '';
+    offs.forEach(function (d) {
+      var o = document.createElement('option'); o.value = key(d); o.textContent = mmdd(d) + '（' + WD[d.getDay()] + '）停課';
+      pick.appendChild(o);
+    });
+    if (was && offs.some(function (d) { return key(d) === was; })) pick.value = was;
+    $('off-pick-wrap').hidden = offs.length < 2;
+    var chosen = offs.filter(function (d) { return key(d) === pick.value; })[0] || offs[0];
+    if (!st.m2Edited) $('m2').value = offs.length ? writeM2(chosen) : '（這個月沒有停課，不需要提醒。）';
+    grow($('m1')); grow($('m2'));
+  }
+  // message boxes show the whole message
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+  document.addEventListener('input', function (e) { if (e.target.tagName === 'TEXTAREA') grow(e.target); });
+
+  $('month').addEventListener('change', function () { st.off = {}; st.m1Edited = st.m2Edited = false; render(); });
+  $('title').addEventListener('input', function () { st.titleEdited = !!$('title').value.trim(); paint(); });
+  $('m1').addEventListener('input', function () { st.m1Edited = true; });
+  $('m2').addEventListener('input', function () { st.m2Edited = true; });
+  $('off-pick').addEventListener('change', function () { st.m2Edited = false; render(); });
+  document.querySelector('.seg').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    st.size = b.dataset.size;
+    document.querySelectorAll('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    paint();
+  });
+
+  // ---------------- share / save / copy ----------------
+  function fileName() { var a = ym(); return 'class-time-' + a[0] + '-' + ('0' + (a[1] + 1)).slice(-2) + '.png'; }
+  function blob() { return new Promise(function (r) { $('pic').toBlob(r, 'image/png'); }); }
+  function save() {
+    blob().then(function (b) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(b); a.download = fileName();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    });
+  }
+  $('save').onclick = save;
+  $('share').onclick = function () {
+    blob().then(function (b) {
+      var f = new File([b], fileName(), { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        navigator.share({ files: [f] }).catch(function () {});
+      } else {
+        save();
+        $('share-note').textContent = '這台裝置不能直接分享，已改成下載圖片。';
+      }
+    });
+  };
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.onclick = function () {
+      var t = $(b.dataset.copy).value, label = b.textContent;
+      function done(ok) { b.textContent = ok ? '已複製 ✓' : '請手動複製'; setTimeout(function () { b.textContent = label; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); });
+      else done(false);
+    };
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -7588,6 +7588,19 @@ a form where Lewis types a student's name and class time and gets that page.
     --port 8796 --kv COURSE` from the repo root (local KV, separate from the
     live one).
 - **`/course/list/`** is Lewis's student list (see the customer-relationship pass above).
+- **`/course/schedule/`** — 團體班課表 (2026-11-29), for his group classes: pick
+  the month, the class days and the time, and every class date of the month
+  is listed; the fifth of a weekday starts as 「停課」 (his rule — five Mondays,
+  one off), and a tap switches any date. It draws the monthly picture in his
+  slide's design (navy square, white frame, gold 「Class Time (November)」,
+  dates as 「11/02  7:30~8:30pm」, the class off in gold, his logo bottom left,
+  #職場英語教練 bottom right), square for LINE or 16:9 like the slide, to share
+  (iPhone share sheet → LINE) or download. Two messages fill themselves: a
+  start-of-month note to go with the picture, and his day-before note — 「Since
+  there are 5 Mondays this month, we'll take one day off tomorrow (11/30). Look
+  forward to talking to you all next Monday (12/7). Have a nice evening. 🙂」 —
+  with the next class found even when it falls in the next month. Nothing is
+  stored. Linked from 學員清單's header.
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no

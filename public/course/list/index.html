@@ -29,6 +29,8 @@ body { background: var(--paper); }
 .top img { width: 32px; height: 32px; border-radius: 50%; }
 .top h1 { margin: 0; font-size: 19px; letter-spacing: .02em; }
 .top a { margin-left: auto; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: var(--pill); white-space: nowrap; }
+.top a.to-sched + a { margin-left: 0; }
+@media (max-width: 480px) { .top .row { gap: 8px; } .top h1 { font-size: 17px; } .top a { padding: 7px 10px; font-size: 13px; } }
 .wrapl { max-width: 900px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-left)) calc(48px + env(safe-area-inset-bottom)); }
 
 .summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
@@ -71,6 +73,7 @@ body { background: var(--paper); }
   <div class="row">
     <img src="../../logo.png" alt="">
     <h1>學員清單</h1>
+    <a href="../schedule/" class="to-sched">團體班課表</a>
     <a href="../make/">＋ 做新的連結</a>
   </div>
 </header>
