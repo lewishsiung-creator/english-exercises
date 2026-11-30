@@ -7656,6 +7656,8 @@ a form where Lewis types a student's name and class time and gets that page.
   the page title and heading, 學員清單's header link, and a new 「上課時間表」
   link beside 「學員清單 →」 in /course/make/'s header (on a phone the two
   links sit on their own line under the title).
+  上課時間表's own header has 「課程說明頁產生器」 beside 「學員清單 →」 the
+  same way, so the three /course/ tools all link to each other.
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no
