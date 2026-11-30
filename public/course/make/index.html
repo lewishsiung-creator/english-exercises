@@ -70,7 +70,16 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 /* customer-relationship pass (2026-11-21) */
 .top .to-list { color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: var(--pill); white-space: nowrap; }
 .top .to-list:hover { background: rgba(255,255,255,.1); }
-@media (max-width: 900px) { .top .to-list { margin-left: auto; } }
+@media (max-width: 900px) { .top .hlinks { margin-left: auto; } }
+/* two links in the header (上課時間表 added 2026-11-30) */
+.top .hlinks { display: flex; gap: 8px; flex: none; }
+.top .row { flex-wrap: wrap; }
+/* a phone: the links go on their own line under the title */
+@media (max-width: 560px) {
+  .top .row { row-gap: 10px; }
+  .top .hlinks { margin-left: 0; flex-basis: 100%; }
+  .top .to-list { padding: 7px 12px; font-size: 13.5px; }
+}
 .editing .seen { font-size: 14px; color: #8a5a14; font-weight: 600; }
 .msg-l { margin-top: 14px; }
 .msg-head { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
@@ -264,7 +273,10 @@ details .btns { margin-top: 8px; }
     <img src="../../logo.png" alt="">
     <h1>課程說明頁產生器</h1>
     <p>填好學員資料 → 複製連結 → 用 LINE 傳給學員</p>
-    <a class="to-list" href="../list/">學員清單 →</a>
+    <nav class="hlinks">
+      <a class="to-list" href="../schedule/">上課時間表</a>
+      <a class="to-list" href="../list/">學員清單 →</a>
+    </nav>
   </div>
 </header>
 
