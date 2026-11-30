@@ -354,7 +354,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   var WD_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var WD_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  var ORDER = [1, 2, 3, 4, 5, 6, 0];        // Monday first, as in his week
+  var ORDER = [0, 1, 2, 3, 4, 5, 6];        // Sunday first (his choice, 2026-11-30)
   // the time wheels: each part of the day and the hours in it (24-hour)
   var PARTS = [
     ['早上', [6, 7, 8, 9, 10, 11], 8],
@@ -402,7 +402,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   }
   // every class date in the month, in order
   function monthDates() { return allDays().filter(function (d) { return st.picked[key(d)]; }); }
-  // the weekdays this month's classes fall on, Monday first
+  // the weekdays this month's classes fall on, Sunday first
   function usedDays(list) {
     var seen = {}; (list || monthDates()).forEach(function (d) { seen[d.getDay()] = 1; });
     return ORDER.filter(function (w) { return seen[w]; });
@@ -875,7 +875,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   function paintCal(g, L, W, headY, top, bottom) {
     var list = monthDates(), ws = usedDays(list), days = allDays(), cw = W / 7;
 
-    // weekday heads, Monday first
+    // weekday heads, Sunday first
     g.textAlign = 'center';
     g.font = '700 ' + (W > 900 ? 26 : 24) + 'px ' + SANS;
     ORDER.forEach(function (w, i) {

@@ -7650,6 +7650,8 @@ a form where Lewis types a student's name and class time and gets that page.
   (「no class on 12/30 (long weekend)」), sits small in gold after 「Class off」
   on the 清單 picture, and on the 月曆 picture as a gold line under the times
   (「12/30 Class off · Long weekend」). Remembered with the dates (`why`).
+  Sunday first (2026-11-30, his choice): the 快速選 chips, the page's calendar
+  and the picture's calendar all start the week on Sunday (one `ORDER` array).
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no
