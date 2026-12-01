@@ -865,7 +865,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       var lg = legendLine();
       y += wide ? 62 : 58;
       fitFont(g, lg, 600, wide ? 34 : 30, CW); g.fillStyle = 'rgba(255,255,255,.88)'; g.fillText(lg, L, y);
-      var notes = offNotes().join('   ·   ');
+      var notes = offNotes(true).join('   ·   ');
       if (notes) { y += wide ? 44 : 40; fitFont(g, notes, 600, wide ? 26 : 24, CW); g.fillStyle = GOLD; g.fillText(notes, L, y); }
     }
     var top = y + 34;
@@ -914,9 +914,11 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     return gs.map(function (x) { return x[0] + (gs.length > 1 ? ' ' : '  ') + x[1]; }).join('  ·  ');
   }
   // 「12/30 Class off · Holiday」 for each class off that has a reason
-  function offNotes() {
-    return monthDates().filter(isOff).filter(function (d) { return whyShort(d); })
-      .map(function (d) { return md(d) + ' Class off · ' + whyShort(d); });
+  // (all: every class off, even without a reason — the small calendars of
+  // several months have no room to say 「Class off」 in the box)
+  function offNotes(all) {
+    return monthDates().filter(isOff).filter(function (d) { return all || whyShort(d); })
+      .map(function (d) { return md(d) + ' Class off' + (whyShort(d) ? ' · ' + whyShort(d) : ''); });
   }
   function paintLegendStack(g, x, y, maxW, small) {
     var gs = legendGroups(), many = small || gs.length > 3, gap = many ? 92 : 124;
@@ -926,7 +928,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       g.fillStyle = '#fff'; fitFont(g, p[1], 700, many ? 40 : 50, maxW); g.fillText(p[1], x, yy + (many ? 44 : 58));
     });
     var ny = y + gap * gs.length;
-    offNotes().slice(0, 3).forEach(function (t, i) {
+    offNotes(small).slice(0, 3).forEach(function (t, i) {
       g.fillStyle = GOLD; fitFont(g, t, 600, small ? 24 : 30, maxW); g.fillText(t, x, ny + (small ? 34 : 42) * i);
     });
   }

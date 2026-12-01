@@ -7671,6 +7671,8 @@ a form where Lewis types a student's name and class time and gets that page.
   the fourth place. The 月初公告 names every month (「for December, January
   and February」); the day-before note finds the next class past the last
   month. The file is named class-time-2026-12-to-2027-02.png.
+  The small calendars can't say 「Class off」 in the box, so their gold line
+  lists every class off, with or without a reason (「3/31 Class off」).
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no
