@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- 直播時間表: Lewis's online live sessions — on Zoom first, later YouTube,
+     Facebook and Instagram — each with its own topic, in Chinese and
+     English, about 職場英語 or sometimes 親子英語. Asked for 2026-12-02,
+     built in the same Class Time design as 上課時間表 and 時段選項.
+
+     ① the sessions: date, time (the same swipe wheels), length, 類別
+        (職場英語 / 親子英語), topic in Chinese and English (topics used
+        before come back as chips), platform, and the link — for Zoom also
+        the meeting ID and passcode.
+     ② the picture: 單場海報 (one session, its topic large) or 系列預告 (all
+        the sessions listed), square or 16:9. Bottom right is always
+        #職場英語教練, his brand; a 親子英語 session adds #親子英語.
+     ③ the messages, in Chinese (Taiwan) or English: 預告 for one session or
+        all of them, the day-before reminder, the 10-minutes-before one, and
+        the thank-you after with the replay link and the next session. Each
+        thanks people for their support and says he prepares with care.
+
+     This device remembers the sessions, links and topics (localStorage
+     only). Nothing leaves the browser. -->
+<meta name="robots" content="noindex, nofollow">
+<title>直播時間表｜Lewis Biz English</title>
+<meta name="theme-color" content="#2f3c7e">
+<link rel="icon" href="../../logo.png">
+<link rel="stylesheet" href="../course.css?v=16">
+<link rel="stylesheet" href="../../type.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap">
+<style>
+body { background: var(--paper); }
+.top {
+  background: radial-gradient(70% 160% at 100% 0%, rgba(244,182,63,.16), rgba(244,182,63,0) 60%), var(--navy);
+  color: #fff; padding: 18px max(20px, env(safe-area-inset-right)) 18px max(20px, env(safe-area-inset-left));
+}
+.top .row { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.top img { width: 32px; height: 32px; border-radius: 50%; }
+.top h1 { margin: 0; font-size: 19px; letter-spacing: .02em; }
+.top .hlinks { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.top a { color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: var(--pill); white-space: nowrap; }
+.top a:hover { background: rgba(255,255,255,.1); }
+@media (max-width: 560px) {
+  .top .row { row-gap: 10px; }
+  .top .hlinks { margin-left: 0; flex-basis: 100%; }
+  .top a { padding: 7px 12px; font-size: 13.5px; }
+}
+
+.layout {
+  max-width: 1100px; margin: 0 auto;
+  padding: 20px max(16px, env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  display: grid; gap: 22px; align-items: start;
+  grid-template-areas: "ctl pic" "msg pic"; grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+}
+.ctl { grid-area: ctl; } .msg { grid-area: msg; }
+.pic { grid-area: pic; grid-row: 1 / span 2; position: sticky; top: 16px; align-self: start; }
+@media (min-width: 901px) { .pic canvas { width: auto; max-width: 100%; max-height: calc(100vh - 250px); margin: 0 auto; } }
+@media (max-width: 900px) {
+  .layout { grid-template-areas: "ctl" "pic" "msg"; grid-template-columns: 1fr; max-width: 640px;
+            padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+  .pic { grid-row: auto; position: static; }
+}
+.panel { background: #fff; border-radius: 20px; padding: 18px 18px 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(29,32,51,.04), 0 10px 30px -18px rgba(29,32,51,.22); }
+.panel h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 17px; color: var(--ink); letter-spacing: .04em; }
+.panel h2::before { display: none; }
+.panel h2 i {
+  font-style: normal; flex: none; width: 24px; height: 24px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--navy); color: #fff; font: 700 13px var(--font-ui);
+}
+label, .lab { display: block; font-size: 14px; font-weight: 700; margin: 14px 0 6px; }
+.hint { font-weight: 400; color: var(--ink-faint); margin-left: 6px; font-size: 13px; }
+input, textarea {
+  width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+  padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+}
+textarea { resize: vertical; line-height: 1.6; min-height: 120px; }
+input:focus, textarea:focus { outline: 2px solid var(--navy); outline-offset: -1px; border-color: transparent; }
+
+.row-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.chip {
+  appearance: none; cursor: pointer; min-height: 38px; padding: 6px 12px;
+  border: 1px solid var(--line); border-radius: var(--pill); background: #fff; color: var(--ink);
+  font: 600 14px var(--font-zh);
+}
+.days .chip { padding: 6px 0; }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.grp { margin: 12px 0 6px; font-size: 12.5px; font-weight: 700; color: var(--ink-faint); }
+.linkbtn { appearance: none; border: 0; background: none; padding: 4px 0; color: var(--navy); font: 600 13.5px var(--font-zh); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.linkbtn.del { color: #a14a2a; }
+
+/* the list of 時段: tap one to set it below */
+.opts { display: grid; gap: 8px; }
+.opt {
+  appearance: none; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink);
+}
+.opt b {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: var(--navy);
+  display: inline-flex; align-items: center; justify-content: center; font: 800 16px var(--font-ui);
+}
+.opt span { font: 600 15px var(--font-zh); }
+.opt small { display: block; font: 500 12.5px var(--font-ui); color: var(--ink-faint); margin-top: 1px; }
+.opt[aria-pressed="true"] { border-color: var(--navy); background: #f3f4fa; }
+.add { margin-top: 10px; width: 100%; border-style: dashed; color: var(--navy); }
+.edit { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.edit-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.edit-h strong { font: 700 15px var(--font-zh); }
+.kind { margin: 2px 0 6px; }
+.date-row { display: flex; align-items: center; gap: 10px; }
+.date-row input { flex: 1; min-height: 44px; -webkit-appearance: none; appearance: none; }
+.pic-sub { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: -2px 0 12px; }
+.pic-sub .lab { margin: 0; font-size: 13px; color: var(--ink-soft); }
+
+/* swipe wheels: 時段 · 點 · 分 (as on 上課時間表) */
+.time-now { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 4px 0 10px; }
+.time-now b { font: 700 24px var(--font-ui); color: var(--ink); letter-spacing: .01em; }
+.wheel-heads, .wheels { display: grid; grid-template-columns: 1.15fr 1fr 1fr; }
+.wheel-heads { padding: 0 6px; }
+.wheel-heads span { text-align: center; font: 700 12px var(--font-zh); color: var(--ink-faint); padding-bottom: 4px; }
+.wheels { position: relative; background: #f4f3ef; border-radius: 16px; padding: 0 6px; touch-action: pan-y; }
+.wheels::before {
+  content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 44px; transform: translateY(-50%);
+  background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(29,32,51,.12); pointer-events: none;
+}
+.wheel {
+  position: relative; z-index: 1; height: 220px; overflow-y: scroll;
+  scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent);
+          mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent);
+  outline: none;
+}
+.wheel::-webkit-scrollbar { display: none; }
+.wheel:focus-visible { box-shadow: inset 0 0 0 2px var(--navy); border-radius: 12px; }
+.wheel .pad { height: 88px; }
+.wheel .it {
+  height: 44px; display: flex; align-items: center; justify-content: center; scroll-snap-align: center;
+  font: 600 20px var(--font-ui); color: var(--ink-faint); cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.wheel.zh .it { font: 600 18px var(--font-zh); }
+.wheel .it.on { color: var(--ink); font-weight: 700; }
+
+.seg { display: inline-flex; background: #e9e6df; border-radius: var(--pill); padding: 3px; }
+.seg button { appearance: none; border: 0; background: none; cursor: pointer; padding: 7px 14px; border-radius: var(--pill); font: 600 13.5px var(--font-zh); color: var(--ink-soft); }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.pic-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.pic-head h2 { margin: 0; }
+.pic-head .seg { margin-left: auto; }
+canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 30px -16px rgba(29,32,51,.45); background: #3a4387; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn {
+  appearance: none; cursor: pointer; min-height: 44px; padding: 10px 18px;
+  border: 1px solid var(--line); border-radius: var(--pill); background: #fff; color: var(--ink);
+  font: 600 15px var(--font-zh);
+}
+.btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.note-s { font-size: 13px; color: var(--ink-faint); margin: 8px 0 0; }
+.msg-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.msg-head h2 { margin: 0; }
+.msg-head .seg { margin-left: auto; }
+.why-ex { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-faint); }
+
+/* phone: a bar that keeps the picture and the two things to send in reach */
+.mbar { display: none; }
+@media (max-width: 900px) {
+  .mbar {
+    display: flex; align-items: center; gap: 8px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    padding: 10px max(14px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -18px rgba(29,32,51,.35);
+    transition: transform .25s ease;
+  }
+  .mbar.away { transform: translateY(110%); }
+  .mbar .thumb { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; flex: none; line-height: 0; }
+  .mbar canvas { height: 48px; width: auto; border-radius: 6px; box-shadow: 0 2px 8px -3px rgba(29,32,51,.5); }
+  .mbar .btn { flex: 1; min-height: 46px; padding: 8px 10px; font-size: 15px; white-space: nowrap; }
+}
+
+/* ---------- 直播時間表 ---------- */
+.opt b.cat { width: auto; height: auto; border-radius: 999px; padding: 4px 9px; font: 700 12px var(--font-zh); }
+.opt b.cat.family { background: #fff; border: 1.5px solid var(--gold); }
+.opt span { flex: 1; min-width: 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.two label { margin-top: 10px; }
+.topic-bank { margin-top: 8px; }
+.topic-bank .chip { font-size: 13px; min-height: 34px; padding: 5px 11px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip.family[aria-pressed="true"] { background: #fff; color: var(--navy); border: 2px solid var(--gold); }
+.chip.work[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.pic-note { margin: -4px 0 10px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="row">
+    <img src="../../logo.png" alt="">
+    <h1>直播時間表</h1>
+    <nav class="hlinks">
+      <a href="../slots/">時段選項</a>
+      <a href="../schedule/">上課時間表 →</a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="ctl">
+    <section class="panel">
+      <h2><i>1</i>直播場次</h2>
+      <p class="note-s" style="margin:0 0 12px">點一場直播，在下面修改。場次會照日期排好。</p>
+      <div class="opts" id="opts"></div>
+      <button type="button" class="btn add" id="add">＋ 新增一場直播</button>
+
+      <div class="edit" id="edit">
+        <div class="edit-h"><strong id="edit-title"></strong><button type="button" class="linkbtn del" id="del">刪除這一場</button></div>
+
+        <label for="date" style="margin-top:4px">日期</label>
+        <div class="date-row"><input type="date" id="date"></div>
+
+        <div class="time-now"><b id="time-now"></b></div>
+        <div class="wheel-heads"><span>時段</span><span>點</span><span>分</span></div>
+        <div class="wheels">
+          <div class="wheel zh" id="w-part" tabindex="0" aria-label="時段"></div>
+          <div class="wheel" id="w-hour" tabindex="0" aria-label="點"></div>
+          <div class="wheel" id="w-min" tabindex="0" aria-label="分"></div>
+        </div>
+        <div class="grp">直播長度</div>
+        <div class="row-chips" id="lens"></div>
+
+        <span class="lab">類別</span>
+        <div class="row-chips" id="cats"></div>
+
+        <label for="zh">主題（中文）</label>
+        <input id="zh" placeholder="例如：開會時怎麼有禮貌地打斷別人">
+        <label for="en">主題（英文）</label>
+        <input id="en" placeholder="How to Interrupt Politely in Meetings">
+        <div id="bank-wrap"><div class="grp">用過的主題<span class="hint">點一下帶入</span></div><div class="row-chips topic-bank" id="bank"></div></div>
+
+        <span class="lab">平台</span>
+        <span class="seg" id="seg-plat" role="group" aria-label="平台">
+          <button type="button" data-v="zoom" aria-pressed="true">Zoom</button>
+          <button type="button" data-v="youtube" aria-pressed="false">YouTube</button>
+          <button type="button" data-v="facebook" aria-pressed="false">Facebook</button>
+          <button type="button" data-v="instagram" aria-pressed="false">IG</button>
+        </span>
+        <label for="link" id="link-lab">Zoom 會議連結</label>
+        <input id="link" type="url" inputmode="url" placeholder="https://us02web.zoom.us/j/…">
+        <div class="two" id="zoom-more">
+          <div><label for="zid">會議 ID<span class="hint">可不填</span></label><input id="zid" inputmode="numeric"></div>
+          <div><label for="zpw">密碼<span class="hint">可不填</span></label><input id="zpw"></div>
+        </div>
+        <p class="note-s">連結只會放進訊息，不會出現在圖片上。</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="pic">
+    <section class="panel" id="pic-panel">
+      <div class="pic-head">
+        <h2><i>2</i>直播圖片</h2>
+        <span class="seg" id="seg-layout" role="group" aria-label="版型">
+          <button type="button" data-v="one" aria-pressed="true">單場海報</button>
+          <button type="button" data-v="series" aria-pressed="false">系列預告</button>
+        </span>
+      </div>
+      <div class="pic-sub">
+        <span class="seg" id="seg-size" role="group" aria-label="圖片尺寸">
+          <button type="button" data-v="square" aria-pressed="true">正方形（LINE、IG）</button>
+          <button type="button" data-v="wide" aria-pressed="false">16:9（FB、YouTube）</button>
+        </span>
+      </div>
+      <p class="note-s pic-note" id="pic-note"></p>
+      <canvas id="pic" width="1080" height="1080" aria-label="直播圖片預覽"></canvas>
+      <div class="btns">
+        <button type="button" class="btn primary" id="share">分享圖片</button>
+        <button type="button" class="btn" id="save">下載圖片</button>
+      </div>
+      <p class="note-s" id="share-note">在 iPhone 上按「分享圖片」，可以直接選 LINE 或 IG。</p>
+      <div id="series-title-wrap" hidden>
+        <label for="stitle">系列預告的標題<span class="hint">可以改</span></label>
+        <input id="stitle" placeholder="Live Sessions">
+      </div>
+    </section>
+  </div>
+
+  <div class="msg">
+    <section class="panel">
+      <div class="msg-head">
+        <h2><i>3</i>訊息</h2>
+        <span class="seg" id="seg-lang" role="group" aria-label="訊息語言">
+          <button type="button" data-v="zh" aria-pressed="true">中文</button>
+          <button type="button" data-v="en" aria-pressed="false">English</button>
+        </span>
+      </div>
+      <div class="row-chips" id="kinds"></div>
+      <p class="why-ex" id="kind-note"></p>
+      <div id="replay-wrap" hidden>
+        <label for="replay">重播連結<span class="hint">可不填</span></label>
+        <input id="replay" type="url" inputmode="url" placeholder="https://…">
+      </div>
+      <label for="m1">訊息內容</label>
+      <textarea id="m1" rows="10"></textarea>
+      <div class="btns"><button type="button" class="btn" id="copy">複製訊息</button></div>
+      <p class="note-s">訊息可以直接修改；改了場次會重新寫好。</p>
+    </section>
+  </div>
+</div>
+
+<div class="mbar" id="mbar">
+  <button type="button" class="thumb" id="thumb" aria-label="看直播圖片"><canvas id="mini" width="96" height="96"></canvas></button>
+  <button type="button" class="btn primary" id="share2">分享圖片</button>
+  <button type="button" class="btn" id="copy2">複製訊息</button>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var WD = ['日', '一', '二', '三', '四', '五', '六'];
+  var WD_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var PARTS = [
+    ['早上', [5, 6, 7, 8, 9, 10, 11], 8],
+    ['中午', [12, 13], 12],
+    ['下午', [14, 15, 16, 17], 14],
+    ['晚上', [18, 19, 20, 21, 22], 20]
+  ];
+  var MINS = []; for (var mm = 0; mm < 60; mm += 5) MINS.push(mm);
+  var LENS = [[30, '30 分鐘'], [60, '1 小時'], [90, '1.5 小時'], [120, '2 小時']];
+  var MAX = 8;
+  // 類別: the chip, the words on the picture
+  var CATS = {
+    work:   { zh: '職場英語', en: 'Workplace English' },
+    family: { zh: '親子英語', en: 'Family English' }
+  };
+  var PLAT = { zoom: 'Zoom', youtube: 'YouTube', facebook: 'Facebook', instagram: 'Instagram' };
+  var BRAND = '#職場英語教練', FAMILY_TAG = '#親子英語';
+
+  function dOf(v) { if (!v) return null; var p = v.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function nextOn(w) { var d = new Date(); d.setHours(0, 0, 0, 0); do { d.setDate(d.getDate() + 1); } while (d.getDay() !== w); return d; }
+  function md(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function hm12(m) { var h = Math.floor(m / 60) % 24, x = m % 60; return ((h % 12) || 12) + ':' + ('0' + x).slice(-2); }
+  function ap(m) { return Math.floor(m / 60) % 24 < 12 ? 'am' : 'pm'; }
+  function partOf(m) { var h = Math.floor(m / 60); for (var i = 0; i < PARTS.length; i++) if (PARTS[i][1].indexOf(h) >= 0) return i; return h < 12 ? 0 : 3; }
+  // "8:00~9:00pm" / 「晚上 8:00–9:00」
+  function timeEn(s) { var a = s.start, b = a + s.len; return ap(a) === ap(b) ? hm12(a) + '~' + hm12(b) + ap(b) : hm12(a) + ap(a) + '~' + hm12(b) + ap(b); }
+  function timeZh(s) { return PARTS[partOf(s.start)][0] + ' ' + hm12(s.start) + '–' + hm12(s.start + s.len); }
+  // 「12/18（四）」, "12/18 (Thu)", "Thursday, 12/18"
+  function dayZh(s) { var d = dOf(s.date); return md(d) + '（' + WD[d.getDay()] + '）'; }
+  function dayEn(s) { var d = dOf(s.date); return md(d) + ' (' + WD_EN[d.getDay()].slice(0, 3) + ')'; }
+  function dayEnLong(s) { var d = dOf(s.date); return WD_EN[d.getDay()] + ', ' + md(d); }
+  function whenZh(s) { return dayZh(s) + timeZh(s); }
+
+  function blank(from) {
+    var d = nextOn(4);
+    return { date: iso(d), start: 20 * 60, len: 60, cat: 'work', zh: '', en: '',
+             plat: from ? from.plat : 'zoom', link: from ? from.link : '', zid: from ? from.zid : '', zpw: from ? from.zpw : '', replay: '' };
+  }
+  var first = blank();
+  first.zh = '開會時怎麼有禮貌地打斷別人'; first.en = 'How to Interrupt Politely in Meetings';
+  var st = { list: [first], edit: 0, layout: 'one', size: 'square', lang: 'zh', kind: 'pre', stitle: '', bank: [], mEdited: false };
+
+  // ---------------- remembered on this device ----------------
+  var SAVE = 'course-live-v1';
+  function store() {
+    try {
+      localStorage.setItem(SAVE, JSON.stringify({ list: st.list, layout: st.layout, size: st.size, lang: st.lang,
+        kind: st.kind, stitle: st.stitle, bank: st.bank }));
+    } catch (e) {}
+  }
+  function restore() {
+    try {
+      var o = JSON.parse(localStorage.getItem(SAVE) || 'null');
+      if (!o) return;
+      if (o.list && o.list.length) st.list = o.list.filter(function (s) { return s && dOf(s.date); }).slice(0, MAX);
+      if (!st.list.length) st.list = [first];
+      ['layout', 'size', 'lang', 'kind', 'stitle'].forEach(function (k) { if (typeof o[k] === 'string') st[k] = o[k]; });
+      if (o.bank && o.bank.length) st.bank = o.bank.slice(0, 12);
+    } catch (e) {}
+  }
+
+  // the sessions in date order; the one being edited stays selected
+  function order() {
+    var cur = st.list[st.edit];
+    st.list.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.start - b.start; });
+    st.edit = Math.max(0, st.list.indexOf(cur));
+  }
+  function cur() { return st.list[st.edit]; }
+  function next(s) { var i = st.list.indexOf(s); return st.list[i + 1] || null; }
+  function topicZh(s) { return (s.zh || '').trim() || '（主題）'; }
+  function topicEn(s) { return (s.en || '').trim(); }
+
+  // ---------------- ① the sessions ----------------
+  function chip(text, on, click, cls) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip' + (cls ? ' ' + cls : ''); b.textContent = text;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.onclick = click;
+    return b;
+  }
+  function drawList() {
+    var box = $('opts'); box.textContent = '';
+    st.list.forEach(function (s, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+      b.setAttribute('aria-pressed', i === st.edit ? 'true' : 'false');
+      var c = document.createElement('b'); c.className = 'cat ' + s.cat; c.textContent = CATS[s.cat].zh.slice(0, 2);
+      var t = document.createElement('span'); t.textContent = topicZh(s);
+      var sm = document.createElement('small'); sm.textContent = whenZh(s) + '・' + PLAT[s.plat];
+      t.appendChild(sm); b.appendChild(c); b.appendChild(t);
+      b.onclick = function () {
+        st.edit = i; render();
+        if (window.innerWidth <= 900) $('edit').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      box.appendChild(b);
+    });
+    $('add').hidden = st.list.length >= MAX;
+    $('del').hidden = st.list.length < 2;
+    $('edit-title').textContent = '第 ' + (st.edit + 1) + ' 場';
+  }
+  // a new session: a week after the last one, same time, platform and link
+  $('add').onclick = function () {
+    var last = st.list[st.list.length - 1], s = blank(last), d = dOf(last.date);
+    d.setDate(d.getDate() + 7); s.date = iso(d); s.start = last.start; s.len = last.len; s.cat = last.cat;
+    st.list.push(s); st.edit = st.list.length - 1; order();
+    changed();
+    $('zh').focus();
+  };
+  $('del').onclick = function () {
+    if (st.list.length < 2) return;
+    st.list.splice(st.edit, 1); st.edit = Math.min(st.edit, st.list.length - 1);
+    changed();
+  };
+  function drawEdit() {
+    var s = cur();
+    if ($('date') !== document.activeElement) $('date').value = s.date;
+    $('time-now').textContent = PARTS[partOf(s.start)][0] + ' ' + timeEn(s);
+    var l = $('lens'); l.textContent = '';
+    LENS.forEach(function (x) { l.appendChild(chip(x[1], s.len === x[0], function () { s.len = x[0]; changed(true); })); });
+    var c = $('cats'); c.textContent = '';
+    Object.keys(CATS).forEach(function (k) {
+      c.appendChild(chip(CATS[k].zh, s.cat === k, function () { s.cat = k; changed(true); }, k));
+    });
+    ['zh', 'en', 'link', 'zid', 'zpw'].forEach(function (k) { if ($(k) !== document.activeElement) $(k).value = s[k] || ''; });
+    $('seg-plat').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === s.plat ? 'true' : 'false'); });
+    var zoom = s.plat === 'zoom';
+    $('link-lab').textContent = zoom ? 'Zoom 會議連結' : PLAT[s.plat] + ' 直播連結';
+    $('link').placeholder = zoom ? 'https://us02web.zoom.us/j/…' : 'https://…';
+    $('zoom-more').hidden = !zoom;
+    // topics used before (not the one already here)
+    var bk = $('bank'); bk.textContent = '';
+    var others = st.bank.filter(function (t) { return t.zh !== (s.zh || '').trim(); });
+    $('bank-wrap').hidden = !others.length;
+    others.forEach(function (t) {
+      bk.appendChild(chip(t.zh, false, function () { s.zh = t.zh; s.en = t.en; s.cat = t.cat; remember(s); changed(true); }));
+    });
+  }
+  // a topic typed in goes into 用過的主題 (newest first, twelve at most)
+  function remember(s) {
+    var zh = (s.zh || '').trim(); if (!zh) return;
+    st.bank = [{ zh: zh, en: (s.en || '').trim(), cat: s.cat }].concat(st.bank.filter(function (t) { return t.zh !== zh; })).slice(0, 12);
+  }
+  $('date').addEventListener('change', function () { if ($('date').value) { cur().date = $('date').value; order(); changed(true); } });
+  ['zh', 'en', 'link', 'zid', 'zpw'].forEach(function (k) {
+    $(k).addEventListener('input', function () { cur()[k] = $(k).value; st.mEdited = false; render(true, true); });
+  });
+  ['zh', 'en'].forEach(function (k) { $(k).addEventListener('change', function () { remember(cur()); render(true, true); }); });
+  $('seg-plat').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var s = cur();
+    if (s.plat !== b.dataset.v) { s.plat = b.dataset.v; s.link = ''; }
+    changed(true);
+  });
+
+  // ---------------- swipe wheels (as on 上課時間表) ----------------
+  var ROW = 44;
+  function Wheel(el, onPick) {
+    var self = this, timer = null;
+    this.el = el; this.items = []; this.idx = 0;
+    this.set = function (labels, idx) {
+      el.textContent = '';
+      var p1 = document.createElement('div'); p1.className = 'pad'; el.appendChild(p1);
+      self.items = labels.map(function (t, i) {
+        var it = document.createElement('div'); it.className = 'it'; it.textContent = t;
+        it.onclick = function () { self.go(i, true); };
+        el.appendChild(it); return it;
+      });
+      var p2 = document.createElement('div'); p2.className = 'pad'; el.appendChild(p2);
+      self.show(idx);
+    };
+    this.show = function (idx) {
+      self.idx = Math.max(0, Math.min(self.items.length - 1, idx));
+      el.scrollTop = self.idx * ROW;
+      self.mark();
+    };
+    this.mark = function () {
+      var at = Math.round(el.scrollTop / ROW);
+      self.items.forEach(function (it, i) { it.classList.toggle('on', i === at); });
+    };
+    this.go = function (i, smooth) {
+      i = Math.max(0, Math.min(self.items.length - 1, i));
+      el.scrollTo({ top: i * ROW, behavior: smooth ? 'smooth' : 'auto' });
+    };
+    el.addEventListener('scroll', function () {
+      self.mark();
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var i = Math.max(0, Math.min(self.items.length - 1, Math.round(el.scrollTop / ROW)));
+        if (i !== self.idx) { self.idx = i; onPick(i); }
+      }, 110);
+    }, { passive: true });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); self.go(self.idx + 1, true); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); self.go(self.idx - 1, true); }
+    });
+  }
+  function setStart(m) { cur().start = m; order(); changed(true); }
+  var wPart = new Wheel($('w-part'), function (i) {
+    var s = cur(), h = Math.floor(s.start / 60), x = s.start % 60;
+    if (PARTS[i][1].indexOf(h) < 0) h = PARTS[i][2];
+    setStart(h * 60 + x);
+    syncWheels();
+  });
+  var wHour = new Wheel($('w-hour'), function (i) {
+    var s = cur(), p = PARTS[partOf(s.start)];
+    setStart(p[1][i] * 60 + s.start % 60);
+  });
+  var wMin = new Wheel($('w-min'), function (i) {
+    var s = cur();
+    setStart(Math.floor(s.start / 60) * 60 + MINS[i]);
+  });
+  var partSet = -1;
+  wPart.set(PARTS.map(function (p) { return p[0]; }), 0);
+  wMin.set(MINS.map(function (x) { return ('0' + x).slice(-2); }), 0);
+  function syncWheels() {
+    var s = cur(), pi = partOf(s.start), p = PARTS[pi], h = Math.floor(s.start / 60);
+    if (partSet !== pi) { wHour.set(p[1].map(function (x) { return String((x % 12) || 12); }), p[1].indexOf(h)); partSet = pi; }
+    else wHour.show(p[1].indexOf(h));
+    wPart.show(pi);
+    var mi = MINS.indexOf(s.start % 60);
+    wMin.show(mi < 0 ? 0 : mi);
+  }
+
+  // ---------------- ② the picture ----------------
+  var logo = new Image(), logoR = 0.5;
+  logo.onload = function () {
+    try {
+      var c = document.createElement('canvas'), n = logo.naturalWidth;
+      c.width = n; c.height = 1;
+      var x = c.getContext('2d');
+      x.drawImage(logo, 0, -n / 2, n, n);
+      var px = x.getImageData(0, 0, n, 1).data, i = 0;
+      while (i < n / 2 && px[i * 4] > 240 && px[i * 4 + 1] > 240 && px[i * 4 + 2] > 240) i++;
+      logoR = (n / 2 - i - 1) / n;
+    } catch (e) {}
+    paint();
+  };
+  logo.src = '../share.png?v=1';
+
+  var NAVY = '#3a4387', GOLD = '#f4b63f';
+  var SANS = 'Inter, -apple-system, "SF Pro Display", "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+  if (document.fonts && document.fonts.load) {
+    Promise.all(['500', '600', '700', '800'].map(function (w) { return document.fonts.load(w + ' 40px Inter'); }))
+      .then(function () { paint(); }, function () {});
+  }
+  function fitFont(g, text, weight, size, maxW) {
+    g.font = weight + ' ' + size + 'px ' + SANS;
+    while (size > 14 && g.measureText(text).width > maxW) { size--; g.font = weight + ' ' + size + 'px ' + SANS; }
+    return size;
+  }
+  // the words in at most `most` lines no wider than maxW, as large as fits
+  // (Chinese has no spaces: it breaks between characters)
+  // (Chinese breaks between characters, English words stay whole, and a line
+  // never starts with 「，。！？、」)
+  var CJK = /[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef\u3000-\u303f]/;
+  var NOSTART = /^[，。！？、：；）」』〉》,.!?:;)]/;
+  function tokens(text) { return text.trim().match(/[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef\u3000-\u303f]|[^\s\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef\u3000-\u303f]+|\s+/g) || []; }
+  function wrap(g, text, weight, size, maxW, most, floor) {
+    var toks = tokens(text);
+    for (; size > (floor || 16); size -= 2) {
+      g.font = weight + ' ' + size + 'px ' + SANS;
+      var lines = [], line = '';
+      toks.forEach(function (w) {
+        var t = line + w;
+        if (line.trim() && !/^\s+$/.test(w) && !NOSTART.test(w) && g.measureText(t.trim()).width > maxW) {
+          // break after a 「，」 or a space in the second half of the line if
+          // there is one (「睡前 10 分鐘，/ 陪孩子…」), else right here
+          var at = Math.max(line.lastIndexOf('，'), line.lastIndexOf('、'), line.lastIndexOf(' '));
+          if (at > line.length * 0.5 && at < line.length - 1) { lines.push(line.slice(0, at + 1).trim()); line = line.slice(at + 1) + w; }
+          else { lines.push(line.trim()); line = w.trim(); }
+        }
+        else line = t;
+      });
+      if (line.trim()) lines.push(line.trim());
+      if (lines.length <= most && lines.every(function (l) { return g.measureText(l).width <= maxW; })) return { size: size, lines: lines };
+    }
+    g.font = weight + ' ' + size + 'px ' + SANS;
+    return { size: size, lines: [text] };
+  }
+  function round(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+  // the 類別 as a pill: 職場英語 gold, 親子英語 white, navy words; returns its width
+  function pill(g, s, x, base, size) {
+    var t = CATS[s.cat].zh + '  ' + CATS[s.cat].en;
+    g.font = '700 ' + size + 'px ' + SANS;
+    var w = g.measureText(t).width + size * 1.3, h = size * 1.7;
+    round(g, x, base - size * 1.18, w, h, h / 2);
+    g.fillStyle = s.cat === 'family' ? '#fff' : GOLD; g.fill();
+    g.fillStyle = NAVY; g.fillText(t, x + size * 0.65, base);
+    return w;
+  }
+  function liveOn(s) { return 'LIVE ON ' + PLAT[s.plat].toUpperCase(); }
+
+  function paint() {
+    var cv = $('pic'), wide = st.size === 'wide', W = wide ? 1920 : 1080;
+    cv.width = W; cv.height = 1080;
+    var g = cv.getContext('2d');
+    g.fillStyle = NAVY; g.fillRect(0, 0, W, 1080);
+    g.strokeStyle = '#fff'; g.lineWidth = 3; g.strokeRect(66, 66, W - 132, 948);
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    var fam;
+    if (st.layout === 'series') { paintSeries(g, wide); fam = st.list.some(function (s) { return s.cat === 'family'; }); }
+    else { paintOne(g, wide, cur()); fam = cur().cat === 'family'; }
+    paintFoot(g, W, fam);
+    drawMini(); prepare();
+  }
+
+  // 單場海報: the 類別 and the platform at the top, the topic large (Chinese,
+  // then English in gold), the date and time at the bottom
+  function paintOne(g, wide, s) {
+    if (!wide) {
+      var pw = pill(g, s, 124, 176, 28);
+      g.fillStyle = GOLD; g.font = '700 28px ' + SANS; g.fillText(liveOn(s), 124 + pw + 24, 176);
+      var a = wrap(g, topicZh(s), 800, 88, 832, 3, 40), b = topicEn(s) ? wrap(g, topicEn(s), 600, 48, 832, 2, 24) : null;
+      var y = 300 + a.size * 0.15;
+      g.fillStyle = '#fff'; g.font = '800 ' + a.size + 'px ' + SANS;
+      a.lines.forEach(function (l, i) { g.fillText(l, 124, y + a.size * (0.85 + 1.22 * i)); });
+      y += a.size * (0.85 + 1.22 * (a.lines.length - 1)) + 30;
+      if (b) {
+        g.fillStyle = GOLD; g.font = '600 ' + b.size + 'px ' + SANS;
+        b.lines.forEach(function (l, i) { g.fillText(l, 124, y + b.size * (1 + 1.3 * i)); });
+      }
+      g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(124, 742, 832, 2);
+      var dz = dayZh(s), te = timeEn(s);
+      var ds = fitFont(g, dz, 800, 66, 420);
+      g.fillStyle = '#fff'; g.fillText(dz, 124, 842);
+      g.font = '800 ' + ds + 'px ' + SANS; var dw = g.measureText(dz).width;
+      g.fillStyle = 'rgba(255,255,255,.9)'; fitFont(g, te, 700, 58, 832 - dw - 36); g.fillText(te, 124 + dw + 36, 842);
+    } else {
+      var X = 150, CW = 1000;
+      var pw2 = pill(g, s, X, 250, 32);
+      g.fillStyle = GOLD; g.font = '700 32px ' + SANS; g.fillText(liveOn(s), X + pw2 + 26, 250);
+      var a2 = wrap(g, topicZh(s), 800, 100, CW, 3, 44), b2 = topicEn(s) ? wrap(g, topicEn(s), 600, 54, CW, 2, 24) : null;
+      var y2 = 330;
+      g.fillStyle = '#fff'; g.font = '800 ' + a2.size + 'px ' + SANS;
+      a2.lines.forEach(function (l, i) { g.fillText(l, X, y2 + a2.size * (0.95 + 1.22 * i)); });
+      y2 += a2.size * (0.95 + 1.22 * (a2.lines.length - 1)) + 36;
+      if (b2) {
+        g.fillStyle = GOLD; g.font = '600 ' + b2.size + 'px ' + SANS;
+        b2.lines.forEach(function (l, i) { g.fillText(l, X, y2 + b2.size * (1 + 1.3 * i)); });
+      }
+      // right: the date as a calendar leaf
+      g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(1250, 170, 2, 700);
+      var d = dOf(s.date), RX = 1330, RW = 440, cx = RX + RW / 2;
+      g.textAlign = 'center';
+      g.fillStyle = GOLD; g.font = '800 52px ' + SANS; g.fillText(MON[d.getMonth()].toUpperCase(), cx, 330);
+      g.fillStyle = '#fff'; g.font = '800 220px ' + SANS; g.fillText(String(d.getDate()), cx, 540);
+      g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '600 46px ' + SANS; g.fillText(WD_EN[d.getDay()] + '（' + WD[d.getDay()] + '）', cx, 615);
+      g.fillStyle = '#fff'; fitFont(g, timeEn(s), 700, 60, RW); g.fillText(timeEn(s), cx, 720);
+      g.textAlign = 'left';
+    }
+  }
+
+  // 系列預告: a title, then every session — the date and time in gold with
+  // its 類別, the topic in Chinese, the English under it; two columns when
+  // there are more than four
+  function monthsTail() {
+    var a = dOf(st.list[0].date), b = dOf(st.list[st.list.length - 1].date);
+    if (a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth()) return '(' + MONTHS[a.getMonth()] + ' ' + a.getFullYear() + ')';
+    if (a.getFullYear() === b.getFullYear()) return '(' + MONTHS[a.getMonth()] + ' – ' + MONTHS[b.getMonth()] + ' ' + b.getFullYear() + ')';
+    return '(' + MON[a.getMonth()] + ' ' + a.getFullYear() + ' – ' + MON[b.getMonth()] + ' ' + b.getFullYear() + ')';
+  }
+  function samePlat() { var p = st.list[0].plat; return st.list.every(function (s) { return s.plat === p; }) ? p : ''; }
+  function paintSeries(g, wide) {
+    var head = (st.stitle || '').trim() || 'Live Sessions', tail = monthsTail(), p = samePlat();
+    var X, top, bottom, CW;
+    if (!wide) {
+      var k = 1;
+      g.font = '800 66px ' + SANS; var hw = g.measureText(head + ' ').width;
+      g.font = '700 46px ' + SANS; var tw = g.measureText(tail).width;
+      if (hw + tw > 832) k = 832 / (hw + tw);
+      g.fillStyle = GOLD; g.font = '800 ' + Math.floor(66 * k) + 'px ' + SANS; g.fillText(head, 124, 186);
+      g.font = '700 ' + Math.floor(46 * k) + 'px ' + SANS; g.fillText(tail, 124 + hw * k, 186);
+      if (p) { g.fillStyle = 'rgba(255,255,255,.88)'; g.font = '600 30px ' + SANS; g.fillText('Live on ' + PLAT[p], 124, 240); }
+      X = 124; CW = 832; top = p ? 280 : 240; bottom = 884;
+    } else {
+      var hs = fitFont(g, head, 800, 104, 610);
+      var ts = fitFont(g, tail, 700, 52, 610);
+      var y = 540 - (hs + ts + (p ? 60 : 0)) / 2 + hs * 0.6;
+      g.fillStyle = GOLD; g.font = '800 ' + hs + 'px ' + SANS; g.fillText(head, 150, y);
+      g.font = '700 ' + ts + 'px ' + SANS; g.fillText(tail, 150, y + ts * 1.4);
+      if (p) { g.fillStyle = 'rgba(255,255,255,.88)'; g.font = '600 36px ' + SANS; g.fillText('Live on ' + PLAT[p], 150, y + ts * 1.4 + 64); }
+      g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(820, 170, 2, 700);
+      X = 900; CW = 870; top = 140; bottom = 900;
+    }
+    var n = st.list.length, cols = n > 4 ? 2 : 1, rows = Math.ceil(n / cols), gap = 48;
+    var colW = (CW - gap * (cols - 1)) / cols, unit = 165, k2 = Math.min(wide ? 1.25 : 1.2, (bottom - top) / (rows * unit));
+    var A = 30 * k2, B = 44 * k2, C = 28 * k2, step = unit * k2;
+    var y0 = top + (bottom - top - rows * step) / 2;
+    st.list.forEach(function (s, i) {
+      var col = Math.floor(i / rows), r = i % rows, x = X + col * (colW + gap), y = y0 + r * step;
+      var line1 = dayEn(s) + '  ' + timeEn(s);
+      g.fillStyle = GOLD; var a = fitFont(g, line1, 700, Math.round(A), colW * 0.62); g.fillText(line1, x, y + A * 1.05);
+      g.font = '700 ' + a + 'px ' + SANS; var lw = g.measureText(line1).width;
+      pillSmall(g, s, x + lw + A * 0.6, y + A * 1.05, Math.round(A * 0.72), x + colW);
+      g.fillStyle = '#fff'; fitFont(g, topicZh(s), 800, Math.round(B), colW); g.fillText(topicZh(s), x, y + A * 1.3 + B * 1.12);
+      if (topicEn(s)) { g.fillStyle = 'rgba(255,255,255,.66)'; fitFont(g, topicEn(s), 600, Math.round(C), colW); g.fillText(topicEn(s), x, y + A * 1.3 + B * 1.25 + C * 1.15); }
+    });
+  }
+  // a small 類別 pill on a series row: 「職場」 / 「親子」, kept inside the column
+  function pillSmall(g, s, x, base, size, right) {
+    var t = CATS[s.cat].zh;
+    g.font = '700 ' + size + 'px ' + SANS;
+    var w = g.measureText(t).width + size * 1.1, h = size * 1.6;
+    if (x + w > right) return;
+    round(g, x, base - size * 1.12, w, h, h / 2);
+    g.fillStyle = s.cat === 'family' ? '#fff' : GOLD; g.fill();
+    g.fillStyle = NAVY; g.fillText(t, x + size * 0.55, base);
+  }
+
+  // his logo bottom left; bottom right his brand, and #親子英語 beside it
+  // when a 親子英語 session is on the picture
+  function paintFoot(g, W, fam) {
+    var cx = 130, cy = 950, r = 46;
+    if (logo.complete && logo.naturalWidth) {
+      var s = (2 * r) / (2 * logoR);
+      g.save(); g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.clip();
+      g.drawImage(logo, cx - s / 2, cy - s / 2, s, s);
+      g.restore();
+    }
+    g.beginPath(); g.arc(cx, cy, r + 1.5, 0, Math.PI * 2);
+    g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke();
+    g.font = '700 38px "PingFang TC", "Heiti TC", "Noto Sans TC", ' + SANS;
+    g.fillStyle = GOLD; g.textAlign = 'right';
+    g.fillText(fam ? BRAND + '  ' + FAMILY_TAG : BRAND, W - 104, 964);
+    g.textAlign = 'left';
+  }
+
+  // ---------------- ③ the messages ----------------
+  // what to join with: the Zoom link, ID and passcode, or the live link
+  function joinZh(s) {
+    var z = s.plat === 'zoom', out = [];
+    out.push((z ? 'Zoom 連結：' : PLAT[s.plat] + ' 直播連結：') + ((s.link || '').trim() || '（稍後提供）'));
+    if (z && (s.zid || '').trim()) out.push('會議 ID：' + s.zid.trim());
+    if (z && (s.zpw || '').trim()) out.push('密碼：' + s.zpw.trim());
+    return out.join('\n');
+  }
+  function joinEn(s) {
+    var z = s.plat === 'zoom', out = [];
+    out.push((z ? 'Zoom link: ' : PLAT[s.plat] + ' link: ') + ((s.link || '').trim() || '(coming soon)'));
+    if (z && (s.zid || '').trim()) out.push('Meeting ID: ' + s.zid.trim());
+    if (z && (s.zpw || '').trim()) out.push('Passcode: ' + s.zpw.trim());
+    return out.join('\n');
+  }
+  function topicLinesZh(s) { return '【' + topicZh(s) + '】' + (topicEn(s) ? '\n' + topicEn(s) : ''); }
+  function topicLinesEn(s) { return (topicEn(s) || topicZh(s)) + (topicEn(s) ? '\n(' + topicZh(s) + ')' : ''); }
+  // every message thanks people for their support and says he prepares with
+  // care (his rule for these messages, 2026-12-02)
+  var KINDS = [
+    ['pre', '預告（這一場）', '介紹這一場的主題、時間和連結。'],
+    ['all', '預告（全部場次）', '一次列出所有場次，適合月初公告。'],
+    ['eve', '前一天提醒', '直播前一天傳。'],
+    ['soon', '開播前提醒', '開始前 10 分鐘傳，附上連結。'],
+    ['after', '直播後感謝', '謝謝大家參加，附重播連結和下一場。']
+  ];
+  function writeMsg() {
+    var s = cur(), zh = st.lang === 'zh', nx = next(s), p = samePlat();
+    switch (st.kind) {
+      case 'all':
+        var items = st.list.map(function (x, i) {
+          var base = (i + 1) + '. ' + (zh ? whenZh(x) : dayEnLong(x) + ', ' + timeEn(x)) + '\n' + (zh ? topicLinesZh(x) : topicLinesEn(x));
+          return p && st.list.every(function (y) { return (y.link || '') === (st.list[0].link || ''); }) ? base : base + '\n' + (zh ? joinZh(x) : joinEn(x));
+        }).join('\n\n');
+        var shared = p && st.list.every(function (y) { return (y.link || '') === (st.list[0].link || ''); });
+        return zh
+          ? '大家好！謝謝大家一直以來的支持 🙂\n\n接下來的線上直播主題如下：\n\n' + items +
+            (shared ? '\n\n平台：' + PLAT[p] + ' 線上直播\n' + joinZh(st.list[0]) : '') +
+            '\n\n每一場我都會用心準備實用的內容，歡迎大家揪朋友一起來！'
+          : 'Hi everyone! Thank you all for your support 🙂\n\nHere are my upcoming live sessions:\n\n' + items +
+            (shared ? '\n\nLive on ' + PLAT[p] + '\n' + joinEn(st.list[0]) : '') +
+            '\n\nI’ll put real care into every session to make it practical and useful. Feel free to bring a friend!';
+      case 'eve':
+        return zh
+          ? '大家好！提醒一下，明天 ' + whenZh(s) + ' 有線上直播 🙂\n\n' + topicLinesZh(s) + '\n\n' + joinZh(s) +
+            '\n\n內容我都準備好了，謝謝大家的支持，明天見！'
+          : 'Hi everyone! Just a reminder that we’re going live tomorrow (' + dayEnLong(s) + ') at ' + hm12(s.start) + ap(s.start) + ' 🙂\n\n' +
+            'Topic: ' + topicLinesEn(s) + '\n\n' + joinEn(s) + '\n\nEverything’s ready. Thank you for your support, and see you tomorrow!';
+      case 'soon':
+        return zh
+          ? '直播再 10 分鐘就開始囉！\n\n' + topicLinesZh(s) + '\n\n' + joinZh(s) + '\n\n我已經準備好了，等大家一起來 🙂'
+          : 'We’re going live in 10 minutes!\n\nTopic: ' + topicLinesEn(s) + '\n\n' + joinEn(s) + '\n\nI’m all set. See you in a bit! 🙂';
+      case 'after':
+        var rp = (s.replay || '').trim();
+        return zh
+          ? '謝謝大家今天來參加直播！很感謝你們願意花時間一起學習 🙂\n\n今天的主題：' + topicLinesZh(s) +
+            (rp ? '\n\n重播連結：' + rp : '') +
+            '\n\n有任何問題都歡迎留言或私訊我，我會盡量一一回覆。' +
+            (nx ? '\n\n下一場直播：' + whenZh(nx) + '\n' + topicLinesZh(nx) + '\n到時候見！' : '')
+          : 'Thank you all for joining today’s live session! I really appreciate you taking the time to learn together 🙂\n\n' +
+            'Today’s topic: ' + topicLinesEn(s) + (rp ? '\n\nReplay: ' + rp : '') +
+            '\n\nIf you have any questions, feel free to leave a comment or message me. I’ll do my best to answer each one.' +
+            (nx ? '\n\nNext live session: ' + dayEnLong(nx) + ', ' + timeEn(nx) + '\n' + topicLinesEn(nx) + '\nSee you there!' : '');
+      default:
+        return zh
+          ? '大家好！謝謝大家一直以來的支持 🙂\n\n這次的線上直播，想跟大家聊聊這個主題：\n\n' + topicLinesZh(s) +
+            '\n\n時間：' + whenZh(s) + '\n平台：' + PLAT[s.plat] + ' 線上直播\n' + joinZh(s) +
+            '\n\n我會用心準備實用的內容，直播時也歡迎直接提問，到時候見！'
+          : 'Hi everyone! Thank you all for your support 🙂\n\nIn my next live session, I’d love to talk about:\n\n' + topicLinesEn(s) +
+            '\n\nWhen: ' + dayEnLong(s) + ', ' + timeEn(s) + '\nWhere: Live on ' + PLAT[s.plat] + '\n' + joinEn(s) +
+            '\n\nI’ll make sure it’s practical and useful, and you’re welcome to ask questions during the live. See you there!';
+    }
+  }
+  function drawKinds() {
+    var box = $('kinds'); box.textContent = '';
+    KINDS.forEach(function (k) {
+      box.appendChild(chip(k[1], st.kind === k[0], function () { st.kind = k[0]; st.mEdited = false; render(true); }));
+    });
+    var k = KINDS.filter(function (x) { return x[0] === st.kind; })[0] || KINDS[0];
+    $('kind-note').textContent = k[2] + (k[0] !== 'all' ? '（用目前選的場次：' + dayZh(cur()) + '）' : '');
+    $('replay-wrap').hidden = st.kind !== 'after';
+    if ($('replay') !== document.activeElement) $('replay').value = cur().replay || '';
+  }
+  $('replay').addEventListener('input', function () { cur().replay = $('replay').value; st.mEdited = false; render(true, true); });
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+
+  // ---------------- drawing it all ----------------
+  function changed(keepWheels) { st.mEdited = false; render(keepWheels); }
+  // (typing: keepInputs leaves the fields being typed in alone)
+  function render(keepWheels) {
+    drawList();
+    drawEdit();
+    if (!keepWheels) syncWheels();
+    drawKinds();
+    $('pic-note').textContent = st.layout === 'one' ? '單場海報用目前選的場次：' + whenZh(cur()) : '系列預告會列出全部 ' + st.list.length + ' 場。';
+    $('series-title-wrap').hidden = st.layout !== 'series';
+    paint();
+    if (!st.mEdited) $('m1').value = writeMsg();
+    grow($('m1'));
+    store();
+  }
+  $('stitle').addEventListener('input', function () { st.stitle = $('stitle').value; paint(); store(); });
+  $('m1').addEventListener('input', function () { st.mEdited = true; grow($('m1')); });
+  window.addEventListener('resize', function () { grow($('m1')); });
+  [['seg-size', 'size'], ['seg-lang', 'lang'], ['seg-layout', 'layout']].forEach(function (p) {
+    $(p[0]).addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      st[p[1]] = b.dataset.v;
+      if (p[1] === 'lang') st.mEdited = false;
+      pressSegs(); render(true);
+    });
+  });
+  function pressSegs() {
+    [['seg-size', 'size'], ['seg-lang', 'lang'], ['seg-layout', 'layout']].forEach(function (p) {
+      $(p[0]).querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === st[p[1]] ? 'true' : 'false'); });
+    });
+  }
+
+  // ---------------- share / save / copy ----------------
+  function fileName() { return st.layout === 'series' ? 'live-sessions.png' : 'live-' + cur().date + '.png'; }
+  var ready = null, readyT = null;
+  function prepare() {
+    ready = null; clearTimeout(readyT);
+    readyT = setTimeout(function () { $('pic').toBlob(function (b) { ready = b; }, 'image/png'); }, 250);
+  }
+  function blob() { return ready ? Promise.resolve(ready) : new Promise(function (r) { $('pic').toBlob(r, 'image/png'); }); }
+  function save() {
+    blob().then(function (b) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(b); a.download = fileName();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    });
+  }
+  function share() {
+    function go(b) {
+      var f = new File([b], fileName(), { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).catch(function () {});
+      else { save(); $('share-note').textContent = '這台裝置不能直接分享，已改成下載圖片。'; }
+    }
+    if (ready) go(ready); else blob().then(go);
+  }
+  $('save').onclick = save;
+  $('share').onclick = share;
+  $('share2').onclick = share;
+  function copy(b) {
+    var t = $('m1').value, label = b.textContent;
+    function done(ok) { b.textContent = ok ? '已複製 ✓' : '請手動複製'; setTimeout(function () { b.textContent = label; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  }
+  $('copy').onclick = function () { copy($('copy')); };
+  $('copy2').onclick = function () { copy($('copy2')); };
+
+  // ---------------- the phone bar ----------------
+  function drawMini() {
+    var big = $('pic'), mini = $('mini'), h = 96, w = Math.round(h * big.width / big.height);
+    mini.width = w; mini.height = h;
+    mini.getContext('2d').drawImage(big, 0, 0, w, h);
+  }
+  $('thumb').onclick = function () { $('pic-panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { $('mbar').classList.toggle('away', e.isIntersecting); });
+    }, { threshold: 0.35 }).observe($('pic'));
+  }
+
+  restore();
+  order();
+  remember(cur());
+  $('stitle').value = st.stitle;
+  pressSegs();
+  render();
+})();
+</script>
+</body>
+</html>

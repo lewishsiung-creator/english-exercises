@@ -7720,6 +7720,24 @@ a form where Lewis types a student's name and class time and gets that page.
   and in Taiwan Chinese, and list each 時段 as the day on one line and the
   time under it, with a blank line between. A typed name adds 「Hi Vicky,」 /
   「Vicky 您好，」 on top.
+- **`/course/live/`** — 直播時間表 (2026-12-02), his online live sessions:
+  Zoom first (link, meeting ID, passcode), later YouTube / Facebook /
+  Instagram. Up to eight sessions, kept in date order, each with a date, a
+  time (the same wheels), a length, a 類別 (職場英語 gold / 親子英語 white,
+  never a new colour), and the topic in Chinese and English side by side;
+  topics typed before come back as 用過的主題 chips. Two pictures: 單場海報
+  (the 類別 pill and 「LIVE ON ZOOM」, the topic large — Chinese white, English
+  gold — and the date and time; on 16:9 the date as a calendar leaf on the
+  right) and 系列預告 (「Live Sessions (December 2026)」 and every session,
+  two columns past four). Bottom right is always #職場英語教練; a 親子英語
+  session adds #親子英語 beside it. Chinese topics break between
+  characters, after a 「，」 where they can, never starting a line with
+  punctuation. Five messages, in Taiwan Chinese or English, each thanking
+  people for their support and saying he prepares with care: 預告 (one /
+  all), 前一天提醒, 開播前提醒 (10 minutes), 直播後感謝 (replay link, next
+  session). Links go only into the messages, never onto the picture.
+  Remembered on the device (`course-live-v1`); linked from 時段選項 and
+  上課時間表.
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no
