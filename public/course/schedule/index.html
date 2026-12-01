@@ -36,7 +36,9 @@
      own English words; the mark sits after the time on the 清單 picture, as
      a white ring and a gold line on the 月曆 picture, and in the 月初公告.
      閱讀課 / 口說課 (2026-12-02) join them, with 「閱讀／口說輪流」 to mark
-     the classes shown as reading, speaking, reading… in one tap.
+     the classes shown as reading, speaking, reading… in one tap. On the 清單
+     picture every mark is a pill in one column after the longest time
+     (口說課 white, the rest gold); on the 月曆 picture a 口說課 day is white.
 
      This device remembers the class dates of each month, the time of each
      weekday and the picture style (localStorage only), so the day-before
@@ -1004,26 +1006,46 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     return list.map(function (d) {
       var off = isOff(d);
       return { d: mmdd(d), w: WD_SHORT[d.getDay()], t: off ? 'Class off' : timeText(d.getDay()), off: off,
-               why: off ? whyShort(d) : '', tag: !off && tagOf(d) ? tagOf(d).label : '', done: st.showDone && isDone(d) };
+               why: off ? whyShort(d) : '', tag: !off && tagOf(d) ? tagOf(d).label : '', tagId: !off && tagOf(d) ? tagOf(d).id : '',
+               done: st.showDone && isDone(d) };
     });
   }
   // where the columns go at size S, measured over every row so the times
-  // line up
+  // line up — and the marks too (2026-12-02): every Reading / Speaking /
+  // Sprint pill and every reason starts at one x, after the longest time
   function listCols(g, rows, x0, S, mixed) {
-    var anyDone = rows.some(function (r) { return r.done; }), c = { S: S, ws: Math.round(S * 0.62) };
+    var anyDone = rows.some(function (r) { return r.done; }), c = { S: S, ws: Math.round(S * 0.62), ps: Math.round(S * 0.56) };
     g.font = '700 ' + S + 'px ' + SANS;
     c.dw = Math.max.apply(null, rows.map(function (r) { return g.measureText(r.d).width; }).concat([0]));
-    c.tw = Math.max.apply(null, rows.map(function (r) {
-      g.font = '700 ' + S + 'px ' + SANS; var x = g.measureText(r.t).width;
-      if (r.why || r.tag) { g.font = '600 ' + c.ws + 'px ' + SANS; x += S * (r.done ? 1.1 : 0.3) + g.measureText(r.why || r.tag).width; }
-      return x;
+    c.tt = Math.max.apply(null, rows.map(function (r) {
+      g.font = (r.off ? '700 ' : '600 ') + S + 'px ' + SANS; return g.measureText(r.t).width;
     }).concat([0]));
+    c.gap = S * (anyDone ? 1.15 : 0.45);
+    c.mw = Math.max.apply(null, rows.map(function (r) {
+      if (r.tag) { g.font = '700 ' + c.ps + 'px ' + SANS; return g.measureText(r.tag).width + c.ps * 1.3; }
+      if (r.why) { g.font = '600 ' + c.ws + 'px ' + SANS; return g.measureText(r.why).width; }
+      return 0;
+    }).concat([0]));
+    c.tw = c.tt + (c.mw ? c.gap + c.mw : 0);
     g.font = '600 ' + c.ws + 'px ' + SANS;
     c.ww = mixed ? Math.max.apply(null, rows.map(function (r) { return g.measureText(r.w).width; }).concat([0])) : 0;
     c.xw = x0 + c.dw + S * 0.34;
     c.xt = mixed ? c.xw + c.ww + S * 0.62 : x0 + c.dw + S * 0.72;
-    c.total = c.xt + c.tw - x0 + (anyDone ? S * 1.05 : 0);
+    c.xm = c.xt + c.tt + c.gap;
+    c.total = c.xt + c.tw - x0 + (anyDone && !c.mw ? S * 1.05 : 0);
     return c;
+  }
+  // a mark as a pill: Speaking white, every other mark gold, navy words
+  function pill(g, text, id, x, y, c, dim) {
+    var h = c.ps * 1.6, w, r = h / 2, top = y - c.ps * 0.38 - h / 2;
+    g.font = '700 ' + c.ps + 'px ' + SANS; w = g.measureText(text).width + c.ps * 1.3;
+    g.save(); g.globalAlpha = dim ? 0.5 : 1;
+    g.beginPath();
+    g.moveTo(x + r, top); g.lineTo(x + w - r, top); g.arc(x + w - r, top + r, r, -Math.PI / 2, Math.PI / 2);
+    g.lineTo(x + r, top + h); g.arc(x + r, top + r, r, Math.PI / 2, Math.PI * 1.5); g.closePath();
+    g.fillStyle = id === 'speaking' ? '#fff' : GOLD; g.fill();
+    g.fillStyle = NAVY; g.fillText(text, x + c.ps * 0.65, y - c.ps * 0.02);
+    g.restore();
   }
   function listRow(g, r, c, x0, y, mixed) {
     // a finished class is dimmed, with a gold tick after its time
@@ -1034,9 +1056,9 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     if (r.done) tick(g, c.xt + g.measureText(r.t).width + c.S * 0.32, y - c.S * 0.04, c.S * 0.62, GOLD);
     // the reason after 「Class off」, or the mark (Sprint class) after the
     // time: smaller, in gold
-    if (r.why || r.tag) {
-      var rx = c.xt + g.measureText(r.t).width + c.S * (r.done ? 1.1 : 0.3);
-      g.font = '600 ' + c.ws + 'px ' + SANS; g.fillStyle = r.done ? 'rgba(244,182,63,.5)' : 'rgba(244,182,63,.85)'; g.fillText(r.why || r.tag, rx, y);
+    if (r.tag) pill(g, r.tag, r.tagId, c.xm, y, c, r.done);
+    else if (r.why) {
+      g.font = '600 ' + c.ws + 'px ' + SANS; g.fillStyle = r.done ? 'rgba(244,182,63,.5)' : 'rgba(244,182,63,.85)'; g.fillText(r.why, c.xm, y);
     }
   }
 
@@ -1126,14 +1148,15 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       var on = !!st.picked[key(d)], off = on && isOff(d), done = on && st.showDone && isDone(d);
       round(g, x + pad, y + pad, cw - pad * 2, rh - pad * 2, compact ? 9 : 14);
       if (done) { g.fillStyle = 'rgba(255,255,255,.16)'; g.fill(); }
-      else if (on && !off) { g.fillStyle = GOLD; g.fill(); }
+      // a 口說課 is white, like its pill on the 清單 picture; every other class gold
+      else if (on && !off) { g.fillStyle = tagOf(d) && tagOf(d).id === 'speaking' ? '#fff' : GOLD; g.fill(); }
       else if (off) {
         g.save(); g.setLineDash([8, 6]); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2.5; g.stroke(); g.restore();
       } else { g.fillStyle = 'rgba(255,255,255,.06)'; g.fill(); }
 
       if (on && !off && !done && tagOf(d)) {
         round(g, x + pad + 3, y + pad + 3, cw - pad * 2 - 6, rh - pad * 2 - 6, compact ? 6 : 11);
-        g.strokeStyle = '#fff'; g.lineWidth = compact ? 2.5 : 3; g.stroke();
+        g.strokeStyle = tagOf(d).id === 'speaking' ? GOLD : '#fff'; g.lineWidth = compact ? 2.5 : 3; g.stroke();
       }
       if (compact) {
         var ns = Math.round(Math.min(cw, rh) * 0.46);

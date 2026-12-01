@@ -7684,6 +7684,10 @@ a form where Lewis types a student's name and class time and gets that page.
   course) are two more kinds (「Reading class」, 「Speaking class」), and the
   「閱讀／口說輪流」 chip marks the classes shown as reading, speaking,
   reading… in date order in one tap; tapping it again takes those marks off.
+  On the 清單 picture every mark (and every 停課 reason) now starts in one
+  column after the longest time, and a mark is a pill — 口說課 white, every
+  other mark gold, navy words; on the 月曆 picture a 口說課 day is filled
+  white (gold ring) so the two kinds tell apart at a glance.
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no
