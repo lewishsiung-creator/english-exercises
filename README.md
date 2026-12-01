@@ -7673,6 +7673,13 @@ a form where Lewis types a student's name and class time and gets that page.
   month. The file is named class-time-2026-12-to-2027-02.png.
   The small calendars can't say 「Class off」 in the box, so their gold line
   lists every class off, with or without a reason (「3/31 Class off」).
+  特別標註 (2026-12-02, first used for his 4/7 and 4/14 衝刺課): an open-able
+  box under 停課原因 — pick 衝刺課 / 複習課 / 補課 / 其他 (his own English),
+  then tap the class dates it goes on. The mark is written small in gold
+  after the time on the 清單 picture (「Sprint class」), as a white ring inside
+  the gold box plus the gold line (「4/7 & 4/14 Sprint classes」) on the 月曆
+  picture, and in the 月初公告 (「Also, 4/7 and 4/14 will be sprint classes.」).
+  Remembered with the dates (`tag`, `tagKind`, `tagText`).
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no

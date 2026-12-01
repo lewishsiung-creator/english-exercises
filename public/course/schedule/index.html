@@ -32,6 +32,10 @@
      goes two by two with the times in the fourth place), and the 月初公告 for
      all of them.
 
+     特別標註 (2026-12-02): classes can be marked 衝刺課 / 複習課 / 補課 or his
+     own English words; the mark sits after the time on the 清單 picture, as
+     a white ring and a gold line on the 月曆 picture, and in the 月初公告.
+
      This device remembers the class dates of each month, the time of each
      weekday and the picture style (localStorage only), so the day-before
      reminder can be written weeks later from the same dates. Nothing leaves
@@ -221,6 +225,14 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
 .span-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 .span-row .lab { margin: 0; }
 
+/* 特別標註: a class marked as 衝刺課 etc. */
+.tag-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.tag-box summary { cursor: pointer; font: 700 14px var(--font-zh); color: var(--ink); list-style: none; padding: 4px 0; }
+.tag-box summary::-webkit-details-marker { display: none; }
+.tag-box summary::before { content: "＋"; display: inline-block; width: 18px; color: var(--navy); }
+.tag-box[open] summary::before { content: "－"; }
+.tag-box .row-chips { margin-top: 8px; }
+
 /* the reason for each class off */
 #why-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 .why { padding: 12px 0; border-top: 1px dashed var(--line); }
@@ -313,6 +325,15 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         <span class="lab">停課原因<span class="hint">會寫進 LINE 訊息和圖片</span></span>
         <div id="why-list"></div>
       </div>
+
+      <details class="tag-box" id="tag-box" hidden>
+        <summary>特別標註<span class="hint">例如衝刺課，會寫進圖片和公告</span></summary>
+        <div class="row-chips" id="tag-kinds"></div>
+        <div class="why-other" id="tag-other" hidden><span>英文</span><input id="tag-in" placeholder="final review" aria-label="標註（英文）"></div>
+        <div class="grp">點日期加上或取消</div>
+        <div class="row-chips" id="tag-dates"></div>
+        <p class="why-ex" id="tag-ex"></p>
+      </details>
     </section>
 
     <section class="panel">
@@ -405,7 +426,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     times: { 1: { start: 19 * 60 + 30, len: 60 } },   // one time per weekday
     def: { start: 19 * 60 + 30, len: 60 },            // for a weekday not set yet
     editW: 1, lastWs: [1],
-    size: 'square', look: 'list', span: 1, showDone: true, why: {}, titleEdited: false, m1Edited: false, m2Edited: false
+    size: 'square', look: 'list', span: 1, tag: {}, tagKind: 'sprint', tagText: '', showDone: true, why: {}, titleEdited: false, m1Edited: false, m2Edited: false
   };
 
   // the month to start on: this one in its first week, otherwise the next
@@ -500,6 +521,42 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     return t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
   }
 
+  // a class marked as special (2026-12-02): the chip, the words on the
+  // picture, and the start-of-month note for one class and for several
+  var TAGS = [
+    ['sprint', '衝刺課', 'Sprint class',  'a sprint class',  'sprint classes'],
+    ['review', '複習課', 'Review class',  'a review class',  'review classes'],
+    ['makeup', '補課',   'Make-up class', 'a make-up class', 'make-up classes'],
+    ['other',  '其他',   null, null, null]
+  ];
+  function tagOf(d) {
+    var id = st.tag[key(d)];
+    if (!id || !st.picked[key(d)] || isOff(d)) return null;
+    if (id === 'other') {
+      var x = (st.tagText || '').trim().replace(/[.。]+$/, '');
+      return x ? { id: 'other', label: x.charAt(0).toUpperCase() + x.slice(1), one: x, many: x } : null;
+    }
+    var row = TAGS.filter(function (t) { return t[0] === id; })[0];
+    return row ? { id: id, label: row[2], one: row[3], many: row[4] } : null;
+  }
+  // the marked classes, grouped by their mark, in date order
+  function tagGroups() {
+    var out = [], by = {};
+    monthDates().forEach(function (d) {
+      var t = tagOf(d); if (!t) return;
+      if (!by[t.label]) { by[t.label] = { t: t, ds: [] }; out.push(by[t.label]); }
+      by[t.label].ds.push(d);
+    });
+    return out;
+  }
+  // 「4/7 & 4/14 Sprint classes」
+  // (「Sprint classes」 when there are several)
+  function tagNotes() {
+    return tagGroups().map(function (gr) {
+      return gr.ds.map(md).join(' & ') + ' ' + gr.t.label + (gr.ds.length > 1 && gr.t.id !== 'other' ? 'es' : '');
+    });
+  }
+
   // a class is finished once its end time has passed
   function isDone(d) {
     if (!st.picked[key(d)] || isOff(d)) return false;
@@ -533,7 +590,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   }
 
   // forget this month's dates (other months are kept)
-  function clearMonth() { allDays().forEach(function (d) { delete st.picked[key(d)]; delete st.off[key(d)]; }); }
+  function clearMonth() { allDays().forEach(function (d) { delete st.picked[key(d)]; delete st.off[key(d)]; delete st.tag[key(d)]; }); }
   function hasMonth() { return allDays().some(function (d) { return st.picked[key(d)]; }); }
 
   // ---------------- remembered on this device ----------------
@@ -541,7 +598,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   function store() {
     try {
       localStorage.setItem(SAVE, JSON.stringify({ picked: st.picked, off: st.off, why: st.why, times: st.times, def: st.def,
-        lastWs: st.lastWs, look: st.look, size: st.size, span: st.span, showDone: st.showDone }));
+        lastWs: st.lastWs, look: st.look, size: st.size, span: st.span, tag: st.tag, tagKind: st.tagKind, tagText: st.tagText, showDone: st.showDone }));
     } catch (e) {}
   }
   function restore() {
@@ -561,6 +618,9 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       if (o.size === 'wide' || o.size === 'square') st.size = o.size;
       if (o.showDone === false) st.showDone = false;
       if (o.span >= 1 && o.span <= 3) st.span = o.span;
+      Object.keys(o.tag || {}).forEach(function (k) { if (keep(k)) st.tag[k] = o.tag[k]; });
+      if (o.tagKind) st.tagKind = o.tagKind;
+      if (typeof o.tagText === 'string') st.tagText = o.tagText;
     } catch (e) {}
   }
 
@@ -819,7 +879,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         fitFont(g, lg, 600, 32, 832);
         g.fillStyle = 'rgba(255,255,255,.88)'; g.fillText(lg, 124, 244);
         // and the classes off with a reason, small, in gold
-        var notes = offNotes().join('   ·   ');
+        var notes = offNotes().concat(tagNotes()).join('   ·   ');
         if (notes) { fitFont(g, notes, 600, 24, 832); g.fillStyle = GOLD; g.fillText(notes, 124, 284); }
         // the calendar moves down a little to make room for that line
         if (notes) paintCal(g, 124, 832, 342, 360, 888, monthsIn()[0]); else paintCal(g, 124, 832, 318, 338, 884, monthsIn()[0]);
@@ -865,7 +925,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       var lg = legendLine();
       y += wide ? 62 : 58;
       fitFont(g, lg, 600, wide ? 34 : 30, CW); g.fillStyle = 'rgba(255,255,255,.88)'; g.fillText(lg, L, y);
-      var notes = offNotes(true).join('   ·   ');
+      var notes = offNotes(true).concat(tagNotes()).join('   ·   ');
       if (notes) { y += wide ? 44 : 40; fitFont(g, notes, 600, wide ? 26 : 24, CW); g.fillStyle = GOLD; g.fillText(notes, L, y); }
     }
     var top = y + 34;
@@ -928,7 +988,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       g.fillStyle = '#fff'; fitFont(g, p[1], 700, many ? 40 : 50, maxW); g.fillText(p[1], x, yy + (many ? 44 : 58));
     });
     var ny = y + gap * gs.length;
-    offNotes(small).slice(0, 3).forEach(function (t, i) {
+    offNotes(small).concat(tagNotes()).slice(0, 3).forEach(function (t, i) {
       g.fillStyle = GOLD; fitFont(g, t, 600, small ? 24 : 30, maxW); g.fillText(t, x, ny + (small ? 34 : 42) * i);
     });
   }
@@ -939,7 +999,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     return list.map(function (d) {
       var off = isOff(d);
       return { d: mmdd(d), w: WD_SHORT[d.getDay()], t: off ? 'Class off' : timeText(d.getDay()), off: off,
-               why: off ? whyShort(d) : '', done: st.showDone && isDone(d) };
+               why: off ? whyShort(d) : '', tag: !off && tagOf(d) ? tagOf(d).label : '', done: st.showDone && isDone(d) };
     });
   }
   // where the columns go at size S, measured over every row so the times
@@ -950,7 +1010,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     c.dw = Math.max.apply(null, rows.map(function (r) { return g.measureText(r.d).width; }).concat([0]));
     c.tw = Math.max.apply(null, rows.map(function (r) {
       g.font = '700 ' + S + 'px ' + SANS; var x = g.measureText(r.t).width;
-      if (r.why) { g.font = '600 ' + c.ws + 'px ' + SANS; x += S * 0.3 + g.measureText(r.why).width; }
+      if (r.why || r.tag) { g.font = '600 ' + c.ws + 'px ' + SANS; x += S * (r.done ? 1.1 : 0.3) + g.measureText(r.why || r.tag).width; }
       return x;
     }).concat([0]));
     g.font = '600 ' + c.ws + 'px ' + SANS;
@@ -967,10 +1027,11 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     if (mixed) { g.font = '600 ' + c.ws + 'px ' + SANS; g.fillStyle = r.done ? 'rgba(255,255,255,.3)' : 'rgba(255,255,255,.6)'; g.fillText(r.w, c.xw, y); }
     g.font = (r.off ? '700 ' : '600 ') + c.S + 'px ' + SANS; g.fillStyle = r.off ? GOLD : ink; g.fillText(r.t, c.xt, y);
     if (r.done) tick(g, c.xt + g.measureText(r.t).width + c.S * 0.32, y - c.S * 0.04, c.S * 0.62, GOLD);
-    // the reason, smaller, after 「Class off」
-    if (r.why) {
-      var rx = c.xt + g.measureText(r.t).width + c.S * 0.3;
-      g.font = '600 ' + c.ws + 'px ' + SANS; g.fillStyle = 'rgba(244,182,63,.8)'; g.fillText(r.why, rx, y);
+    // the reason after 「Class off」, or the mark (Sprint class) after the
+    // time: smaller, in gold
+    if (r.why || r.tag) {
+      var rx = c.xt + g.measureText(r.t).width + c.S * (r.done ? 1.1 : 0.3);
+      g.font = '600 ' + c.ws + 'px ' + SANS; g.fillStyle = r.done ? 'rgba(244,182,63,.5)' : 'rgba(244,182,63,.85)'; g.fillText(r.why || r.tag, rx, y);
     }
   }
 
@@ -1065,6 +1126,10 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         g.save(); g.setLineDash([8, 6]); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2.5; g.stroke(); g.restore();
       } else { g.fillStyle = 'rgba(255,255,255,.06)'; g.fill(); }
 
+      if (on && !off && !done && tagOf(d)) {
+        round(g, x + pad + 3, y + pad + 3, cw - pad * 2 - 6, rh - pad * 2 - 6, compact ? 6 : 11);
+        g.strokeStyle = '#fff'; g.lineWidth = compact ? 2.5 : 3; g.stroke();
+      }
       if (compact) {
         var ns = Math.round(Math.min(cw, rh) * 0.46);
         g.font = (on ? '800 ' : '500 ') + ns + 'px ' + SANS;
@@ -1132,6 +1197,12 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     if (offs.length) txt += 'Please note there’s no class on ' + joinAnd(offs.map(function (d) {
       var w = whyWords(d); return md(d) + (w ? ' (' + w + ')' : '');
     })) + '.\n';
+    // 「Also, 4/7 and 4/14 will be sprint classes.」
+    tagGroups().forEach(function (gr, i) {
+      var lead = offs.length || i ? 'Also, ' : 'Please note ', ds = joinAnd(gr.ds.map(md));
+      txt += gr.t.id === 'other' ? lead + ds + ': ' + gr.t.one + '.\n'
+        : lead + ds + ' will be ' + (gr.ds.length > 1 ? gr.t.many : gr.t.one) + '.\n';
+    });
     if (first) txt += '\nSee you on ' + WD_EN[first.getDay()] + ' (' + md(first) + ')!';
     return txt.replace(/\s+$/, '');
   }
@@ -1180,6 +1251,33 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     });
   }
 
+  // 特別標註: pick the mark, then tap the dates it goes on
+  function drawTags(list) {
+    var cls = list.filter(function (d) { return !isOff(d); }), box = $('tag-box');
+    box.hidden = !cls.length;
+    if (cls.some(function (d) { return st.tag[key(d)]; })) box.open = true;
+    var kinds = $('tag-kinds'); kinds.textContent = '';
+    TAGS.forEach(function (t) {
+      kinds.appendChild(chip(t[1], st.tagKind === t[0], function () {
+        st.tagKind = t[0]; changed(true);
+        if (t[0] === 'other') $('tag-in').focus();
+      }));
+    });
+    $('tag-other').hidden = st.tagKind !== 'other';
+    var ds = $('tag-dates'); ds.textContent = '';
+    cls.forEach(function (d) {
+      var k = key(d), on = st.tag[k] === st.tagKind;
+      var b = chip(md(d) + '（' + WD[d.getDay()] + '）', on, function () {
+        if (on) delete st.tag[k]; else st.tag[k] = st.tagKind;
+        changed(true);
+      });
+      if (st.tag[k] && !on) b.classList.add('some');   // marked with another kind
+      ds.appendChild(b);
+    });
+    $('tag-ex').textContent = tagNotes().join('　');
+  }
+  $('tag-in').addEventListener('input', function () { st.tagText = $('tag-in').value; st.m1Edited = false; render(true, true); });
+
   function changed(keepWheels) { st.m1Edited = st.m2Edited = false; render(keepWheels); }
 
   function render(keepWheels, keepWhy) {
@@ -1190,6 +1288,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     drawCal(list);
     if (!keepWhy) drawWhy(list);
     else list.filter(isOff).forEach(function (d) { var e = $('why-ex-' + key(d)); if (e) e.textContent = whySentence(d); });
+    drawTags(list);
     $('show-done-wrap').hidden = !list.some(isDone);
     drawTime(list);
     if (!keepWheels) syncWheels();
@@ -1326,6 +1425,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   }
 
   restore();
+  $('tag-in').value = st.tagText;
   pressSegs();
   fillEmpty(st.lastWs);
   render();
