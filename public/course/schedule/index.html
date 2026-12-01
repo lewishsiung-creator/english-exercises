@@ -431,7 +431,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     times: { 1: { start: 19 * 60 + 30, len: 60 } },   // one time per weekday
     def: { start: 19 * 60 + 30, len: 60 },            // for a weekday not set yet
     editW: 1, lastWs: [1],
-    size: 'square', look: 'list', span: 1, tag: {}, tagKind: 'sprint', tagText: '', showDone: true, why: {}, titleEdited: false, m1Edited: false, m2Edited: false
+    size: 'square', look: 'list', span: 1, tag: {}, tagKind: 'reading', tagText: '', showDone: true, why: {}, titleEdited: false, m1Edited: false, m2Edited: false
   };
 
   // the month to start on: this one in its first week, otherwise the next
@@ -528,23 +528,27 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
 
   // a class marked as special (2026-12-02): the chip, the words on the
   // picture, and the start-of-month note for one class and for several
+  // (chip, picture, picture for several, note for one, note for several;
+  // 閱讀課 / 口說課 say Reading / Speaking on the picture, his choice)
   var TAGS = [
-    ['sprint', '衝刺課', 'Sprint class',  'a sprint class',  'sprint classes'],
-    ['review', '複習課', 'Review class',  'a review class',  'review classes'],
-    ['makeup', '補課',   'Make-up class', 'a make-up class', 'make-up classes'],
-    ['reading',  '閱讀課', 'Reading class',  'a reading class',  'reading classes'],
-    ['speaking', '口說課', 'Speaking class', 'a speaking class', 'speaking classes'],
-    ['other',  '其他',   null, null, null]
+    ['reading',  '閱讀課', 'Reading',       'Reading',         'a reading class',  'reading classes'],
+    ['speaking', '口說課', 'Speaking',      'Speaking',        'a speaking class', 'speaking classes'],
+    ['sprint',   '衝刺課', 'Sprint class',  'Sprint classes',  'a sprint class',   'sprint classes'],
+    ['review',   '複習課', 'Review class',  'Review classes',  'a review class',   'review classes'],
+    ['makeup',   '補課',   'Make-up class', 'Make-up classes', 'a make-up class',  'make-up classes'],
+    ['other',    '其他',   null, null, null, null]
   ];
   function tagOf(d) {
     var id = st.tag[key(d)];
     if (!id || !st.picked[key(d)] || isOff(d)) return null;
     if (id === 'other') {
       var x = (st.tagText || '').trim().replace(/[.。]+$/, '');
-      return x ? { id: 'other', label: x.charAt(0).toUpperCase() + x.slice(1), one: x, many: x } : null;
+      if (!x) return null;
+      x = x.charAt(0).toUpperCase() + x.slice(1);
+      return { id: 'other', label: x, labels: x, one: x, many: x };
     }
     var row = TAGS.filter(function (t) { return t[0] === id; })[0];
-    return row ? { id: id, label: row[2], one: row[3], many: row[4] } : null;
+    return row ? { id: id, label: row[2], labels: row[3], one: row[4], many: row[5] } : null;
   }
   // the marked classes, grouped by their mark, in date order
   function tagGroups() {
@@ -554,14 +558,29 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       if (!by[t.label]) { by[t.label] = { t: t, ds: [] }; out.push(by[t.label]); }
       by[t.label].ds.push(d);
     });
+    // with more than one kind, each gets a letter for the small calendars
+    // (R Reading, S Speaking, K Kit 衝刺課); a second S becomes its next letter
+    var used = {};
+    out.forEach(function (gr) {
+      var w = gr.t.label.replace(/[^A-Za-z]/g, '').toUpperCase() || 'ABCDEFG', c = w[0];
+      for (var i = 1; used[c] && i < w.length; i++) c = w[i];
+      used[c] = 1; gr.code = c;
+    });
     return out;
   }
-  // 「4/7 & 4/14 Sprint classes」
-  // (「Sprint classes」 when there are several)
+  // the letter of a class's kind, when the months shown have several kinds
+  function tagCode(d) {
+    var k = key(d), gs = tagGroups();
+    if (gs.length < 2) return '';
+    for (var i = 0; i < gs.length; i++) if (gs[i].ds.some(function (x) { return key(x) === k; })) return gs[i].code;
+    return '';
+  }
+  // one kind: 「4/7 & 4/14 Sprint classes」; several: what the letters mean
+  // (「R = Reading · S = Speaking · K = Kit 衝刺課」)
   function tagNotes() {
-    return tagGroups().map(function (gr) {
-      return gr.ds.map(md).join(' & ') + ' ' + gr.t.label + (gr.ds.length > 1 && gr.t.id !== 'other' ? 'es' : '');
-    });
+    var gs = tagGroups();
+    if (gs.length > 1) return gs.map(function (gr) { return gr.code + ' = ' + gr.t.label; });
+    return gs.map(function (gr) { return gr.ds.map(md).join(' & ') + ' ' + (gr.ds.length > 1 ? gr.t.labels : gr.t.label); });
   }
 
   // a class is finished once its end time has passed
@@ -1154,9 +1173,20 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         g.save(); g.setLineDash([8, 6]); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2.5; g.stroke(); g.restore();
       } else { g.fillStyle = 'rgba(255,255,255,.06)'; g.fill(); }
 
+      // several kinds: the kind under the number — its word in a big box,
+      // its letter in a small one (instead of the time)
+      var code = on && !off && !done ? tagCode(d) : '';
       if (on && !off && !done && tagOf(d)) {
         round(g, x + pad + 3, y + pad + 3, cw - pad * 2 - 6, rh - pad * 2 - 6, compact ? 6 : 11);
         g.strokeStyle = tagOf(d).id === 'speaking' ? GOLD : '#fff'; g.lineWidth = compact ? 2.5 : 3; g.stroke();
+      }
+      if (compact && code) {
+        var ns2 = Math.round(Math.min(cw, rh) * 0.4);
+        g.font = '800 ' + ns2 + 'px ' + SANS; g.fillStyle = NAVY;
+        g.fillText(String(d.getDate()), cx, y + rh * 0.47);
+        g.font = '800 ' + Math.round(rh * 0.25) + 'px ' + SANS;
+        g.fillText(code, cx, y + rh * 0.82);
+        return;
       }
       if (compact) {
         var ns = Math.round(Math.min(cw, rh) * 0.46);
@@ -1180,7 +1210,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         g.fillStyle = off ? 'rgba(255,255,255,.5)' : NAVY;
         g.fillText(String(d.getDate()), cx, y + rh * 0.47);
         // as large as fits, with room either side
-        var label = off ? 'Class off' : shortT(tm(d.getDay()).start);
+        var label = off ? 'Class off' : code ? tagOf(d).label : shortT(tm(d.getDay()).start);
         fitFont(g, label, 700, off ? Math.round(Math.min(21, rh * 0.2)) : Math.round(Math.min(27, rh * 0.25)), cw - pad * 2 - 22);
         g.fillStyle = off ? GOLD : NAVY;
         g.fillText(label, cx, y + rh * 0.8);
@@ -1225,8 +1255,13 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     if (offs.length) txt += 'Please note there’s no class on ' + joinAnd(offs.map(function (d) {
       var w = whyWords(d); return md(d) + (w ? ' (' + w + ')' : '');
     })) + '.\n';
-    // 「Also, 4/7 and 4/14 will be sprint classes.」
-    tagGroups().forEach(function (gr, i) {
+    // 「Also, 4/7 and 4/14 will be sprint classes.」; several kinds as a
+    // short list (「• Reading: 1/6, 1/20」)
+    var tgs = tagGroups();
+    if (tgs.length > 1) txt += '\nHere’s what each class will be:\n' + tgs.map(function (gr) {
+      return '• ' + gr.t.label + ': ' + gr.ds.map(md).join(', ');
+    }).join('\n') + '\n';
+    else tgs.forEach(function (gr, i) {
       var lead = offs.length || i ? 'Also, ' : 'Please note ', ds = joinAnd(gr.ds.map(md));
       txt += gr.t.id === 'other' ? lead + ds + ': ' + gr.t.one + '.\n'
         : lead + ds + ' will be ' + (gr.ds.length > 1 ? gr.t.many : gr.t.one) + '.\n';

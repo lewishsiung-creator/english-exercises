@@ -7688,6 +7688,12 @@ a form where Lewis types a student's name and class time and gets that page.
   column after the longest time, and a mark is a pill — 口說課 white, every
   other mark gold, navy words; on the 月曆 picture a 口說課 day is filled
   white (gold ring) so the two kinds tell apart at a glance.
+  Merged with a second version (2026-12-02): 閱讀課 / 口說課 read 「Reading」 /
+  「Speaking」 on the picture (his choice), and with more than one kind of
+  mark in the months shown the 月曆 picture also writes the kind under the
+  number — the word in a big box, its letter in a small one (R / S / K) — and
+  the gold line says what the letters mean (「R = Reading · S = Speaking · K
+  = Kit 衝刺課」). The 月初公告 then lists the kinds (「• Reading: 1/6, 1/20 …」).
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no
