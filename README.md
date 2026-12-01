@@ -7694,6 +7694,17 @@ a form where Lewis types a student's name and class time and gets that page.
   number — the word in a big box, its letter in a small one (R / S / K) — and
   the gold line says what the letters mean (「R = Reading · S = Speaking · K
   = Kit 衝刺課」). The 月初公告 then lists the kinds (「• Reading: 1/6, 1/20 …」).
+- **`/course/slots/`** — 時段選項 (2026-12-02), for a new student choosing a
+  class time: he lists up to six 時段 — one or more weekdays (每週二、四) at
+  one time, on the same swipe wheels and length chips as 上課時間表 — and
+  each gets a number. The picture, in the same Class Time design (square for
+  LINE, 16:9 for a slide), shows 「Choose Your Class Time」, 「Just reply with
+  the number that works best for you.」 (both editable) and each 時段 as a
+  gold disc with its number, the weekdays above and the time below. The LINE
+  message lists them as 「1. Mondays 7:30~8:30pm」 and asks for the number,
+  in English or Chinese (「請回覆最適合您的時段號碼就可以了（例如：1）」),
+  with the student's name if he types it. Remembered on the device only
+  (`course-slots-v1`). Linked from 課程說明頁產生器 and 上課時間表's headers.
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no

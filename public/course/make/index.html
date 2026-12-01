@@ -72,7 +72,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .top .to-list:hover { background: rgba(255,255,255,.1); }
 @media (max-width: 900px) { .top .hlinks { margin-left: auto; } }
 /* two links in the header (上課時間表 added 2026-11-30) */
-.top .hlinks { display: flex; gap: 8px; flex: none; }
+.top .hlinks { display: flex; gap: 8px; flex-wrap: wrap; }
 .top .row { flex-wrap: wrap; }
 /* a phone: the links go on their own line under the title */
 @media (max-width: 560px) {
@@ -274,6 +274,7 @@ details .btns { margin-top: 8px; }
     <h1>課程說明頁產生器</h1>
     <p>填好學員資料 → 複製連結 → 用 LINE 傳給學員</p>
     <nav class="hlinks">
+      <a class="to-list" href="../slots/">時段選項</a>
       <a class="to-list" href="../schedule/">上課時間表</a>
       <a class="to-list" href="../list/">學員清單 →</a>
     </nav>
