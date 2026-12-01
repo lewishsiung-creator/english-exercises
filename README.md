@@ -7680,6 +7680,10 @@ a form where Lewis types a student's name and class time and gets that page.
   the gold box plus the gold line (「4/7 & 4/14 Sprint classes」) on the 月曆
   picture, and in the 月初公告 (「Also, 4/7 and 4/14 will be sprint classes.」).
   Remembered with the dates (`tag`, `tagKind`, `tagText`).
+  閱讀課 / 口說課 (2026-12-02, for 小金魚's reading-week / speaking-week
+  course) are two more kinds (「Reading class」, 「Speaking class」), and the
+  「閱讀／口說輪流」 chip marks the classes shown as reading, speaking,
+  reading… in date order in one tap; tapping it again takes those marks off.
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no

@@ -35,6 +35,8 @@
      特別標註 (2026-12-02): classes can be marked 衝刺課 / 複習課 / 補課 or his
      own English words; the mark sits after the time on the 清單 picture, as
      a white ring and a gold line on the 月曆 picture, and in the 月初公告.
+     閱讀課 / 口說課 (2026-12-02) join them, with 「閱讀／口說輪流」 to mark
+     the classes shown as reading, speaking, reading… in one tap.
 
      This device remembers the class dates of each month, the time of each
      weekday and the picture style (localStorage only), so the day-before
@@ -330,6 +332,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         <summary>特別標註<span class="hint">例如衝刺課，會寫進圖片和公告</span></summary>
         <div class="row-chips" id="tag-kinds"></div>
         <div class="why-other" id="tag-other" hidden><span>英文</span><input id="tag-in" placeholder="final review" aria-label="標註（英文）"></div>
+        <div class="row-chips" id="tag-quick"></div>
         <div class="grp">點日期加上或取消</div>
         <div class="row-chips" id="tag-dates"></div>
         <p class="why-ex" id="tag-ex"></p>
@@ -527,6 +530,8 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     ['sprint', '衝刺課', 'Sprint class',  'a sprint class',  'sprint classes'],
     ['review', '複習課', 'Review class',  'a review class',  'review classes'],
     ['makeup', '補課',   'Make-up class', 'a make-up class', 'make-up classes'],
+    ['reading',  '閱讀課', 'Reading class',  'a reading class',  'reading classes'],
+    ['speaking', '口說課', 'Speaking class', 'a speaking class', 'speaking classes'],
     ['other',  '其他',   null, null, null]
   ];
   function tagOf(d) {
@@ -1264,6 +1269,16 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       }));
     });
     $('tag-other').hidden = st.tagKind !== 'other';
+    // 閱讀／口說輪流 (2026-12-02): the classes shown, in date order, become
+    // 閱讀課, 口說課, 閱讀課… in one tap; tapping again takes the marks off
+    var alt = cls.length > 1 && cls.every(function (d, i) { return st.tag[key(d)] === (i % 2 ? 'speaking' : 'reading'); });
+    var q = $('tag-quick'); q.textContent = '';
+    q.appendChild(chip('閱讀／口說輪流', alt, function () {
+      cls.forEach(function (d, i) {
+        if (alt) delete st.tag[key(d)]; else st.tag[key(d)] = i % 2 ? 'speaking' : 'reading';
+      });
+      changed(true);
+    }));
     var ds = $('tag-dates'); ds.textContent = '';
     cls.forEach(function (d) {
       var k = key(d), on = st.tag[k] === st.tagKind;
