@@ -7705,6 +7705,13 @@ a form where Lewis types a student's name and class time and gets that page.
   in English or Chinese (「請回覆最適合您的時段號碼就可以了（例如：1）」),
   with the student's name if he types it. Remembered on the device only
   (`course-slots-v1`). Linked from 課程說明頁產生器 and 上課時間表's headers.
+  Added the same day: a weekly 時段 can say when it starts (從哪天開始 →
+  「Mondays, from 1/4」 on the picture, 「Mondays 7:30~8:30pm (from 1/4)」 /
+  「每週一 晚上 7:30–8:30（1/4 起）」 in the message); a 時段 can be 單次 —
+  one date, e.g. a trial class (「Saturday (1/9)」 / 「1/9（六）」); and the
+  picture can be in Chinese (圖片文字 English／中文: 「選擇您的上課時段」,
+  「回覆最適合您的時段號碼就可以了。」, 「每週一」 above 「晚上 7:30–8:30」),
+  the 16:9 title then splitting into two even lines (「選擇您的 / 上課時段」).
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no
