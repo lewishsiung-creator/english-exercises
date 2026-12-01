@@ -20,6 +20,12 @@
      week (「Wednesday (1/6)」 / 「1/6（三）」), e.g. a trial class; and the
      picture can be in Chinese (圖片文字 English／中文).
 
+     Message templates (2026-12-02): 範本 1 is his own message word for word
+     (「Always a pleasure! And I genuinely appreciate your trust.」); 範本 2
+     and 3 say the same two things — thank you for your trust, I'll help with
+     care — in other words. Each is in English and in Taiwan Chinese, and
+     lists every 時段 as the day on one line and the time under it.
+
      This device remembers the 時段, the picture size and the message
      language (localStorage only). Nothing leaves the browser. -->
 <meta name="robots" content="noindex, nofollow">
@@ -162,6 +168,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
 .msg-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
 .msg-head h2 { margin: 0; }
 .msg-head .seg { margin-left: auto; }
+.why-ex { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-faint); }
 
 /* phone: a bar that keeps the picture and the two things to send in reach */
 .mbar { display: none; }
@@ -269,7 +276,10 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
           <button type="button" data-v="en" aria-pressed="true">English</button>
         </span>
       </div>
-      <label for="name">學員名字<span class="hint">可以不填</span></label>
+      <span class="lab" style="margin-top:4px">範本<span class="hint">三種說法，都會謝謝學員的信任</span></span>
+      <div class="row-chips" id="tpls"></div>
+      <p class="why-ex" id="tpl-note"></p>
+      <label for="name">學員名字<span class="hint">可以不填；填了會加上稱呼</span></label>
       <input id="name" placeholder="例如：Vicky">
       <label for="m1">和圖片一起傳</label>
       <textarea id="m1" rows="9"></textarea>
@@ -313,7 +323,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       { days: [3], start: 14 * 60, len: 60 },
       { days: [6], start: 10 * 60, len: 60 }
     ],
-    edit: 0, size: 'square', lang: 'en', plang: 'en', title: '', sub: '', name: '', mEdited: false
+    edit: 0, size: 'square', lang: 'en', plang: 'en', tpl: 0, title: '', sub: '', name: '', mEdited: false
   };
 
   function hm12(m) { var h = Math.floor(m / 60) % 24, x = m % 60; return ((h % 12) || 12) + ':' + ('0' + x).slice(-2); }
@@ -364,7 +374,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   // ---------------- remembered on this device ----------------
   var SAVE = 'course-slots-v1';
   function store() {
-    try { localStorage.setItem(SAVE, JSON.stringify({ opts: st.opts, size: st.size, lang: st.lang, plang: st.plang, title: st.title, sub: st.sub })); } catch (e) {}
+    try { localStorage.setItem(SAVE, JSON.stringify({ opts: st.opts, size: st.size, lang: st.lang, plang: st.plang, tpl: st.tpl, title: st.title, sub: st.sub })); } catch (e) {}
   }
   function restore() {
     try {
@@ -376,6 +386,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       if (o.size === 'wide' || o.size === 'square') st.size = o.size;
       if (o.lang === 'zh' || o.lang === 'en') st.lang = o.lang;
       if (o.plang === 'zh' || o.plang === 'en') st.plang = o.plang;
+      if (o.tpl >= 0 && o.tpl < 3) st.tpl = o.tpl;
       if (typeof o.title === 'string') st.title = o.title;
       if (typeof o.sub === 'string') st.sub = o.sub;
     } catch (e) {}
@@ -683,16 +694,61 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   }
 
   // ---------------- the message ----------------
+  // The message templates. 範本 1 is his own message (2026-12-02), word for
+  // word; 2 and 3 say the same two things in other words: thank you for
+  // your trust, and I'll help with care. {list} is the 時段, {eg} the
+  // 「(e.g. 1)」 that is left out when there is only one 時段.
+  var TPLS = [
+    { name: '範本 1', note: '簡短親切：謝謝信任，請學員回覆號碼。',
+      en: 'Always a pleasure! And I genuinely appreciate your trust.\n\n' +
+          'Here are the class times I have available:\n\n{list}\n\n' +
+          'Which one works best for you? Just reply with the number{eg}. 🙂',
+      zh: '很高興為您服務，也真心感謝您的信任！\n\n' +
+          '以下是目前可以安排的上課時段：\n\n{list}\n\n' +
+          '請問哪個時段最適合您呢？直接回覆號碼就可以了{eg} 🙂' },
+    { name: '範本 2', note: '多一句：會依學員的需求用心規劃每堂課。',
+      en: 'Thank you so much for reaching out. I really appreciate your trust in me.\n\n' +
+          'I’ll plan each class around your needs and goals, and I’ll be here to support you every step of the way.\n\n' +
+          'Here are the times I currently have open:\n\n{list}\n\n' +
+          'Just reply with the number that suits you best{eg}, and I’ll get everything ready for you. 🙂',
+      zh: '謝謝您跟我聯繫，真的很感謝您的信任！\n\n' +
+          '我會依照您的需求和目標，用心規劃每一堂課，陪您一步一步把英文練起來。\n\n' +
+          '以下是目前還可以安排的時段：\n\n{list}\n\n' +
+          '請直接回覆最方便的時段號碼{eg}，我這邊就會幫您安排好 🙂' },
+    { name: '範本 3', note: '多一句：時段都不方便的話，可以再幫學員調整。',
+      en: 'Thank you for choosing to learn with me. I truly value your trust.\n\n' +
+          'To get us started, here are the class times available:\n\n{list}\n\n' +
+          'Please reply with the number that fits your schedule best{eg}. ' +
+          'If none of these work for you, just let me know and I’ll do my best to find another time. 🙂',
+      zh: '謝謝您選擇跟我一起學英文，很珍惜您的這份信任。\n\n' +
+          '我們先來確認上課時間，以下是目前可以安排的時段：\n\n{list}\n\n' +
+          '請回覆最符合您行程的號碼{eg}。如果這幾個時段都不太方便，也歡迎直接跟我說，我會盡量幫您調整 🙂' }
+  ];
+  // each 時段: the day on one line, the time under it, a blank line between
+  // (「1. Mondays」 / 「2:00~3:00pm」), as in his message
+  function itemEn(o, i) {
+    if (once(o)) return (i + 1) + '. ' + whenEn(o) + '\n' + timeText(o);
+    return (i + 1) + '. ' + daysEn(o) + '\n' + timeText(o) + (dOf(o.from) ? ' (from ' + md(dOf(o.from)) + ')' : '');
+  }
+  function itemZh(o, i) {
+    if (once(o)) return (i + 1) + '. ' + whenZh(o) + '\n' + timeZh(o);
+    return (i + 1) + '. ' + daysZh(o) + '\n' + timeZh(o) + (dOf(o.from) ? '（' + md(dOf(o.from)) + ' 起）' : '');
+  }
   function writeMsg() {
-    var name = (st.name || '').trim(), n = st.opts.length;
-    if (st.lang === 'zh') {
-      return (name ? name + ' 您好！' : '您好！') + '\n\n以下是目前可以上課的時段：\n\n' +
-        st.opts.map(function (o, i) { return (i + 1) + '. ' + lineZh(o); }).join('\n') +
-        '\n\n請回覆最適合您的時段號碼就可以了' + (n > 1 ? '（例如：1）' : '') + ' 🙂';
-    }
-    return 'Hi ' + (name || 'there') + ',\n\nHere are the class times I have available:\n\n' +
-      st.opts.map(function (o, i) { return (i + 1) + '. ' + lineEn(o); }).join('\n') +
-      '\n\nWhich one works best for you? Just reply with the number' + (n > 1 ? ' (e.g. 1)' : '') + '. 🙂';
+    var name = (st.name || '').trim(), zh = st.lang === 'zh', t = TPLS[st.tpl] || TPLS[0];
+    var list = st.opts.map(zh ? itemZh : itemEn).join('\n\n');
+    var eg = st.opts.length > 1 ? (zh ? '（例如：1）' : ' (e.g. 1)') : '';
+    var body = t[zh ? 'zh' : 'en'].replace('{list}', list).replace('{eg}', eg);
+    // a name adds the greeting: 「Hi Vicky,」 / 「Vicky 您好，」
+    if (name) body = (zh ? name + ' 您好，' : 'Hi ' + name + ',') + '\n\n' + body;
+    return body;
+  }
+  function drawTpls() {
+    var box = $('tpls'); box.textContent = '';
+    TPLS.forEach(function (t, i) {
+      box.appendChild(chip(t.name, st.tpl === i, function () { st.tpl = i; st.mEdited = false; render(true); }));
+    });
+    $('tpl-note').textContent = TPLS[st.tpl].note;
   }
   function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
 
@@ -701,6 +757,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   function render(keepWheels) {
     drawOpts();
     drawEdit();
+    drawTpls();
     if (!keepWheels) syncWheels();
     paint();
     if (!st.mEdited) $('m1').value = writeMsg();

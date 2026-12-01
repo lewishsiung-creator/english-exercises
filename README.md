@@ -7712,6 +7712,14 @@ a form where Lewis types a student's name and class time and gets that page.
   picture can be in Chinese (圖片文字 English／中文: 「選擇您的上課時段」,
   「回覆最適合您的時段號碼就可以了。」, 「每週一」 above 「晚上 7:30–8:30」),
   the 16:9 title then splitting into two even lines (「選擇您的 / 上課時段」).
+  Message templates (2026-12-02): 範本 1 is his own message word for word
+  (「Always a pleasure! And I genuinely appreciate your trust.」 … 「Which one
+  works best for you? Just reply with the number (e.g. 1).」); 範本 2 adds that
+  each class is planned around the student's needs; 範本 3 offers to find
+  another time. All three thank the student for their trust, in English
+  and in Taiwan Chinese, and list each 時段 as the day on one line and the
+  time under it, with a blank line between. A typed name adds 「Hi Vicky,」 /
+  「Vicky 您好，」 on top.
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no
