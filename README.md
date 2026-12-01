@@ -7659,6 +7659,18 @@ a form where Lewis types a student's name and class time and gets that page.
   上課時間表's own header has 「課程說明頁產生器」 beside 「學員清單 →」 the
   same way, so the three /course/ tools all link to each other.
   The 早上 wheel starts at 5am (2026-11-30): his first class is at 5:30am.
+  Several months (2026-12-02): 「一次顯示 1／2／3 個月」 under the month field
+  shows up to three months from the month picked. ① has a calendar for each
+  (with its number of classes), 快速選 and 全部清除 work on all of them, and a
+  month that comes into view with no dates gets the usual weekdays. The
+  picture puts the title across the top — 「Class Time (Dec 2026 – Feb 2027)」
+  or 「(October – December 2026)」 — then the months side by side: 清單 as one
+  list per month under its gold name, in whichever 1–3 columns give the
+  largest type; 月曆 as small calendars (the number only, the times in the
+  line above), and the square with three months two by two with the times in
+  the fourth place. The 月初公告 names every month (「for December, January
+  and February」); the day-before note finds the next class past the last
+  month. The file is named class-time-2026-12-to-2027-02.png.
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no

@@ -26,6 +26,12 @@
      bar at the bottom keeps a live thumbnail with 分享圖片 and 複製公告; on a
      computer the picture stays in view while the left side is edited.
 
+     Several months (2026-12-02): 「一次顯示 1／2／3 個月」 shows up to three
+     months from the month picked — a calendar for each in ①, all of them on
+     one picture (the months side by side; the square 月曆 with three months
+     goes two by two with the times in the fourth place), and the 月初公告 for
+     all of them.
+
      This device remembers the class dates of each month, the time of each
      weekday and the picture style (localStorage only), so the day-before
      reminder can be written weeks later from the same dates. Nothing leaves
@@ -208,6 +214,13 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
 .tick { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 600 14px var(--font-zh); color: var(--ink-soft); cursor: pointer; }
 .tick input { width: 18px; height: 18px; margin: 0; accent-color: var(--navy); }
 
+/* several months: one calendar under each month's name */
+.cal-h { display: flex; align-items: baseline; gap: 8px; margin: 18px 0 6px; font: 700 15px var(--font-zh); color: var(--ink); }
+.cal-h:first-child { margin-top: 4px; }
+.cal-h small { font: 600 12.5px var(--font-zh); color: var(--ink-faint); }
+.span-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.span-row .lab { margin: 0; }
+
 /* the reason for each class off */
 #why-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 .why { padding: 12px 0; border-top: 1px dashed var(--line); }
@@ -273,12 +286,20 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         <input id="month" type="month" aria-label="月份">
         <button type="button" class="mbtn" id="m-next" aria-label="下個月">›</button>
       </div>
+      <div class="span-row">
+        <span class="lab">一次顯示</span>
+        <span class="seg" id="seg-span" role="group" aria-label="一次顯示幾個月">
+          <button type="button" data-v="1" aria-pressed="true">1 個月</button>
+          <button type="button" data-v="2" aria-pressed="false">2 個月</button>
+          <button type="button" data-v="3" aria-pressed="false">3 個月</button>
+        </span>
+      </div>
 
-      <span class="lab" style="margin-top:16px">快速選<span class="hint">整個月的每週一、每週三…</span></span>
+      <span class="lab" style="margin-top:16px">快速選<span class="hint">每個月的每週一、每週三…</span></span>
       <div class="days" id="days"></div>
 
       <span class="lab">月曆<span class="hint">點一下：上課 → 停課 → 取消</span></span>
-      <div class="cal" id="cal"></div>
+      <div id="cal"></div>
       <div class="legend">
         <span><i class="k-on"></i>上課</span>
         <span><i class="k-done"></i>已完成</span>
@@ -384,7 +405,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     times: { 1: { start: 19 * 60 + 30, len: 60 } },   // one time per weekday
     def: { start: 19 * 60 + 30, len: 60 },            // for a weekday not set yet
     editW: 1, lastWs: [1],
-    size: 'square', look: 'list', showDone: true, why: {}, titleEdited: false, m1Edited: false, m2Edited: false
+    size: 'square', look: 'list', span: 1, showDone: true, why: {}, titleEdited: false, m1Edited: false, m2Edited: false
   };
 
   // the month to start on: this one in its first week, otherwise the next
@@ -408,10 +429,30 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   function md(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
 
   function ym() { var v = $('month').value.split('-'); return [+v[0], +v[1] - 1]; }
-  function allDays() {
-    var a = ym(), out = [], d = new Date(a[0], a[1], 1);
-    while (d.getMonth() === a[1]) { out.push(new Date(d)); d.setDate(d.getDate() + 1); }
+  // 1, 2 or 3 months at once, from the month picked (2026-12-02)
+  function span() { return st.span || 1; }
+  function monthsIn() {
+    var a = ym(), out = [];
+    for (var i = 0; i < span(); i++) { var d = new Date(a[0], a[1] + i, 1); out.push([d.getFullYear(), d.getMonth()]); }
     return out;
+  }
+  function daysOf(mo) {
+    var out = [], d = new Date(mo[0], mo[1], 1);
+    while (d.getMonth() === mo[1]) { out.push(new Date(d)); d.setDate(d.getDate() + 1); }
+    return out;
+  }
+  function inMonth(d, mo) { return d.getFullYear() === mo[0] && d.getMonth() === mo[1]; }
+  // every day of the months shown
+  function allDays() { return monthsIn().reduce(function (a, mo) { return a.concat(daysOf(mo)); }, []); }
+  // "a, b and c"
+  function joinAnd(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  // "Class Time (December 2026)", "(October – December 2026)",
+  // "(Dec 2026 – Feb 2027)"
+  function titleFor() {
+    var ms = monthsIn(), a = ms[0], b = ms[ms.length - 1];
+    if (ms.length === 1) return 'Class Time (' + MONTHS[a[1]] + ' ' + a[0] + ')';
+    if (a[0] === b[0]) return 'Class Time (' + MONTHS[a[1]] + ' – ' + MONTHS[b[1]] + ' ' + b[0] + ')';
+    return 'Class Time (' + MONTHS[a[1]].slice(0, 3) + ' ' + a[0] + ' – ' + MONTHS[b[1]].slice(0, 3) + ' ' + b[0] + ')';
   }
   // every class date in the month, in order
   function monthDates() { return allDays().filter(function (d) { return st.picked[key(d)]; }); }
@@ -475,17 +516,20 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   function nextClass(after, list) {
     var later = list.filter(function (d) { return d > after && !isOff(d); })[0];
     if (later) return later;
-    var days = usedDays(list), a = ym(), d = new Date(a[0], a[1] + 1, 0);
+    var days = usedDays(list), ms = monthsIn(), a = ms[ms.length - 1], d = new Date(a[0], a[1] + 1, 0);
     for (var i = 0; i < 14; i++) { d.setDate(d.getDate() + 1); if (days.indexOf(d.getDay()) >= 0) return new Date(d); }
     return null;
   }
   function addWeekdayTime(w) {
     if (!st.times[w]) st.times[w] = { start: tm(st.editW).start, len: tm(st.editW).len };
   }
-  // fill the month with every one of these weekdays
-  function fillWeekdays(ws) {
-    clearMonth();
-    allDays().forEach(function (d) { if (ws.indexOf(d.getDay()) >= 0) { st.picked[key(d)] = true; addWeekdayTime(d.getDay()); } });
+  // a month shown with no class dates yet gets every one of these weekdays
+  function fillEmpty(ws) {
+    monthsIn().forEach(function (mo) {
+      var days = daysOf(mo);
+      if (days.some(function (d) { return st.picked[key(d)]; })) return;
+      days.forEach(function (d) { if (ws.indexOf(d.getDay()) >= 0) { st.picked[key(d)] = true; delete st.off[key(d)]; addWeekdayTime(d.getDay()); } });
+    });
   }
 
   // forget this month's dates (other months are kept)
@@ -497,7 +541,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   function store() {
     try {
       localStorage.setItem(SAVE, JSON.stringify({ picked: st.picked, off: st.off, why: st.why, times: st.times, def: st.def,
-        lastWs: st.lastWs, look: st.look, size: st.size, showDone: st.showDone }));
+        lastWs: st.lastWs, look: st.look, size: st.size, span: st.span, showDone: st.showDone }));
     } catch (e) {}
   }
   function restore() {
@@ -516,6 +560,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       if (o.look === 'cal' || o.look === 'list') st.look = o.look;
       if (o.size === 'wide' || o.size === 'square') st.size = o.size;
       if (o.showDone === false) st.showDone = false;
+      if (o.span >= 1 && o.span <= 3) st.span = o.span;
     } catch (e) {}
   }
 
@@ -545,8 +590,20 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     });
   }
   function drawCal(list) {
-    var box = $('cal'), days = allDays(), today = key(new Date());
-    box.textContent = '';
+    var wrap = $('cal'), today = key(new Date()), ms = monthsIn();
+    wrap.textContent = '';
+    ms.forEach(calMonth);
+    function calMonth(mo, mi) {
+    var days = daysOf(mo);
+    // several months: each calendar under its month, with its number of classes
+    if (ms.length > 1) {
+      var mh = document.createElement('div'); mh.className = 'cal-h';
+      mh.textContent = (mi && mo[0] !== ms[0][0] ? mo[0] + ' 年 ' : '') + (mo[1] + 1) + ' 月';
+      var nc = days.filter(function (d) { return st.picked[key(d)] && !isOff(d); }).length;
+      var sm = document.createElement('small'); sm.textContent = nc ? nc + ' 堂課' : '沒有課';
+      mh.appendChild(sm); wrap.appendChild(mh);
+    }
+    var box = document.createElement('div'); box.className = 'cal'; wrap.appendChild(box);
     ORDER.forEach(function (w) {
       var h = document.createElement('div'); h.className = 'wd' + (w === 0 || w === 6 ? ' we' : ''); h.textContent = WD[w];
       box.appendChild(h);
@@ -569,6 +626,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       };
       box.appendChild(b);
     });
+    }
     // 「週三 3 次・週六 2 次」
     var ws = usedDays(list), sum = $('cal-sum');
     sum.textContent = '';
@@ -750,16 +808,12 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     var title = $('title').value.trim(), m = /^(.*?)\s*(\(.*\))$/.exec(title);
     var head = m ? m[1] : title, tail = m ? m[2] : '';
 
-    if (!wide) {
+    if (span() > 1) paintMulti(g, W, wide, cal, head, tail);
+    else if (!wide) {
       // "Class Time" big, "(December 2026)" smaller, on one line, kept inside
       // the frame
-      var tx = cal ? 124 : 196, ty = cal ? 186 : 250, k = 1;
-      g.font = '800 66px ' + SANS; var hw = g.measureText(head + ' ').width;
-      g.font = '700 46px ' + SANS; var tw = tail ? g.measureText(tail).width : 0;
-      if (hw + tw > 970 - tx) k = (970 - tx) / (hw + tw);
-      g.fillStyle = GOLD;
-      g.font = '800 ' + Math.floor(66 * k) + 'px ' + SANS; g.fillText(head, tx, ty);
-      if (tail) { g.font = '700 ' + Math.floor(46 * k) + 'px ' + SANS; g.fillText(tail, tx + hw * k, ty); }
+      var tx = cal ? 124 : 196, ty = cal ? 186 : 250;
+      titleLine(g, head, tail, tx, ty, 970 - tx, 66, 46);
       if (cal) {
         var lg = legendLine();
         fitFont(g, lg, 600, 32, 832);
@@ -768,7 +822,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         var notes = offNotes().join('   ·   ');
         if (notes) { fitFont(g, notes, 600, 24, 832); g.fillStyle = GOLD; g.fillText(notes, 124, 284); }
         // the calendar moves down a little to make room for that line
-        if (notes) paintCal(g, 124, 832, 342, 360, 888); else paintCal(g, 124, 832, 318, 338, 884);
+        if (notes) paintCal(g, 124, 832, 342, 360, 888, monthsIn()[0]); else paintCal(g, 124, 832, 318, 338, 884, monthsIn()[0]);
       } else paintList(g, 196, 300, 880, 790, 60);
     } else {
       // left: the title, stacked; for the calendar, the times under it
@@ -779,12 +833,66 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       if (cal) paintLegendStack(g, X, y0 + (tail ? 196 : 120), CW);
       // a quiet line between the two halves
       g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(820, 170, 2, 700);
-      if (cal) paintCal(g, 870, 920, 206, 228, 884);
+      if (cal) paintCal(g, 870, 920, 206, 228, 884, monthsIn()[0]);
       else paintList(g, 900, 170, 880, 860, 66);
     }
     paintFoot(g, W);
     drawMini(); prepare();
   }
+  // "Class Time" big and "(December 2026)" smaller on one line, both made
+  // smaller together when they would pass maxW
+  function titleLine(g, head, tail, x, y, maxW, hs, ts) {
+    var k = 1;
+    g.font = '800 ' + hs + 'px ' + SANS; var hw = g.measureText(head + ' ').width;
+    g.font = '700 ' + ts + 'px ' + SANS; var tw = tail ? g.measureText(tail).width : 0;
+    if (hw + tw > maxW) k = maxW / (hw + tw);
+    g.fillStyle = GOLD;
+    g.font = '800 ' + Math.floor(hs * k) + 'px ' + SANS; g.fillText(head, x, y);
+    if (tail) { g.font = '700 ' + Math.floor(ts * k) + 'px ' + SANS; g.fillText(tail, x + hw * k, y); }
+  }
+
+  // two or three months: the title across the top, then the months side by
+  // side; the square 月曆 with three months goes two by two, with the times
+  // in the fourth place
+  function paintMulti(g, W, wide, cal, head, tail) {
+    var L = wide ? 150 : 124, CW = W - L * 2, ms = monthsIn(), n = ms.length;
+    var ty = wide ? 200 : 186, bottom = wide ? 892 : 888;
+    titleLine(g, head, tail, L, ty, CW, wide ? 84 : 66, wide ? 56 : 46);
+    if (!cal) { paintListMulti(g, L, ty + (wide ? 50 : 40), bottom, CW, wide ? 60 : 52); return; }
+    var four = !wide && n === 3, y = ty;
+    if (!four) {
+      // the times and the classes off, as on the one-month calendar
+      var lg = legendLine();
+      y += wide ? 62 : 58;
+      fitFont(g, lg, 600, wide ? 34 : 30, CW); g.fillStyle = 'rgba(255,255,255,.88)'; g.fillText(lg, L, y);
+      var notes = offNotes().join('   ·   ');
+      if (notes) { y += wide ? 44 : 40; fitFont(g, notes, 600, wide ? 26 : 24, CW); g.fillStyle = GOLD; g.fillText(notes, L, y); }
+    }
+    var top = y + 34;
+    // the same number of rows in every month, so the calendars line up
+    var rows = Math.max.apply(null, ms.map(function (mo) {
+      var d = daysOf(mo); return Math.ceil((ORDER.indexOf(d[0].getDay()) + d.length) / 7);
+    }));
+    if (four) {
+      var gap = 40, sw = (CW - gap) / 2, sh = (bottom - top - 24) / 2;
+      ms.forEach(function (mo, i) {
+        var yy = top + Math.floor(i / 2) * (sh + 24);
+        monthCal(g, mo, L + (i % 2) * (sw + gap), sw, yy, yy + sh, rows);
+      });
+      paintLegendStack(g, L + sw + gap + 10, top + sh + 24 + 56, sw - 10, true);
+    } else {
+      var gap2 = wide ? 56 : 40, cw = (CW - gap2 * (n - 1)) / n;
+      ms.forEach(function (mo, i) { monthCal(g, mo, L + i * (cw + gap2), cw, top, bottom, rows); });
+    }
+  }
+  // one month's calendar under its name
+  function monthCal(g, mo, x, w, top, bottom, rows) {
+    var hs = w > 600 ? 32 : 26, headY = top + hs + (w > 600 ? 44 : 36);
+    g.font = '700 ' + hs + 'px ' + SANS; g.fillStyle = '#fff';
+    g.fillText(MONTHS[mo[1]], x + 4, top + hs);
+    paintCal(g, x, w, headY, headY + 14, bottom, mo, rows);
+  }
+
   function fitFont(g, text, weight, size, maxW) {
     g.font = weight + ' ' + size + 'px ' + SANS;
     while (size > 16 && g.measureText(text).width > maxW) { size--; g.font = weight + ' ' + size + 'px ' + SANS; }
@@ -810,8 +918,8 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     return monthDates().filter(isOff).filter(function (d) { return whyShort(d); })
       .map(function (d) { return md(d) + ' Class off · ' + whyShort(d); });
   }
-  function paintLegendStack(g, x, y, maxW) {
-    var gs = legendGroups(), many = gs.length > 3, gap = many ? 92 : 124;
+  function paintLegendStack(g, x, y, maxW, small) {
+    var gs = legendGroups(), many = small || gs.length > 3, gap = many ? 92 : 124;
     gs.forEach(function (p, i) {
       var yy = y + gap * i;
       g.fillStyle = 'rgba(255,255,255,.62)'; fitFont(g, p[0], 600, many ? 30 : 36, maxW); g.fillText(p[0], x, yy);
@@ -819,56 +927,99 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     });
     var ny = y + gap * gs.length;
     offNotes().slice(0, 3).forEach(function (t, i) {
-      g.fillStyle = GOLD; fitFont(g, t, 600, 30, maxW); g.fillText(t, x, ny + 42 * i);
+      g.fillStyle = GOLD; fitFont(g, t, 600, small ? 24 : 30, maxW); g.fillText(t, x, ny + (small ? 34 : 42) * i);
     });
+  }
+
+  // one row for each class date: the date, the weekday, the time or
+  // 「Class off」 with its reason, and whether it is finished
+  function listRows(list) {
+    return list.map(function (d) {
+      var off = isOff(d);
+      return { d: mmdd(d), w: WD_SHORT[d.getDay()], t: off ? 'Class off' : timeText(d.getDay()), off: off,
+               why: off ? whyShort(d) : '', done: st.showDone && isDone(d) };
+    });
+  }
+  // where the columns go at size S, measured over every row so the times
+  // line up
+  function listCols(g, rows, x0, S, mixed) {
+    var anyDone = rows.some(function (r) { return r.done; }), c = { S: S, ws: Math.round(S * 0.62) };
+    g.font = '700 ' + S + 'px ' + SANS;
+    c.dw = Math.max.apply(null, rows.map(function (r) { return g.measureText(r.d).width; }).concat([0]));
+    c.tw = Math.max.apply(null, rows.map(function (r) {
+      g.font = '700 ' + S + 'px ' + SANS; var x = g.measureText(r.t).width;
+      if (r.why) { g.font = '600 ' + c.ws + 'px ' + SANS; x += S * 0.3 + g.measureText(r.why).width; }
+      return x;
+    }).concat([0]));
+    g.font = '600 ' + c.ws + 'px ' + SANS;
+    c.ww = mixed ? Math.max.apply(null, rows.map(function (r) { return g.measureText(r.w).width; }).concat([0])) : 0;
+    c.xw = x0 + c.dw + S * 0.34;
+    c.xt = mixed ? c.xw + c.ww + S * 0.62 : x0 + c.dw + S * 0.72;
+    c.total = c.xt + c.tw - x0 + (anyDone ? S * 1.05 : 0);
+    return c;
+  }
+  function listRow(g, r, c, x0, y, mixed) {
+    // a finished class is dimmed, with a gold tick after its time
+    var ink = r.done ? 'rgba(255,255,255,.45)' : '#fff';
+    g.font = '700 ' + c.S + 'px ' + SANS; g.fillStyle = ink; g.fillText(r.d, x0, y);
+    if (mixed) { g.font = '600 ' + c.ws + 'px ' + SANS; g.fillStyle = r.done ? 'rgba(255,255,255,.3)' : 'rgba(255,255,255,.6)'; g.fillText(r.w, c.xw, y); }
+    g.font = (r.off ? '700 ' : '600 ') + c.S + 'px ' + SANS; g.fillStyle = r.off ? GOLD : ink; g.fillText(r.t, c.xt, y);
+    if (r.done) tick(g, c.xt + g.measureText(r.t).width + c.S * 0.32, y - c.S * 0.04, c.S * 0.62, GOLD);
+    // the reason, smaller, after 「Class off」
+    if (r.why) {
+      var rx = c.xt + g.measureText(r.t).width + c.S * 0.3;
+      g.font = '600 ' + c.ws + 'px ' + SANS; g.fillStyle = 'rgba(244,182,63,.8)'; g.fillText(r.why, rx, y);
+    }
   }
 
   // his slide: one line a class — the date, the weekday (quieter, only when
   // the month mixes days) and the time, each in its own column so the times
   // line up; the class off in gold. Centred between the title and the foot.
   function paintList(g, x0, top, bottom, maxW, maxSize) {
-    var list = monthDates(), n = Math.max(list.length, 1), mixed = usedDays(list).length > 1;
+    var list = monthDates(), n = Math.max(list.length, 1), mixed = usedDays(list).length > 1, rows = listRows(list);
     var step = Math.min(maxSize * 1.5, (bottom - top) / n), S = Math.round(Math.min(maxSize, step * 0.66));
-    var rows = list.map(function (d) {
-      var off = isOff(d);
-      return { d: mmdd(d), w: WD_SHORT[d.getDay()], t: off ? 'Class off' : timeText(d.getDay()), off: off,
-               why: off ? whyShort(d) : '', done: st.showDone && isDone(d) };
-    });
-    var anyDone = rows.some(function (r) { return r.done; });
-    function cols(S) {
-      var c = { S: S, ws: Math.round(S * 0.62) };
-      g.font = '700 ' + S + 'px ' + SANS;
-      c.dw = Math.max.apply(null, rows.map(function (r) { return g.measureText(r.d).width; }).concat([0]));
-      c.tw = Math.max.apply(null, rows.map(function (r) {
-        g.font = '700 ' + S + 'px ' + SANS; var x = g.measureText(r.t).width;
-        if (r.why) { g.font = '600 ' + c.ws + 'px ' + SANS; x += S * 0.3 + g.measureText(r.why).width; }
-        return x;
-      }).concat([0]));
-      g.font = '600 ' + c.ws + 'px ' + SANS;
-      c.ww = mixed ? Math.max.apply(null, rows.map(function (r) { return g.measureText(r.w).width; })) : 0;
-      c.xw = x0 + c.dw + S * 0.34;
-      c.xt = mixed ? c.xw + c.ww + S * 0.62 : x0 + c.dw + S * 0.72;
-      c.total = c.xt + c.tw - x0 + (anyDone ? S * 1.05 : 0);
-      return c;
-    }
-    var c = cols(S);
-    if (c.total > maxW) c = cols(Math.floor(S * maxW / c.total));
+    var c = listCols(g, rows, x0, S, mixed);
+    if (c.total > maxW) c = listCols(g, rows, x0, Math.floor(S * maxW / c.total), mixed);
     var y1 = top + Math.max(0, (bottom - top - step * n) / 2);
-    rows.forEach(function (r, i) {
-      var y = y1 + step * (i + 0.72);
-      // a finished class is dimmed, with a gold tick after its time
-      var ink = r.done ? 'rgba(255,255,255,.45)' : '#fff';
-      g.font = '700 ' + c.S + 'px ' + SANS; g.fillStyle = ink; g.fillText(r.d, x0, y);
-      if (mixed) { g.font = '600 ' + c.ws + 'px ' + SANS; g.fillStyle = r.done ? 'rgba(255,255,255,.3)' : 'rgba(255,255,255,.6)'; g.fillText(r.w, c.xw, y); }
-      g.font = (r.off ? '700 ' : '600 ') + c.S + 'px ' + SANS; g.fillStyle = r.off ? GOLD : ink; g.fillText(r.t, c.xt, y);
-      if (r.done) tick(g, c.xt + g.measureText(r.t).width + c.S * 0.32, y - c.S * 0.04, c.S * 0.62, GOLD);
-      // the reason, smaller, after 「Class off」
-      if (r.why) {
-        var rx = c.xt + g.measureText(r.t).width + c.S * 0.3;
-        g.font = '600 ' + c.ws + 'px ' + SANS; g.fillStyle = 'rgba(244,182,63,.8)'; g.fillText(r.why, rx, y);
-      }
-    });
+    rows.forEach(function (r, i) { listRow(g, r, c, x0, y1 + step * (i + 0.72), mixed); });
     if (!list.length) { g.font = '600 40px ' + SANS; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText('—', x0, top + 90); }
+  }
+
+  // two or three months as lists: each month under its name, the months in
+  // columns; every way of putting them, in order, into 1–3 columns is tried
+  // and the one with the largest type wins
+  function paintListMulti(g, L, top, bottom, CW, maxSize) {
+    var all = monthDates(), mixed = usedDays(all).length > 1, rowsAll = listRows(all);
+    var groups = monthsIn().map(function (mo) {
+      return { name: MONTHS[mo[1]].toUpperCase(), rows: listRows(all.filter(function (d) { return inMonth(d, mo); })) };
+    });
+    var HEAD = 1.35, GAP = 64, n = groups.length, best = null;
+    var splits = n === 2 ? [[2], [1, 1]] : [[3], [2, 1], [1, 2], [1, 1, 1]];
+    splits.forEach(function (sp) {
+      var cols = [], i = 0, steps = 0;
+      sp.forEach(function (k) {
+        var gs = groups.slice(i, i + k); i += k; cols.push(gs);
+        steps = Math.max(steps, gs.reduce(function (t, gr) { return t + HEAD + Math.max(gr.rows.length, 1); }, 0));
+      });
+      var colW = (CW - GAP * (sp.length - 1)) / sp.length;
+      var S = Math.min(maxSize, Math.min(maxSize * 1.5, (bottom - top) / steps) * 0.66);
+      var m = listCols(g, rowsAll, 0, S, mixed);
+      if (m.total > colW) S = S * colW / m.total;
+      S = Math.floor(S);
+      if (!best || S > best.S) best = { S: S, cols: cols, colW: colW, steps: steps };
+    });
+    var S = best.S, step = Math.min(S * 1.5, (bottom - top) / best.steps);
+    var y0 = top + Math.max(0, (bottom - top - step * best.steps) / 2);
+    best.cols.forEach(function (gs, ci) {
+      var x0 = L + ci * (best.colW + GAP), c = listCols(g, rowsAll, x0, S, mixed), y = y0;
+      gs.forEach(function (gr) {
+        g.font = '700 ' + Math.round(S * 0.7) + 'px ' + SANS; g.fillStyle = GOLD;
+        g.fillText(gr.name, x0, y + step * 0.85);
+        y += step * HEAD;
+        if (!gr.rows.length) { g.font = '600 ' + S + 'px ' + SANS; g.fillStyle = 'rgba(255,255,255,.5)'; g.fillText('—', x0, y + step * 0.72); y += step; }
+        gr.rows.forEach(function (r) { listRow(g, r, c, x0, y + step * 0.72, mixed); y += step; });
+      });
+    });
   }
 
   // a drawn tick (no font needed): x, baseline y, width
@@ -885,30 +1036,42 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
 
   // the month as a calendar: every day in a faint box, class days filled
   // gold with the start time, the class off dashed and dimmed
-  function paintCal(g, L, W, headY, top, bottom) {
-    var list = monthDates(), ws = usedDays(list), days = allDays(), cw = W / 7;
+  function paintCal(g, L, W, headY, top, bottom, mo, rowsN) {
+    var days = daysOf(mo), ws = usedDays(days.filter(function (d) { return st.picked[key(d)]; })), cw = W / 7;
+    // a small calendar (two or three months): the number only; the times are
+    // in the line above
+    var compact = cw < 90;
 
     // weekday heads, Sunday first
     g.textAlign = 'center';
-    g.font = '700 ' + (W > 900 ? 26 : 24) + 'px ' + SANS;
+    g.font = '700 ' + (compact ? Math.round(Math.min(22, cw * 0.36)) : W > 900 ? 26 : 24) + 'px ' + SANS;
     ORDER.forEach(function (w, i) {
       g.fillStyle = ws.indexOf(w) >= 0 ? GOLD : 'rgba(255,255,255,.55)';
       g.fillText(WD_SHORT[w].toUpperCase(), L + cw * (i + 0.5), headY);
     });
 
-    var lead = ORDER.indexOf(days[0].getDay()), rows = Math.ceil((lead + days.length) / 7);
-    var rh = Math.min(120, (bottom - top) / rows), pad = 5;
+    var lead = ORDER.indexOf(days[0].getDay()), rows = rowsN || Math.ceil((lead + days.length) / 7);
+    var rh = Math.min(compact ? cw * 1.2 : 120, (bottom - top) / rows), pad = compact ? 3 : 5;
     days.forEach(function (d, i) {
       var c = (lead + i) % 7, r = Math.floor((lead + i) / 7);
       var x = L + cw * c, y = top + rh * r, cx = x + cw / 2;
       var on = !!st.picked[key(d)], off = on && isOff(d), done = on && st.showDone && isDone(d);
-      round(g, x + pad, y + pad, cw - pad * 2, rh - pad * 2, 14);
+      round(g, x + pad, y + pad, cw - pad * 2, rh - pad * 2, compact ? 9 : 14);
       if (done) { g.fillStyle = 'rgba(255,255,255,.16)'; g.fill(); }
       else if (on && !off) { g.fillStyle = GOLD; g.fill(); }
       else if (off) {
         g.save(); g.setLineDash([8, 6]); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2.5; g.stroke(); g.restore();
       } else { g.fillStyle = 'rgba(255,255,255,.06)'; g.fill(); }
 
+      if (compact) {
+        var ns = Math.round(Math.min(cw, rh) * 0.46);
+        g.font = (on ? '800 ' : '500 ') + ns + 'px ' + SANS;
+        g.fillStyle = done ? 'rgba(255,255,255,.85)' : on && !off ? NAVY : off ? 'rgba(255,255,255,.5)' : 'rgba(255,255,255,.6)';
+        g.fillText(String(d.getDate()), cx, y + rh / 2 + ns * 0.36);
+        // finished: a small gold tick in the corner
+        if (done) { var t3 = Math.round(rh * 0.22); tick(g, x + cw - pad - t3 - 5, y + pad + 5 + t3 * 0.8, t3, GOLD); }
+        return;
+      }
       var big = Math.round(Math.min(40, rh * 0.37));
       if (done) {
         // finished: the number, and a tick where the time was
@@ -960,13 +1123,13 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
 
   // ---------------- messages ----------------
   function writeM1(list) {
-    var a = ym(), offs = list.filter(isOff);
+    var offs = list.filter(isOff);
     var first = list.filter(function (d) { return !isOff(d) && !isDone(d); })[0];
-    var txt = 'Hi everyone,\n\nHere’s our class schedule for ' + MONTHS[a[1]] + ' 🙂\n';
+    var txt = 'Hi everyone,\n\nHere’s our class schedule for ' + joinAnd(monthsIn().map(function (mo) { return MONTHS[mo[1]]; })) + ' 🙂\n';
     // 「12/30 (national holiday)」
-    if (offs.length) txt += 'Please note there’s no class on ' + offs.map(function (d) {
+    if (offs.length) txt += 'Please note there’s no class on ' + joinAnd(offs.map(function (d) {
       var w = whyWords(d); return md(d) + (w ? ' (' + w + ')' : '');
-    }).join(' and ') + '.\n';
+    })) + '.\n';
     if (first) txt += '\nSee you on ' + WD_EN[first.getDay()] + ' (' + md(first) + ')!';
     return txt.replace(/\s+$/, '');
   }
@@ -1020,7 +1183,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   function render(keepWheels, keepWhy) {
     var a = ym(), list = monthDates(), offs = list.filter(isOff);
     if (list.length) st.lastWs = usedDays(list);
-    if (!st.titleEdited) $('title').value = 'Class Time (' + MONTHS[a[1]] + ' ' + a[0] + ')';
+    if (!st.titleEdited) $('title').value = titleFor();
     drawDays();
     drawCal(list);
     if (!keepWhy) drawWhy(list);
@@ -1059,7 +1222,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   // (or the dates this device remembers for it)
   $('month').addEventListener('change', function () {
     if (!$('month').value) return;
-    if (!hasMonth()) fillWeekdays(st.lastWs);
+    fillEmpty(st.lastWs);
     st.titleEdited = false; st.m1Edited = st.m2Edited = false; render();
   });
   function stepMonth(n) {
@@ -1081,16 +1244,27 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       paint(); store();
     });
   });
+  // 1, 2 or 3 months: a month that comes into view gets the usual weekdays
+  $('seg-span').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    st.span = +b.dataset.v;
+    fillEmpty(st.lastWs);
+    st.titleEdited = false; pressSegs(); changed();
+  });
   $('show-done').addEventListener('change', function () { st.showDone = $('show-done').checked; paint(); store(); });
   function pressSegs() {
     $('show-done').checked = st.showDone;
+    $('seg-span').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', +x.dataset.v === span() ? 'true' : 'false'); });
     [['seg-size', 'size'], ['seg-style', 'look']].forEach(function (p) {
       $(p[0]).querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === st[p[1]] ? 'true' : 'false'); });
     });
   }
 
   // ---------------- share / save / copy ----------------
-  function fileName() { var a = ym(); return 'class-time-' + a[0] + '-' + ('0' + (a[1] + 1)).slice(-2) + '.png'; }
+  function fileName() {
+    var ms = monthsIn(), f = function (mo) { return mo[0] + '-' + ('0' + (mo[1] + 1)).slice(-2); };
+    return 'class-time-' + f(ms[0]) + (ms.length > 1 ? '-to-' + f(ms[ms.length - 1]) : '') + '.png';
+  }
   function blob() { return ready ? Promise.resolve(ready) : new Promise(function (r) { $('pic').toBlob(r, 'image/png'); }); }
   // the finished picture, made a moment after each change, so that 分享圖片
   // opens the share sheet straight from the tap (iPhone is strict about that)
@@ -1151,7 +1325,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
 
   restore();
   pressSegs();
-  if (!hasMonth()) fillWeekdays(st.lastWs);
+  fillEmpty(st.lastWs);
   render();
 })();
 </script>
