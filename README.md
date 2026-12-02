@@ -4763,11 +4763,24 @@ characters at the widest block on all seven, down from 88.
 `hank` took only the measure and the ☰ label. The other six took the measure,
 the bar, the button, the label and — on `anita` alone — `keepLinkVisible`.
 
-**Still outstanding: `anny` has the same overrun.** It is the house reference
-and it does have all the parts, but its ceiling is the older `36rem` one, which
-covers `.lead`, `.summary`, `.cover-intro` and `.note p` and not `.hint` or
-`.task-how`. Measured at 1280px those two run 81 and 72 characters. One line to
-fix, not done here because `anny` was not in the seven.
+**`anny` was done after the seven, and it is the clearest case of the whole
+argument.** It is the house reference and it had all the parts, but its ceiling
+was the older `36rem` one, covering `.lead`, `.summary`, `.cover-intro` and
+`.note p` and not `.hint` or `.task-how` — so those two ran 81 and 72
+characters at 1280px.
+
+The interesting number is not the overrun, though; it is the spread among the
+*covered* blocks. `36rem` is a fixed 576 pixels whatever the type does, and
+anny sets prose at four sizes, so one rule produced **51 characters on the lead
+and 61 on the note** — a ten-character spread, with the smaller type getting
+the longer line, which is exactly backwards. The small type is the hardest to
+read and was being given the most to track across. That is the `rem`-versus-
+`ch` argument stated in one page's own measurements rather than in the
+abstract, which is why it is written down here.
+
+After the same `60ch` rule: every one of the six blocks lands at 61–62
+characters, from a spread of 51 to 81. In Chinese that comes out at 40 glyphs
+to the line, which sits inside the comfortable range for the script.
 
 ## Anita's Notebook — adult, one-to-one, kept over time
 
@@ -6323,13 +6336,18 @@ which is how "you are here" and "you are right" ended up the same colour.
 one palette, `intuitive.css` gives Anny's two the company livery she asked for,
 and [`public/house.css`](public/house.css) gives them all one
 **interface**. It was worked out on `/anita/` in October 2026 and taken
-site-wide once Lewis had looked at it. Thirty-six pages link it, last, after
-their own stylesheet — with two exceptions, `/hank/` and `/aaron/`, which link
-one more file after it. Both are notebooks with a look of their own
-(`court.css`, `blacktop.css`), and both take the slot `editorial.css` fills
-elsewhere rather than fighting the interface: they redefine the same tokens, so
-what they change is the palette, the display face and the geometry, not the
-behaviour.
+site-wide once Lewis had looked at it. Ninety-nine pages link it, last, after
+their own stylesheet — with ten exceptions that link one or more files after
+it: `/aaron/` and `/aaron/book-club/` (`blacktop.css`), `/eason/` and `/hank/`
+(`court.css`), `/business-journal/ai/` and its two dated pages (their own
+`style.css`), and the three `/learn/writing/` pages (`fam.css`, `apple.css`,
+`practice.css`). The notebooks among them have a look of their own and take the
+slot `editorial.css` fills elsewhere rather than fighting the interface: they
+redefine the same tokens, so what they change is the palette, the display face
+and the geometry, not the behaviour. None of the ten sets `min-height` on
+`.bar-btn` or redefines `--bar-h`, which is what keeps the tap-target rule
+below working everywhere — but that is a fact about those files today, not a
+guarantee, so it is worth re-checking when one of them grows.
 
 Two references, kept apart because they answer different questions. **Editorial
 (HBR)** decides what is big and what is quiet: a display serif headline set
@@ -6364,6 +6382,52 @@ a blunt instrument. Four things are therefore deliberately left out:
   that way and went unnoticed for five commits, so it is worth grepping a new
   page for `^\.bar {` before calling it done. `/grammar-kids/` looks like it
   is missing one and is not — it links `/grammar/`'s whole stylesheet first.
+
+### A real tap target, and how six pages found the bug before the house did
+
+`.bar-btn` rested at `min-height: 32px`, and the comment above it claimed the
+hit area was grown with padding rather than with size. That was wrong. Every
+page that links house.css sets `box-sizing: border-box`, so the `6px 14px`
+sits *inside* the 32px: measured on a phone, the pills came out exactly 32px
+tall and the single-glyph ones 35×32, against the 44×44 that touch guidance
+asks for. Only `min-height` moves it.
+
+What makes this worth writing down is how it surfaced. Six pages had already
+worked around it, one at a time, at six different numbers — `/fab-english/`
+and `/family-law/` at 42px, `/junior-high/` at 42, `/grammar/` at 40,
+`/reading/` at 44, `/video/` at 38 — and four of them had independently
+reached for the same `@media (pointer: coarse)` query to do it. Six separate
+local fixes for one shared default is the clearest signal available that the
+default is wrong, and the other ninety-three pages had never been touched.
+`/junior-high/`'s own comment says as much: it measured 39×32 and 31×29
+against a 44×44 target and then declined to edit a file the whole family
+shares, which was the right call for one page to make and the reason nothing
+moved for everyone else.
+
+So house.css now carries it:
+
+```css
+@media (pointer: coarse) {
+  .bar-btn { min-height: 42px; }
+  .bar-btn-quiet { min-width: 42px; }
+}
+```
+
+42px is the number three of the six chose. It fits with 7px either side,
+because every page ends up with a 56px bar — including `/business-clarity/`,
+which asks for 52px and does not get it, since house.css declares `--bar-h` in
+a `:root` it links last. Gated on the pointer rather than the width, because a
+tablet is coarse at 1024px wide and needs the target while a narrow desktop
+window does not; on a fine pointer the buttons stay at 32px.
+
+Five of the six keep their own numbers — they are written `.bar .bar-btn` and
+win on specificity — so this changed nothing for them, and those overrides can
+come out whenever someone is next in those files. `/video/` is the exception:
+its rule is a plain `.bar-btn` at the same specificity, so 38px became 42px.
+Verified across all ninety-nine pages at 375px: every bar is 56px, no button
+is taller than its bar, and no page gained a horizontal scrollbar. The one
+visible cost is that `/anny/`'s bar title loses 7px of room — it was already
+truncating at that width, so it truncates seven pixels sooner.
 
 Not linked by the three pages for seven- to ten-year-olds, for the same reason
 they skip `type.css`. Everything else links it, section sub-pages included —

@@ -339,10 +339,27 @@ main { max-width: var(--measure); padding-bottom: 6rem; }
    contrast pair — need the room. English prose at that width measured 74 to 91
    characters a line, well past the 60–75 where the eye still finds the start
    of the next line reliably. So the grids keep the column and the paragraphs
-   get their own ceiling: 36rem is about 70 characters of English, or 36 of
-   Chinese, which both land in range. A paragraph narrower than the cards under
-   it is the normal shape of a page that has both. */
-.lead, .summary, .cover-intro, .note p, .why { max-width: 36rem; }
+   get their own ceiling. A paragraph narrower than the cards under it is the
+   normal shape of a page that has both.
+
+   In `ch`, not `rem`, and this page is the clearest case for why. The ceiling
+   here used to be 36rem, which is a fixed 576 pixels whatever the type does:
+   measured at 1280px that gave the lead 51 characters to the line and the
+   note 61, a ten-character spread out of a single rule — and the smaller the
+   type, the longer the line, which is backwards. `ch` is the width of `0` in
+   the element's own face and size, so one value holds every block to the same
+   count. 60ch is the number the other notebooks use, so the family measures
+   alike whatever face a page happens to wear.
+
+   .hint and .task-how are on the list now. Under the old rule they were left
+   off it altogether and ran to 81 and 72 characters — the two smallest sizes
+   on the page overrunning the most, for the reason above.
+
+   Deliberately not applied to the exercise sentences or the discussion
+   questions. The cost of a long line is paid on the return sweep to the start
+   of the next one, and a single sentence read once never makes that sweep. */
+.lead, .summary, .cover-intro, .note p, .why,
+.hint, .task-how { max-width: 60ch; }
 
 .cover { padding: 40px 0 10px; }
 

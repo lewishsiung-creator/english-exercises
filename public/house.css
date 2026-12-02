@@ -80,8 +80,12 @@
 }
 .bar-title span { font-size: 12.5px; }
 
-/* Controls are pills in the system face, with a real tap target. The visible
-   height stays modest; the hit area is grown with padding, not with size. */
+/* Controls are pills in the system face. 32px is the resting height, which is
+   right under a mouse and too small under a thumb — the coarse-pointer rule
+   below is what fixes that. The padding does NOT grow the hit area, which an
+   earlier version of this comment claimed: every page that links this file
+   sets box-sizing: border-box, so the 6px sits inside the 32px and the
+   rendered button measures exactly 32px tall. Only min-height moves it. */
 .bar-btn {
   display: inline-flex;
   align-items: center;
@@ -104,6 +108,43 @@
 .bar-btn[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
+}
+
+/* A real tap target, on the devices that need one.
+
+   Measured on a phone before this rule existed: the pills came out 32px tall
+   and the icon button 35x32, against the 44x44 that touch guidance asks for.
+   Six pages had already worked around it one at a time — fab-english and
+   family-law at 42px, junior-high at 42, grammar at 40, reading at 44, video
+   at 38 — four of them reaching for this same `pointer: coarse` query in
+   their own stylesheets. Six separate fixes for one shared default is the
+   default being wrong, and the other 93 pages that link this file never got
+   one. 42px is the number three of the six chose, and it fits with 7px either
+   side of it: every page that links this file ends up with a 56px bar,
+   including the one that asks for 52px, because the --bar-h above is in a
+   :root this file declares last and so beats the page's own value.
+
+   Gated on the pointer, not on the width: a tablet is coarse at 1024px wide
+   and needs the target, while a narrow desktop window does not.
+
+   Five of the six keep their own numbers — they are written `.bar .bar-btn`
+   and win on specificity — so this changes nothing for them, and those
+   overrides can come out whenever someone is next in those files. video is
+   the exception: its rule is a plain `.bar-btn` like this one and this file
+   is linked after it, so its 38px becomes 42px on a phone.
+
+   One caveat for whoever adds to this block next. This file is linked last on
+   89 of the 99 pages, but not all of them: aaron and aaron/book-club load
+   blacktop.css after it, eason and hank load court.css, business-journal/ai
+   and its two dated pages load their own style.css, and the three
+   learn/writing pages load fam.css, apple.css and practice.css. Checked when
+   this rule went in — none of those sets min-height on .bar-btn, and all ten
+   measure 42px — but a plain `.bar-btn` added to any of them would silently
+   win over this file. */
+@media (pointer: coarse) {
+  .bar-btn { min-height: 42px; }
+  /* The quiet ones hold a single glyph, so width is the tight dimension. */
+  .bar-btn-quiet { min-width: 42px; }
 }
 
 /* ---------------- contents ----------------
