@@ -402,6 +402,9 @@ details .btns { margin-top: 8px; }
 
       <label for="dl">優惠期限<span class="hint">選填，請學員在這天前確認</span></label>
       <input id="dl" type="date">
+
+      <label>「下一步」要列出的項目<span class="hint">可多選；都不選就不列</span></label>
+      <div class="chips" id="nx-chips" aria-label="下一步要列出的項目"></div>
     </section>
 
     <section>
@@ -738,6 +741,35 @@ details .btns { margin-top: 8px; }
     r.addEventListener('change', function () { showMode(); loyal(mode() === 'renew'); update(); });
   });
 
+  // ---- 下一步: which items the page lists (2026-12-02, Lewis: sometimes all
+  // three, sometimes only one). Until he taps one, the page's own default
+  // stands — all three for a new student, only paying for a returning one —
+  // and the link carries nothing (`nx` left out).
+  var NX = [[1, '告訴我選擇的課程方案'], [2, '確認上課時間'], [3, '轉帳並告知帳號末五碼']];
+  var nxPick = null;   // null: the default for the mode
+  function nxNow() { return nxPick || (mode() === 'renew' ? [3] : [1, 2, 3]); }
+  function drawNx() {
+    var box = $('nx-chips'), on = nxNow();
+    if (!box.children.length) {
+      var row = document.createElement('div'); row.className = 'row';
+      NX.forEach(function (n) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip'; b.dataset.n = n[0];
+        b.textContent = n[0] + '. ' + n[1];
+        b.onclick = function () {
+          var cur = nxNow().slice(), i = cur.indexOf(n[0]);
+          if (i >= 0) cur.splice(i, 1); else cur.push(n[0]);
+          nxPick = cur.sort(); update();
+        };
+        row.appendChild(b);
+      });
+      box.appendChild(row);
+    }
+    box.querySelectorAll('.chip').forEach(function (b) {
+      b.setAttribute('aria-pressed', on.indexOf(+b.dataset.n) >= 0 ? 'true' : 'false');
+    });
+  }
+
   // ---- 學費方案: class size, then the packages, picked with a tap ----
   var size = 1;
   function people() { return size; }
@@ -1007,6 +1039,7 @@ details .btns { margin-top: 8px; }
       r: recHours && plans.some(function (p) { return p[0] === recHours; }) ? recHours : undefined,
       rr: recHours ? $('rr').value.trim() : '',
       p: plans,
+      nx: nxPick ? nxPick.slice() : undefined,
       c: scKept().length && scKept().some(function (e) { return !e[4]; }) ? scKept() : undefined
     };
   }
@@ -1085,6 +1118,7 @@ details .btns { margin-top: 8px; }
     drawPlanChips();
     drawFocus();
     drawRec();
+    drawNx();
     if (!msgEdited) { $('msg').value = writeMsg(); grow($('msg')); }
     var d = collect();
     var missing = [];
@@ -1155,6 +1189,7 @@ details .btns { margin-top: 8px; }
     size = d.q === 2 || d.q === 3 ? d.q : 1;
     $('fo').value = (d.f || []).join('\n');
     recHours = +d.r || 0;
+    nxPick = Array.isArray(d.nx) ? d.nx.map(Number).filter(function (n) { return n >= 1 && n <= 3; }) : null;
     $('rr').value = d.rr || '';
     msgEdited = false;
     setPlans((d.p && d.p.length) ? d.p : DEFAULT_PLANS);

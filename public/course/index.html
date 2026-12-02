@@ -37,6 +37,10 @@
        f 下一期重點 lines (returning only; marked in the goals list since the
          visual pass) · r recommended plan's hours ·
        rr why, one sentence (all optional, 2026-11-21)
+       nx the 下一步 items to show, e.g. [1, 3] (optional, 2026-12-02):
+         1 tell me the plan · 2 we confirm the time · 3 pay and send the
+         last five digits. Missing: all three for a new student, only 3 for
+         a returning one, as before. [] shows no list.
        c the full class schedule (optional, 2026-12-02), one entry a date:
          ["YYYY-MM-DD", start minutes, length minutes, mark] for a class
          (mark 「閱讀課」 etc. or ""), with a fifth item for a day off: the
@@ -210,9 +214,9 @@
   <section class="next" id="s-next">
     <h2>下一步</h2>
     <ol class="steps" id="nx-steps">
-      <li class="nx-new">用 <span class="en">LINE</span> 告訴我您選擇的<strong>課程方案</strong>，例如「20 小時課程」。</li>
-      <li class="nx-new">我會和您確認<strong id="nx-time">上課時間</strong>。</li>
-      <li>依照<span id="nx-where">上方</span>「付款方式」完成轉帳，並告知<strong>帳號末五碼</strong>。</li>
+      <li id="nx-1">用 <span class="en">LINE</span> 告訴我您選擇的<strong>課程方案</strong>，例如「20 小時課程」。</li>
+      <li id="nx-2">我會和您確認<strong id="nx-time">上課時間</strong>。</li>
+      <li id="nx-3">依照<span id="nx-where">上方</span>「付款方式」完成轉帳，並告知<strong>帳號末五碼</strong>。</li>
     </ol>
     <p class="nx-dl" id="nx-dl" hidden></p>
     <p class="nx-close" id="nx-close">期待和您一起上課！</p>
@@ -590,9 +594,16 @@ document.querySelectorAll('.copy').forEach(function (b) {
     set('nx-dl', dl ? '請於 ' + dl + '前回覆，保留' + (anySale ? '優惠價' : '這個價格') + '。' : '');
     document.getElementById('nx-dl').hidden = !dl;
     set('nx-time', renew ? '下一期的上課時間' : '上課時間');
-    // a returning student already knows to say which plan and when: only paying is left
-    document.querySelectorAll('#nx-steps .nx-new').forEach(function (li) { li.hidden = renew; });
-    document.getElementById('nx-steps').classList.toggle('single', renew);
+    // which steps: Lewis picks them (nx, 2026-12-02); without a choice a
+    // returning student, who knows to say which plan and when, sees only paying
+    var pick = Array.isArray(d.nx) ? d.nx.map(Number) : renew ? [3] : [1, 2, 3], shownN = 0;
+    [1, 2, 3].forEach(function (i) {
+      var on = pick.indexOf(i) >= 0;
+      document.getElementById('nx-' + i).hidden = !on;
+      if (on) shownN++;
+    });
+    document.getElementById('nx-steps').hidden = !shownN;
+    document.getElementById('nx-steps').classList.toggle('single', shownN === 1);
     set('nx-close', renew ? '期待繼續和您一起進步！' : '期待和您一起上課！');
   }
 

@@ -7425,6 +7425,13 @@ a form where Lewis types a student's name and class time and gets that page.
   next start before the finished course, blocks the link. Templates fill
   themselves: the recap's From … to … from `s`/`e`, a welcome's first class
   from `ns`.
+- **「下一步」要列出的項目** (key `nx`, 2026-12-02 — Lewis: sometimes all
+  three, sometimes only one). Three chips under 優惠期限: 1 告訴我選擇的課程方案,
+  2 確認上課時間, 3 轉帳並告知帳號末五碼. Until he taps one the page keeps its
+  old default (all three for a new student, only 3 for a returning one) and
+  the link carries no `nx`; once he does, `nx` lists the ones on, e.g.
+  `[2, 3]`, and the page shows just those, numbered 1, 2… (one item loses its
+  number; none hides the list, leaving the deadline and the closing line).
 - **完整上課時間表** (optional, key `c`, 2026-12-02 — Lewis wanted students to
   see every class through the link). 「從上課時間表帶入」 reads what
   `/course/schedule/` remembers on the same device (`course-schedule-v1`),
