@@ -7681,7 +7681,10 @@ a form where Lewis types a student's name and class time and gets that page.
   list per month under its gold name, in whichever 1–3 columns give the
   largest type; 月曆 as small calendars (the number only, the times in the
   line above), and the square with three months two by two with the times in
-  the fourth place. The 月初公告 names every month (「for December, January
+  the fourth place. Four months were added the same evening at his request:
+  「4 個月」 makes the square 月曆 two by two under the line with the times, the
+  16:9 one four across, and 清單 tries every way of putting the months in
+  columns. The 月初公告 names every month (「for December, January
   and February」); the day-before note finds the next class past the last
   month. The file is named class-time-2026-12-to-2027-02.png.
   The small calendars can't say 「Class off」 in the box, so their gold line

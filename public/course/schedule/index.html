@@ -30,7 +30,9 @@
      months from the month picked — a calendar for each in ①, all of them on
      one picture (the months side by side; the square 月曆 with three months
      goes two by two with the times in the fourth place), and the 月初公告 for
-     all of them.
+     all of them. Four months since the same evening, at Lewis's request:
+     the square 月曆 goes two by two under the line with the times, the 16:9
+     one four across, and 清單 tries every way of putting them in columns.
 
      特別標註 (2026-12-02): classes can be marked 衝刺課 / 複習課 / 補課 or his
      own English words; the mark sits after the time on the 清單 picture, as
@@ -310,6 +312,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
           <button type="button" data-v="1" aria-pressed="true">1 個月</button>
           <button type="button" data-v="2" aria-pressed="false">2 個月</button>
           <button type="button" data-v="3" aria-pressed="false">3 個月</button>
+          <button type="button" data-v="4" aria-pressed="false">4 個月</button>
         </span>
       </div>
 
@@ -645,7 +648,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       if (o.look === 'cal' || o.look === 'list') st.look = o.look;
       if (o.size === 'wide' || o.size === 'square') st.size = o.size;
       if (o.showDone === false) st.showDone = false;
-      if (o.span >= 1 && o.span <= 3) st.span = o.span;
+      if (o.span >= 1 && o.span <= 4) st.span = o.span;
       Object.keys(o.tag || {}).forEach(function (k) { if (keep(k)) st.tag[k] = o.tag[k]; });
       if (o.tagKind) st.tagKind = o.tagKind;
       if (typeof o.tagText === 'string') st.tagText = o.tagText;
@@ -939,15 +942,15 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     if (tail) { g.font = '700 ' + Math.floor(ts * k) + 'px ' + SANS; g.fillText(tail, x + hw * k, y); }
   }
 
-  // two or three months: the title across the top, then the months side by
+  // two to four months: the title across the top, then the months side by
   // side; the square 月曆 with three months goes two by two, with the times
-  // in the fourth place
+  // in the fourth place, and with four months two by two under the times
   function paintMulti(g, W, wide, cal, head, tail) {
     var L = wide ? 150 : 124, CW = W - L * 2, ms = monthsIn(), n = ms.length;
     var ty = wide ? 200 : 186, bottom = wide ? 892 : 888;
     titleLine(g, head, tail, L, ty, CW, wide ? 84 : 66, wide ? 56 : 46);
     if (!cal) { paintListMulti(g, L, ty + (wide ? 50 : 40), bottom, CW, wide ? 60 : 52); return; }
-    var four = !wide && n === 3, y = ty;
+    var grid = !wide && n >= 3, four = grid && n === 3, y = ty;
     if (!four) {
       // the times and the classes off, as on the one-month calendar
       var lg = legendLine();
@@ -961,13 +964,13 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     var rows = Math.max.apply(null, ms.map(function (mo) {
       var d = daysOf(mo); return Math.ceil((ORDER.indexOf(d[0].getDay()) + d.length) / 7);
     }));
-    if (four) {
+    if (grid) {
       var gap = 40, sw = (CW - gap) / 2, sh = (bottom - top - 24) / 2;
       ms.forEach(function (mo, i) {
         var yy = top + Math.floor(i / 2) * (sh + 24);
         monthCal(g, mo, L + (i % 2) * (sw + gap), sw, yy, yy + sh, rows);
       });
-      paintLegendStack(g, L + sw + gap + 10, top + sh + 24 + 56, sw - 10, true);
+      if (four) paintLegendStack(g, L + sw + gap + 10, top + sh + 24 + 56, sw - 10, true);
     } else {
       var gap2 = wide ? 56 : 40, cw = (CW - gap2 * (n - 1)) / n;
       ms.forEach(function (mo, i) { monthCal(g, mo, L + i * (cw + gap2), cw, top, bottom, rows); });
@@ -1096,8 +1099,8 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     if (!list.length) { g.font = '600 40px ' + SANS; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText('—', x0, top + 90); }
   }
 
-  // two or three months as lists: each month under its name, the months in
-  // columns; every way of putting them, in order, into 1–3 columns is tried
+  // two to four months as lists: each month under its name, the months in
+  // columns; every way of putting them, in order, into columns is tried
   // and the one with the largest type wins
   function paintListMulti(g, L, top, bottom, CW, maxSize) {
     var all = monthDates(), mixed = usedDays(all).length > 1, rowsAll = listRows(all);
@@ -1105,7 +1108,13 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       return { name: MONTHS[mo[1]].toUpperCase(), rows: listRows(all.filter(function (d) { return inMonth(d, mo); })) };
     });
     var HEAD = 1.35, GAP = 64, n = groups.length, best = null;
-    var splits = n === 2 ? [[2], [1, 1]] : [[3], [2, 1], [1, 2], [1, 1, 1]];
+    // every split of n months, in order, into columns: 3 → [3] [2,1] [1,2] [1,1,1]
+    var splits = (function parts(k) {
+      if (!k) return [[]];
+      var out = [];
+      for (var f = 1; f <= k; f++) parts(k - f).forEach(function (rest) { out.push([f].concat(rest)); });
+      return out;
+    })(n);
     splits.forEach(function (sp) {
       var cols = [], i = 0, steps = 0;
       sp.forEach(function (k) {
