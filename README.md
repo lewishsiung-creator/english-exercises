@@ -7425,6 +7425,10 @@ a form where Lewis types a student's name and class time and gets that page.
   next start before the finished course, blocks the link. Templates fill
   themselves: the recap's From … to … from `s`/`e`, a welcome's first class
   from `ns`.
+- **顯示「網站公告學費」連結** (key `wf`, 2026-12-02): a tick box at the top of
+  學費方案, on by default. Lewis unticks it for a student on a special plan;
+  only the "off" travels in the link (`wf: 0`), so older links still show
+  the line.
 - **「下一步」要列出的項目** (key `nx`, 2026-12-02 — Lewis: sometimes all
   three, sometimes only one). Three chips under 優惠期限: 1 告訴我選擇的課程方案,
   2 確認上課時間, 3 轉帳並告知帳號末五碼. Until he taps one the page keeps its

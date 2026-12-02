@@ -37,6 +37,8 @@
        f 下一期重點 lines (returning only; marked in the goals list since the
          visual pass) · r recommended plan's hours ·
        rr why, one sentence (all optional, 2026-11-21)
+       wf 0 hides the 網站公告學費 line, for a student on a special plan
+         (optional, 2026-12-02; missing or 1 shows it, as before)
        nx the 下一步 items to show, e.g. [1, 3] (optional, 2026-12-02):
          1 tell me the plan · 2 we confirm the time · 3 pay and send the
          last five digits. Missing: all three for a new student, only 3 for
@@ -154,7 +156,7 @@
 
   <section id="s-fee">
     <h2>學費說明</h2>
-    <p class="lead">網站公告學費：<a href="https://lewistoeic.com/course_packages/" target="_blank" rel="noopener">客製化課程方案 · Course Packages</a></p>
+    <p class="lead" id="site-fee">網站公告學費：<a href="https://lewistoeic.com/course_packages/" target="_blank" rel="noopener">客製化課程方案 · Course Packages</a></p>
     <h3 id="opt-h"><span class="en">1-on-1</span> 課程選項</h3>
     <p class="lead" id="intro"></p>
     <div class="plans" id="plans"></div>
@@ -542,6 +544,8 @@ document.querySelectorAll('.copy').forEach(function (b) {
       f.classList.remove('wide'); return !f.hidden;
     });
     if (shown.length % 2) shown[shown.length - 1].classList.add('wide');
+
+    document.getElementById('site-fee').hidden = d.wf === 0;
 
     var intro = str(d.x);
     set('intro', intro);

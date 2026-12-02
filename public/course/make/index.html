@@ -408,6 +408,9 @@ details .btns { margin-top: 8px; }
 
     <section>
       <h2>學費方案</h2>
+      <!-- the line pointing to his website's prices: off for a student on a
+           special plan (2026-12-02); only an "off" travels in the link -->
+      <label class="chk" style="margin:0 0 4px"><input type="checkbox" id="wf" checked><span>顯示「網站公告學費」連結<span class="hint">特殊方案的學員可以取消</span></span></label>
       <label for="x">方案上方的說明<span class="hint">選填</span></label>
       <textarea id="x" rows="2" placeholder="例如：2026 年 6 月開始，學費已做調整。"></textarea>
 
@@ -1077,6 +1080,7 @@ details .btns { margin-top: 8px; }
       rr: recHours ? $('rr').value.trim() : '',
       p: plans,
       nx: nxPick ? nxPick.slice() : undefined,
+      wf: $('wf').checked ? undefined : 0,
       c: scKept().length && scKept().some(function (e) { return !e[4]; }) ? scKept() : undefined
     };
   }
@@ -1227,6 +1231,7 @@ details .btns { margin-top: 8px; }
     size = d.q === 2 || d.q === 3 ? d.q : 1;
     $('fo').value = (d.f || []).join('\n');
     recHours = +d.r || 0;
+    $('wf').checked = d.wf !== 0;
     nxPick = Array.isArray(d.nx) ? d.nx.map(Number).filter(function (n) { return n >= 1 && n <= 3; }) : null;
     $('rr').value = d.rr || '';
     msgEdited = false;
