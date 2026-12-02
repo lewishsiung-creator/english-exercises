@@ -25,7 +25,8 @@
      through the link): 「從上課時間表帶入」 reads the dates 上課時間表
      remembers on this device (localStorage course-schedule-v1, the same
      site) — class days with their time and mark (閱讀課, 口說課…) and the
-     days off with their reason — from this month on. Month chips leave a
+     days off with their reason — for the months it is showing (never
+     before this month). Month chips leave a
      month out. The dates then travel in the link like everything else (`c`).
 
      Requested 2026-11-13, right after /vicky-course/ was built by hand. -->
@@ -33,7 +34,7 @@
 <title>課程說明頁產生器｜Lewis Biz English</title>
 <meta name="theme-color" content="#2f3c7e">
 <link rel="icon" href="../../logo.png">
-<link rel="stylesheet" href="../course.css?v=17">
+<link rel="stylesheet" href="../course.css?v=18">
 <link rel="stylesheet" href="../../type.css">
 <style>
 body { background: var(--paper); }
@@ -280,6 +281,19 @@ summary { font-weight: 600; color: var(--ink); }
 .chk input { width: 22px; height: 22px; flex: none; margin: 1px 0 0; accent-color: var(--navy); }
 summary { cursor: pointer; font-size: 14px; color: var(--ink-soft); }
 details .btns { margin-top: 8px; }
+/* easier to read on his iPhone (2026-12-02 UX pass): the grey hints a
+   little larger and darker */
+.draft { background: #fff8eb; border: 1px solid #f0d9a8; }
+.draft p { margin: 0; font-size: 15px; }
+.draft p span { color: var(--ink-soft); }
+.draft .btns { margin-top: 10px; }
+.hint, label .hint, .fixed-mode .hint, .dates .group .hint, .sc .group .hint { font-size: 14px; color: #6b6f85; }
+.grp, .chips .grp { font-size: 13.5px; color: #6b6f85; }
+.why-ex, .note-s, .tag-steps, .status, .sc-go, .clear-dates { font-size: 14px; color: #6b6f85; }
+.status.warn { color: #9a5b00; }
+.opt small { font-size: 13.5px; }
+.cal-h small { font-size: 13.5px; }
+.plan-row small { font-size: 13px; }
 </style>
 </head>
 <body>
@@ -289,10 +303,12 @@ details .btns { margin-top: 8px; }
     <img src="../../logo.png" alt="">
     <h1>課程說明頁產生器</h1>
     <p>填好學員資料 → 複製連結 → 用 LINE 傳給學員</p>
-    <nav class="hlinks">
-      <a class="to-list" href="../slots/">時段選項</a>
-      <a class="to-list" href="../schedule/">上課時間表</a>
-      <a class="to-list" href="../list/">學員清單 →</a>
+    <nav class="tnav" aria-label="課程工具">
+      <span aria-current="page">課程說明頁產生器</span>
+      <a href="../list/">學員清單</a>
+      <a href="../schedule/">上課時間表</a>
+      <a href="../slots/">時段選項</a>
+      <a href="../live/">直播時間表</a>
     </nav>
   </div>
 </header>
@@ -300,6 +316,16 @@ details .btns { margin-top: 8px; }
 <div class="layout">
 
   <form id="f" autocomplete="off" novalidate>
+    <!-- a form left half-done (2026-12-02 UX pass): iPhone Safari often
+         reloads the tab after a trip to LINE, so the form is kept on this
+         device as he types and offered back here -->
+    <section class="draft" id="draft" hidden>
+      <p><strong>上次填到一半</strong><span id="draft-what"></span></p>
+      <div class="btns">
+        <button type="button" class="btn primary" id="draft-go">接著填</button>
+        <button type="button" class="btn" id="draft-no">重新開始</button>
+      </div>
+    </section>
     <section class="editing" id="editing" hidden>
       <p><strong>正在編輯短連結</strong> <code id="ed-code"></code></p>
       <p class="seen" id="ed-seen" hidden></p>
@@ -460,6 +486,7 @@ details .btns { margin-top: 8px; }
 
 </div>
 
+<script src="../tools.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -532,7 +559,11 @@ details .btns { margin-top: 8px; }
     row.querySelector('.pt').value = p[1] || '';
     row.querySelector('.pp').value = p[2] || '';
     row.querySelector('.ps').value = p[3] || '';
-    row.querySelector('.del').onclick = function () { row.remove(); update(); };
+    row.querySelector('.del').onclick = function () {
+      var after = row.nextSibling, box = row.parentNode;
+      row.remove(); update();
+      courseUndo('已刪除一個方案', function () { box.insertBefore(row, after); update(); });
+    };
     $('plans').appendChild(row);
   }
   function setPlans(list) {
@@ -934,10 +965,14 @@ details .btns { margin-top: 8px; }
   function fromSchedule() {
     var o; try { o = JSON.parse(localStorage.getItem('course-schedule-v1') || 'null'); } catch (e) { o = null; }
     if (!o || !o.picked) return [];
-    var t = new Date(), from = t.getFullYear() * 12 + t.getMonth(), out = [];
+    // the months 上課時間表 is showing (`view` + `span`, 2026-12-02 UX pass),
+    // never before this month; an older save: this month on
+    var t = new Date(), from = t.getFullYear() * 12 + t.getMonth(), to = Infinity, out = [];
+    var v = /^(\d{4})-(\d{2})$/.exec(o.view || '');
+    if (v) { var a = +v[1] * 12 + (+v[2] - 1); to = a + Math.max(1, Math.min(4, +o.span || 1)) - 1; from = Math.max(from, a); }
     Object.keys(o.picked).forEach(function (k) {
       var p = k.split('-').map(Number);
-      if (p.length !== 3 || p[0] * 12 + p[1] - 1 < from) return;
+      if (p.length !== 3 || p[0] * 12 + p[1] - 1 < from || p[0] * 12 + p[1] - 1 > to) return;
       var day = new Date(p[0], p[1] - 1, p[2]), w = day.getDay();
       var tm = (o.times && o.times[w]) || o.def || { start: 1170, len: 60 };
       var off = k in (o.off || {}) ? o.off[k] : Math.ceil(p[2] / 7) === 5;
@@ -989,14 +1024,16 @@ details .btns { margin-top: 8px; }
     var got = fromSchedule();
     if (!got.length) {
       $('sc-sum').className = 'sc-sum warn';
-      $('sc-sum').textContent = '上課時間表裡還沒有這個月以後的日期。請先到上課時間表選好，再回來按一次。';
+      $('sc-sum').textContent = '上課時間表目前顯示的月份裡還沒有日期。請先到上課時間表選好，再回來按一次。';
       return;
     }
     sched = got; scOut = {};
     // fill what is still empty: the first class, and the weekly time when
     // every class shares one
     var cls = got.filter(function (e) { return !e[4]; }), today = iso(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate());
-    var up = cls.filter(function (e) { return e[0] >= today; })[0];
+    var now = new Date(), up = cls.filter(function (e) {
+      var p = e[0].split('-').map(Number); return new Date(p[0], p[1] - 1, p[2], 0, e[1] + e[2]) > now;
+    })[0];
     if (up && !$('nd').value && mode() === 'new') $('nd').value = up[0];
     if (cls.length && !$('t').value.trim()) {
       var same = cls.every(function (e) { return e[1] === cls[0][1] && e[2] === cls[0][2]; });
@@ -1138,6 +1175,7 @@ details .btns { margin-top: 8px; }
       $('w').classList.add('bad');
     }
     curH = encode(d);
+    saveDraft();
     var url = BASE + '#d=' + curH;
     longUrl = missing.length ? '' : url;
 
@@ -1264,7 +1302,11 @@ details .btns { margin-top: 8px; }
     fill(d);
     $('old').value = '';
   };
-  $('clear').onclick = function () { setEditing(null); last = null; fill({}); };
+  $('clear').onclick = function () {
+    var was = snapshot();
+    setEditing(null); last = null; fill({});
+    courseUndo('已清空表單', function () { restoreSnap(was); });
+  };
   // The clipboard is written inside the tap even though the short link
   // arrives a moment later — iPhone Safari only allows that through a
   // ClipboardItem holding a promise; elsewhere writeText after the fetch works.
@@ -1289,6 +1331,7 @@ details .btns { margin-top: 8px; }
     function say(msg) { b.textContent = msg; setTimeout(function () { b.textContent = label; }, 2200); }
     job.then(function (r) {
       update();
+      draftCopied();
       if (r.fallback) $('link').value = r.url;
       wrote.then(function () {
         say(r.fallback ? '已複製（長連結）' : '已複製 ✓');
@@ -1330,10 +1373,72 @@ details .btns { margin-top: 8px; }
   $('w-full').onclick = function () { width(false); };
   $('open').onclick = function () { window.open(longUrl, '_blank', 'noopener'); };
 
+  // ---- the draft (2026-12-02 UX pass) ----
+  // Everything the form holds, kept on this device as he types. It is
+  // offered back when he opens the page again, unless he already copied the
+  // link for exactly that page.
+  var DRAFT = 'course-make-draft', draftOn = false;
+  function snapshot() {
+    return { d: collect(), editing: editing ? { code: editing.code, name: editing.name } : null,
+             msg: msgEdited ? $('msg').value : null, lang: msgLang };
+  }
+  function restoreSnap(o) {
+    fill(o.d || {});
+    setEditing(o.editing || null); last = null;
+    if (o.lang && o.lang !== msgLang) {
+      msgLang = o.lang;
+      $('msg-lang').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.lang === msgLang ? 'true' : 'false'); });
+    }
+    if (o.msg != null) { $('msg').value = o.msg; msgEdited = true; grow($('msg')); }
+    update();
+  }
+  function readDraft() { try { return JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch (e) { return null; } }
+  var draftT;
+  function saveDraft() {
+    if (!draftOn) return;
+    clearTimeout(draftT);
+    draftT = setTimeout(function () {
+      var o = snapshot(), old = readDraft();
+      o.at = Date.now(); o.h = curH; o.copied = old && old.copied === curH ? curH : '';
+      try { localStorage.setItem(DRAFT, JSON.stringify(o)); } catch (e) {}
+    }, 400);
+  }
+  function draftCopied() {
+    clearTimeout(draftT);
+    var o = snapshot(); o.at = Date.now(); o.h = curH; o.copied = curH;
+    try { localStorage.setItem(DRAFT, JSON.stringify(o)); } catch (e) {}
+  }
+  function worthKeeping(o) {
+    var d = o && o.d;
+    return !!(d && (d.n || (d.i && d.i.length) || (d.g && d.g.length) || (d.w && d.w.length) || d.t) && o.copied !== o.h);
+  }
+
   fill({});
+  var draft = readDraft(), wantSched = /#sched$/.test(location.hash);
   // opened from 學員清單 as …/make/#edit=<code>: load that link
   var ed = /#edit=([a-hjkmnp-z2-9]{7})$/.exec(location.hash);
-  if (ed) { $('old').value = location.origin + '/c/' + ed[1]; $('load').click(); history.replaceState(null, '', location.pathname); }
+  if (ed) { draftOn = true; $('old').value = location.origin + '/c/' + ed[1]; $('load').click(); history.replaceState(null, '', location.pathname); }
+  else if (wantSched) {
+    // from 上課時間表's 「把這些日期放進課程說明頁」: carry on with the draft
+    // if there is one, then bring the dates in
+    if (worthKeeping(draft)) restoreSnap(draft);
+    draftOn = true;
+    history.replaceState(null, '', location.pathname);
+    $('sc-load').click();
+    setTimeout(function () { $('sc-sum').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300);
+  } else if (worthKeeping(draft)) {
+    var t = new Date(draft.at || Date.now()), w = '日一二三四五六'.charAt(t.getDay());
+    $('draft-what').textContent = '：' + (draft.d.n || '（還沒有名字）') + '・' + (t.getMonth() + 1) + '/' + t.getDate() + '（' + w + '）' +
+      t.getHours() + ':' + ('0' + t.getMinutes()).slice(-2);
+    $('draft').hidden = false;
+    $('draft-go').onclick = function () { $('draft').hidden = true; restoreSnap(draft); draftOn = true; saveDraft(); };
+    $('draft-no').onclick = function () { $('draft').hidden = true; draftOn = true; saveDraft(); };
+    // typing anything means starting afresh
+    $('f').addEventListener('input', function once(e) {
+      if ($('draft').contains(e.target)) return;
+      $('draft').hidden = true; draftOn = true; $('f').removeEventListener('input', once);
+    });
+  } else draftOn = true;
 })();
 </script>
 </body>

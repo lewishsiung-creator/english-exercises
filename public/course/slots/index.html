@@ -32,7 +32,7 @@
 <title>時段選項｜Lewis Biz English</title>
 <meta name="theme-color" content="#2f3c7e">
 <link rel="icon" href="../../logo.png">
-<link rel="stylesheet" href="../course.css?v=16">
+<link rel="stylesheet" href="../course.css?v=18">
 <link rel="stylesheet" href="../../type.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,6 +186,15 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   .mbar canvas { height: 48px; width: auto; border-radius: 6px; box-shadow: 0 2px 8px -3px rgba(29,32,51,.5); }
   .mbar .btn { flex: 1; min-height: 46px; padding: 8px 10px; font-size: 15px; white-space: nowrap; }
 }
+/* easier to read on his iPhone (2026-12-02 UX pass): the grey hints a
+   little larger and darker */
+.hint, label .hint, .fixed-mode .hint, .dates .group .hint, .sc .group .hint { font-size: 14px; color: #6b6f85; }
+.grp, .chips .grp { font-size: 13.5px; color: #6b6f85; }
+.why-ex, .note-s, .tag-steps, .status, .sc-go, .clear-dates { font-size: 14px; color: #6b6f85; }
+.status.warn { color: #9a5b00; }
+.opt small { font-size: 13.5px; }
+.cal-h small { font-size: 13.5px; }
+.plan-row small { font-size: 13px; }
 </style>
 </head>
 <body>
@@ -194,10 +203,12 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   <div class="row">
     <img src="../../logo.png" alt="">
     <h1>時段選項</h1>
-    <nav class="hlinks">
+    <nav class="tnav" aria-label="課程工具">
       <a href="../make/">課程說明頁產生器</a>
+      <a href="../list/">學員清單</a>
+      <a href="../schedule/">上課時間表</a>
+      <span aria-current="page">時段選項</span>
       <a href="../live/">直播時間表</a>
-      <a href="../schedule/">上課時間表 →</a>
     </nav>
   </div>
 </header>
@@ -296,6 +307,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   <button type="button" class="btn" id="copy2">複製訊息</button>
 </div>
 
+<script src="../tools.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -431,9 +443,10 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   };
   $('del').onclick = function () {
     if (st.opts.length < 2) return;
-    st.opts.splice(st.edit, 1);
+    var i = st.edit, gone = st.opts.splice(i, 1)[0];
     st.edit = Math.min(st.edit, st.opts.length - 1);
     changed();
+    courseUndo('已刪除時段 ' + (i + 1), function () { st.opts.splice(i, 0, gone); st.edit = i; changed(); });
   };
   function drawEdit() {
     var o = cur(), box = $('days'), isOnce = o.kind === 'once';

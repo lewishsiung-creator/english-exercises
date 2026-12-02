@@ -7765,6 +7765,33 @@ a form where Lewis types a student's name and class time and gets that page.
   session). Links go only into the messages, never onto the picture.
   Remembered on the device (`course-live-v1`); linked from 時段選項 and
   上課時間表.
+- **The tool pages' UX pass (2026-12-02, Lewis asked for a full check and
+  took all nine fixes):**
+  - **One header** on 課程說明頁產生器, 學員清單, 上課時間表, 時段選項 and
+    直播時間表: the same five links in that order, the page you are on in
+    white (`.tnav` in `course.css`). On a phone it is one line that scrolls
+    sideways, with the current page brought into view (`tools.js`).
+  - **復原 instead of 「確定嗎？」** (`courseUndo` in `tools.js`): 全部清除,
+    清除全部標註, 刪除這個時段, 刪除這一場, 清掉已結束的場次, 清空表單 and
+    刪除這個方案 each show a dark bar with 復原 for six seconds.
+  - **The 產生器 keeps a draft** on the device (`course-make-draft`) as he
+    types, because iPhone Safari often reloads the tab after a trip to LINE.
+    Opening the page again offers 「上次填到一半：Vicky・12/2（三）16:30」
+    with 接著填 / 重新開始, unless he already copied the link for exactly
+    that page. Typing anything starts afresh.
+  - **上課時間表 → 課程說明頁:** 「把這些日期放進課程說明頁 →」 under the
+    picture opens the 產生器 (`#sched`), carries on with any draft, and brings
+    the dates in. The import now takes the months 上課時間表 is showing (it
+    saves `view` with `span`), never before this month; 第一堂課 is the next
+    class still to come.
+  - **停課前一天提醒** with no class off is one grey line, not an empty box.
+  - **Student page:** months already over fold into 「已上完的月份（11 月・3 堂）」,
+    and 第一堂課 is left out when the full schedule is there.
+  - **直播時間表:** a session whose end has passed is faded with 「已結束」,
+    「清掉已結束的場次（N）」 clears them (keeping one to edit), the page opens on
+    the next session to come, and the poster note warns when the chosen one
+    is over.
+  - **Hints** are 14px and a darker grey (`#6b6f85`) on every tool page.
 - **`/course/`** holds no student. The form writes everything into the link as
   `#d=<base64url JSON>` (format documented at the top of
   `public/course/index.html`), so making a page for a new student needs **no

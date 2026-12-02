@@ -50,7 +50,7 @@
 <title>上課時間表｜Lewis Biz English</title>
 <meta name="theme-color" content="#2f3c7e">
 <link rel="icon" href="../../logo.png">
-<link rel="stylesheet" href="../course.css?v=16">
+<link rel="stylesheet" href="../course.css?v=18">
 <link rel="stylesheet" href="../../type.css">
 <!-- the picture's own type (2026-11-30): Inter, so it is drawn the same on
      an iPhone, an iPad and a Windows laptop -->
@@ -284,6 +284,16 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   .mbar canvas { height: 48px; width: auto; border-radius: 6px; box-shadow: 0 2px 8px -3px rgba(29,32,51,.5); }
   .mbar .btn { flex: 1; min-height: 46px; padding: 8px 10px; font-size: 15px; white-space: nowrap; }
 }
+/* easier to read on his iPhone (2026-12-02 UX pass): the grey hints a
+   little larger and darker */
+.to-make { display: inline-block; margin-top: 10px; font: 600 14px var(--font-zh); color: var(--navy); text-underline-offset: 3px; }
+.hint, label .hint, .fixed-mode .hint, .dates .group .hint, .sc .group .hint { font-size: 14px; color: #6b6f85; }
+.grp, .chips .grp { font-size: 13.5px; color: #6b6f85; }
+.why-ex, .note-s, .tag-steps, .status, .sc-go, .clear-dates { font-size: 14px; color: #6b6f85; }
+.status.warn { color: #9a5b00; }
+.opt small { font-size: 13.5px; }
+.cal-h small { font-size: 13.5px; }
+.plan-row small { font-size: 13px; }
 </style>
 </head>
 <body>
@@ -292,11 +302,12 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   <div class="row">
     <img src="../../logo.png" alt="">
     <h1>上課時間表</h1>
-    <nav class="hlinks">
+    <nav class="tnav" aria-label="課程工具">
       <a href="../make/">課程說明頁產生器</a>
+      <a href="../list/">學員清單</a>
+      <span aria-current="page">上課時間表</span>
       <a href="../slots/">時段選項</a>
       <a href="../live/">直播時間表</a>
-      <a href="../list/">學員清單 →</a>
     </nav>
   </div>
 </header>
@@ -389,6 +400,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         <button type="button" class="btn" id="save">下載圖片</button>
       </div>
       <p class="note-s" id="share-note">在 iPhone 上按「分享圖片」，可以直接選 LINE 傳到群組。</p>
+      <a class="to-make" href="../make/#sched">把這些日期放進課程說明頁 →</a>
       <label for="title">圖片標題<span class="hint">可以改；換月份時會重新寫好</span></label>
       <input id="title">
     </section>
@@ -402,9 +414,12 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       <div class="btns"><button type="button" class="btn" data-copy="m1">複製公告</button></div>
 
       <label for="m2">停課前一天提醒</label>
-      <div class="msg-pick" id="off-pick-wrap"><select id="off-pick" aria-label="哪一天停課"></select></div>
-      <textarea id="m2" rows="7"></textarea>
-      <div class="btns"><button type="button" class="btn" data-copy="m2">複製提醒</button></div>
+      <p class="note-s" id="m2-none" hidden>這段期間沒有停課，不需要提醒。</p>
+      <div id="m2-wrap">
+        <div class="msg-pick" id="off-pick-wrap"><select id="off-pick" aria-label="哪一天停課"></select></div>
+        <textarea id="m2" rows="7"></textarea>
+        <div class="btns"><button type="button" class="btn" data-copy="m2">複製提醒</button></div>
+      </div>
       <p class="note-s">訊息可以直接修改；換月份或日期時會重新寫好。</p>
     </section>
   </div>
@@ -417,6 +432,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   <button type="button" class="btn" id="copy2">複製公告</button>
 </div>
 
+<script src="../tools.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -634,7 +650,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   function store() {
     try {
       localStorage.setItem(SAVE, JSON.stringify({ picked: st.picked, off: st.off, why: st.why, times: st.times, def: st.def,
-        lastWs: st.lastWs, look: st.look, size: st.size, span: st.span, tag: st.tag, tagKind: st.tagKind, tagText: st.tagText, showDone: st.showDone }));
+        lastWs: st.lastWs, look: st.look, size: st.size, span: st.span, view: $('month').value, tag: st.tag, tagKind: st.tagKind, tagText: st.tagText, showDone: st.showDone }));
     } catch (e) {}
   }
   function restore() {
@@ -737,7 +753,13 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     if (offs) sum.appendChild(document.createTextNode('・停課 ' + offs + ' 次'));
     sum.appendChild(document.createTextNode('　'));
     var clr = document.createElement('button'); clr.type = 'button'; clr.className = 'linkbtn'; clr.textContent = '全部清除';
-    clr.onclick = function () { clearMonth(); changed(); };
+    clr.onclick = function () {
+      var was = JSON.stringify({ p: st.picked, o: st.off, t: st.tag, w: st.why }), n = list.length;
+      clearMonth(); changed();
+      courseUndo('已清除 ' + n + ' 堂課', function () {
+        var o = JSON.parse(was); st.picked = o.p; st.off = o.o; st.tag = o.t; st.why = o.w; changed();
+      });
+    };
     sum.appendChild(clr);
 
     // 「已完成 2 次：12/2（三）、12/5（六）・還有 3 次」
@@ -1358,8 +1380,10 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     }));
     if (cls.some(function (d) { return st.tag[key(d)]; })) {
       q.appendChild(chip('清除全部標註', false, function () {
+        var was = JSON.stringify(st.tag);
         cls.forEach(function (d) { delete st.tag[key(d)]; });
         changed(true);
+        courseUndo('已清除全部標註', function () { st.tag = JSON.parse(was); changed(true); });
       }));
     }
     var ds = $('tag-dates'); ds.textContent = '';
@@ -1414,7 +1438,8 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     }
     $('off-pick-wrap').hidden = offs.length < 2;
     var chosen = offs.filter(function (d) { return key(d) === pick.value; })[0] || offs[0];
-    if (!st.m2Edited) $('m2').value = offs.length ? writeM2(chosen, list) : '（這個月沒有停課，不需要提醒。）';
+    if (!st.m2Edited) $('m2').value = offs.length ? writeM2(chosen, list) : '';
+    $('m2-wrap').hidden = !offs.length; $('m2-none').hidden = !!offs.length;
     grow($('m1')); grow($('m2'));
     store();
   }

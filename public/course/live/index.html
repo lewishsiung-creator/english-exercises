@@ -27,7 +27,7 @@
 <title>直播時間表｜Lewis Biz English</title>
 <meta name="theme-color" content="#2f3c7e">
 <link rel="icon" href="../../logo.png">
-<link rel="stylesheet" href="../course.css?v=16">
+<link rel="stylesheet" href="../course.css?v=18">
 <link rel="stylesheet" href="../../type.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,6 +107,8 @@ input:focus, textarea:focus { outline: 2px solid var(--navy); outline-offset: -1
 .opt span { font: 600 15px var(--font-zh); }
 .opt small { display: block; font: 500 12.5px var(--font-ui); color: var(--ink-faint); margin-top: 1px; }
 .opt[aria-pressed="true"] { border-color: var(--navy); background: #f3f4fa; }
+.opt.over { opacity: .55; }
+#clear-past { display: block; margin: 8px auto 0; }
 .add { margin-top: 10px; width: 100%; border-style: dashed; color: var(--navy); }
 .edit { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 .edit-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
@@ -193,6 +195,15 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
 .chip.family[aria-pressed="true"] { background: #fff; color: var(--navy); border: 2px solid var(--gold); }
 .chip.work[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--navy); }
 .pic-note { margin: -4px 0 10px; }
+/* easier to read on his iPhone (2026-12-02 UX pass): the grey hints a
+   little larger and darker */
+.hint, label .hint, .fixed-mode .hint, .dates .group .hint, .sc .group .hint { font-size: 14px; color: #6b6f85; }
+.grp, .chips .grp { font-size: 13.5px; color: #6b6f85; }
+.why-ex, .note-s, .tag-steps, .status, .sc-go, .clear-dates { font-size: 14px; color: #6b6f85; }
+.status.warn { color: #9a5b00; }
+.opt small { font-size: 13.5px; }
+.cal-h small { font-size: 13.5px; }
+.plan-row small { font-size: 13px; }
 </style>
 </head>
 <body>
@@ -201,9 +212,12 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   <div class="row">
     <img src="../../logo.png" alt="">
     <h1>直播時間表</h1>
-    <nav class="hlinks">
+    <nav class="tnav" aria-label="課程工具">
+      <a href="../make/">課程說明頁產生器</a>
+      <a href="../list/">學員清單</a>
+      <a href="../schedule/">上課時間表</a>
       <a href="../slots/">時段選項</a>
-      <a href="../schedule/">上課時間表 →</a>
+      <span aria-current="page">直播時間表</span>
     </nav>
   </div>
 </header>
@@ -215,6 +229,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       <p class="note-s" style="margin:0 0 12px">點一場直播，在下面修改。場次會照日期排好。</p>
       <div class="opts" id="opts"></div>
       <button type="button" class="btn add" id="add">＋ 新增一場直播</button>
+      <button type="button" class="linkbtn" id="clear-past" hidden></button>
 
       <div class="edit" id="edit">
         <div class="edit-h"><strong id="edit-title"></strong><button type="button" class="linkbtn del" id="del">刪除這一場</button></div>
@@ -317,6 +332,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   <button type="button" class="btn" id="copy2">複製訊息</button>
 </div>
 
+<script src="../tools.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -407,11 +423,11 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   function drawList() {
     var box = $('opts'); box.textContent = '';
     st.list.forEach(function (s, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt' + (over(s) ? ' over' : '');
       b.setAttribute('aria-pressed', i === st.edit ? 'true' : 'false');
       var c = document.createElement('b'); c.className = 'cat ' + s.cat; c.textContent = CATS[s.cat].zh.slice(0, 2);
       var t = document.createElement('span'); t.textContent = topicZh(s);
-      var sm = document.createElement('small'); sm.textContent = whenZh(s) + '・' + PLAT[s.plat];
+      var sm = document.createElement('small'); sm.textContent = (over(s) ? '已結束・' : '') + whenZh(s) + '・' + PLAT[s.plat];
       t.appendChild(sm); b.appendChild(c); b.appendChild(t);
       b.onclick = function () {
         st.edit = i; render();
@@ -420,6 +436,9 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       box.appendChild(b);
     });
     $('add').hidden = st.list.length >= MAX;
+    var nPast = st.list.filter(over).length;
+    $('clear-past').hidden = !nPast;
+    $('clear-past').textContent = '清掉已結束的場次（' + nPast + '）';
     $('del').hidden = st.list.length < 2;
     $('edit-title').textContent = '第 ' + (st.edit + 1) + ' 場';
   }
@@ -433,8 +452,26 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   };
   $('del').onclick = function () {
     if (st.list.length < 2) return;
-    st.list.splice(st.edit, 1); st.edit = Math.min(st.edit, st.list.length - 1);
+    var i = st.edit, gone = st.list.splice(i, 1)[0];
+    st.edit = Math.min(st.edit, st.list.length - 1);
     changed();
+    courseUndo('已刪除一場直播', function () { st.list.splice(i, 0, gone); st.edit = i; changed(); });
+  };
+  // a session is over once its end time has passed (2026-12-02 UX pass):
+  // faded in the list, and one tap clears them all, with 復原
+  function over(s) { var d = dOf(s.date); return !!d && new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, s.start + s.len) <= new Date(); }
+  $('clear-past').onclick = function () {
+    var was = st.list.slice(), gone = st.list.filter(over), keep = st.list.filter(function (s) { return !over(s); });
+    if (!gone.length) return;
+    // keep one session to edit: a new one a week after the last, its time and link
+    if (!keep.length) {
+      var last = gone[gone.length - 1], s = blank(last), d = dOf(last.date);
+      d.setDate(d.getDate() + 7); s.date = iso(d); s.start = last.start; s.len = last.len; s.cat = last.cat;
+      keep = [s];
+    }
+    st.list = keep; st.edit = 0; order();
+    changed();
+    courseUndo('已清掉 ' + gone.length + ' 場已結束的直播', function () { st.list = was; st.edit = 0; order(); changed(); });
   };
   function drawEdit() {
     var s = cur();
@@ -849,7 +886,9 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     drawEdit();
     if (!keepWheels) syncWheels();
     drawKinds();
-    $('pic-note').textContent = st.layout === 'one' ? '單場海報用目前選的場次：' + whenZh(cur()) : '系列預告會列出全部 ' + st.list.length + ' 場。';
+    $('pic-note').textContent = st.layout === 'one'
+      ? '單場海報用目前選的場次：' + whenZh(cur()) + (over(cur()) ? '（這一場已經結束了）' : '')
+      : '系列預告會列出全部 ' + st.list.length + ' 場' + (st.list.some(over) ? '，包括已結束的' : '') + '。';
     $('series-title-wrap').hidden = st.layout !== 'series';
     paint();
     if (!st.mEdited) $('m1').value = writeMsg();
@@ -923,6 +962,8 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   }
 
   restore();
+  // open on the next session still to come, not one already over
+  (function () { for (var i = 0; i < st.list.length; i++) if (!over(st.list[i])) { st.edit = i; return; } })();
   order();
   remember(cur());
   $('stitle').value = st.stitle;

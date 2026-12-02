@@ -80,7 +80,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&text=%E2%80%94%20Lewis&display=swap">
-<link rel="stylesheet" href="course.css?v=17">
+<link rel="stylesheet" href="course.css?v=18">
 <link rel="stylesheet" href="../type.css">
 </head>
 <body>
@@ -383,6 +383,17 @@ document.querySelectorAll('.copy').forEach(function (b) {
       if (!last || last.y !== c.y || last.m !== c.m) months.push(last = { y: c.y, m: c.m, cs: [] });
       last.cs.push(c);
     });
+    // months already over fold away at the top, so a student reopening the
+    // link lands on what is coming (2026-12-02 UX pass)
+    var gone = months.filter(function (mo) { return mo.cs.every(function (c) { return c.past; }); });
+    var fold = null;
+    if (gone.length && gone.length < months.length) {
+      var nPast = 0;
+      gone.forEach(function (mo) { nPast += mo.cs.filter(function (c) { return c.off == null; }).length; });
+      fold = el('details', 'cal-past');
+      fold.appendChild(el('summary', null, '已上完的月份（' + gone.map(function (mo) { return mo.m + ' 月'; }).join('、') + '・' + nPast + ' 堂）'));
+      box.appendChild(fold);
+    }
     months.forEach(function (mo) {
       var wrap = el('div', 'cal-month'), h = el('h4', null, mo.y + ' 年 ' + mo.m + ' 月');
       var cnt = mo.cs.filter(function (c) { return c.off == null; }).length;
@@ -422,7 +433,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
       });
       body.appendChild(ul);
       wrap.appendChild(body);
-      box.appendChild(wrap);
+      (fold && gone.indexOf(mo) >= 0 ? fold : box).appendChild(wrap);
     });
   }
 
@@ -498,7 +509,10 @@ document.querySelectorAll('.copy').forEach(function (b) {
     var ns = dayCN(d.ns);
     set('next-k', '第一堂課');
     set('next', ns);
-    document.getElementById('next-f').hidden = !ns || renew;
+    // the full schedule already starts with the first class, so 第一堂課 goes
+    // when there is one (2026-12-02 UX pass)
+    var hasSched = sched(d).some(function (c) { return c.off == null; });
+    document.getElementById('next-f').hidden = !ns || renew || hasSched;
     drawSched(d);
 
     // 學習成果 (returning only): s–e the finished course, h its hours

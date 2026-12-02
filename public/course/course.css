@@ -711,3 +711,38 @@ footer.foot a { padding: 0; }
 .cal-list li.past .dt, .cal-list li.past .tm, .cal-list li.past .mk { opacity: .5; }
 .cal-list li.off .dt { color: var(--ink-faint); text-decoration: line-through; }
 @media print { .cal-grid .dd, .cal-list .mk, .sched-legend i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* ---------- the tool pages (2026-12-02 UX pass) ----------
+   One row of links on every tool page — the same five, in the same order,
+   the page you are on in white — and the 復原 bar after a clear or delete. */
+.top .tnav { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.top .tnav a, .top .tnav span {
+  margin: 0; color: #fff; text-decoration: none; font: 600 14px var(--font-zh);
+  padding: 8px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: var(--pill); white-space: nowrap;
+}
+.top .tnav a:hover { background: rgba(255,255,255,.1); }
+.top .tnav span[aria-current] { background: #fff; border-color: #fff; color: var(--navy); }
+@media (max-width: 560px) {
+  /* a phone: one line under the title that scrolls sideways */
+  .top .tnav { margin-left: 0; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .top .tnav::-webkit-scrollbar { display: none; }
+  .top .tnav a, .top .tnav span { flex: none; padding: 7px 12px; font-size: 13.5px; }
+}
+.undo {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 60;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 32px);
+  background: var(--ink); color: #fff; padding: 8px 8px 8px 18px; border-radius: var(--pill);
+  box-shadow: 0 12px 30px -10px rgba(0,0,0,.45); font: 600 15px var(--font-zh);
+}
+.undo button { appearance: none; border: 0; background: var(--gold); color: var(--ink); font: 700 14px var(--font-zh); border-radius: var(--pill); padding: 9px 16px; cursor: pointer; flex: none; }
+@media (max-width: 900px) { .undo { bottom: calc(92px + env(safe-area-inset-bottom)); } }
+
+/* the student's schedule: months already over, folded (2026-12-02 UX pass) */
+.cal-past { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+.cal-past summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--ink-soft); list-style: none; }
+.cal-past summary::-webkit-details-marker { display: none; }
+.cal-past summary::before { content: "＋"; display: inline-block; width: 20px; color: var(--copper); }
+.cal-past[open] summary::before { content: "－"; }
+.cal-past .cal-month:first-of-type { border-top: 0; }
+
