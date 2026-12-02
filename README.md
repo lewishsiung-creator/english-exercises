@@ -7425,6 +7425,19 @@ a form where Lewis types a student's name and class time and gets that page.
   next start before the finished course, blocks the link. Templates fill
   themselves: the recap's From … to … from `s`/`e`, a welcome's first class
   from `ns`.
+- **完整上課時間表** (optional, key `c`, 2026-12-02 — Lewis wanted students to
+  see every class through the link). 「從上課時間表帶入」 reads what
+  `/course/schedule/` remembers on the same device (`course-schedule-v1`),
+  from this month on: each class with its time and mark (閱讀課, 口說課, his
+  own words such as Kit 衝刺課) and each day off with its reason (第 5 週,
+  國定假日…), read the way that page draws them. Month chips leave a month
+  out; 「不放時間表」 removes it. It also fills 第一堂課 and 上課時間 if they are
+  still empty. The student's page shows, under 上課安排, a summary (「共 14 堂課・
+  1/6（三）開始・停課 1 天」), a key, then each month as a small Sunday-first
+  calendar beside (phone: above) the list of dates. A kind of class takes
+  navy, copper or gold; 停課 is the dashed amber; classes already over fade
+  with 「✓ 已上完」 and the next one is ringed in gold with 「下一堂」. Every
+  entry is checked before it is drawn, and drawn as text.
 - **已完成時數** (optional, key `h`; called 上課時數 until 2026-11-21, when
   Lewis made it the finished course's hours and it moved into the dates box)
   shows under 上課安排 as 「20 小時」 when it is a plain number, as typed

@@ -21,12 +21,19 @@
      he unticks 「複製時更新這個連結」 — and changing the student's name
      unticks it, so one student's link is never overwritten with another's.
 
+     完整上課時間表 (2026-12-02, Lewis: so the student can see every class
+     through the link): 「從上課時間表帶入」 reads the dates 上課時間表
+     remembers on this device (localStorage course-schedule-v1, the same
+     site) — class days with their time and mark (閱讀課, 口說課…) and the
+     days off with their reason — from this month on. Month chips leave a
+     month out. The dates then travel in the link like everything else (`c`).
+
      Requested 2026-11-13, right after /vicky-course/ was built by hand. -->
 <meta name="robots" content="noindex, nofollow">
 <title>課程說明頁產生器｜Lewis Biz English</title>
 <meta name="theme-color" content="#2f3c7e">
 <link rel="icon" href="../../logo.png">
-<link rel="stylesheet" href="../course.css?v=16">
+<link rel="stylesheet" href="../course.css?v=17">
 <link rel="stylesheet" href="../../type.css">
 <style>
 body { background: var(--paper); }
@@ -144,6 +151,15 @@ form.mode-new .only-renew, form.mode-renew .only-new { display: none !important;
 .dates .group .hint { font-weight: 400; color: var(--ink-faint); margin-left: 6px; font-size: 13px; }
 .dates .two label { margin-top: 8px; font-weight: 600; color: var(--ink-soft); }
 .clear-dates { background: none; border: 0; padding: 8px 2px 0; color: var(--ink-faint); font-size: 13px; cursor: pointer; }
+/* 完整上課時間表: brought in from 上課時間表 */
+.sc { margin-top: 16px; padding: 12px 14px 12px; border-radius: 14px; background: var(--paper); }
+.sc .group { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.sc .group .hint { font-weight: 400; color: var(--ink-faint); margin-left: 6px; font-size: 13px; }
+.sc .btns { margin-top: 0; }
+.sc .chips { margin: 10px 0 0; }
+.sc-sum { margin: 10px 0 0; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+.sc-sum.warn { color: #9a5b00; }
+.sc-go { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--ink-faint); }
 input:focus, textarea:focus { outline: 2px solid var(--navy); outline-offset: -1px; border-color: transparent; }
 .bad { border-color: #b0202a !important; background: #fdf3f2; }
 
@@ -338,6 +354,17 @@ details .btns { margin-top: 8px; }
       <label for="nd"><span id="nd-label">第一堂課日期</span><span class="hint">選填</span></label>
       <input id="nd" type="date">
       <button type="button" class="clear-dates" id="cleardates">清除日期</button>
+
+      <div class="sc">
+        <p class="group">完整上課時間表<span class="hint">選填・學員打開連結會看到每一堂課</span></p>
+        <div class="btns">
+          <button type="button" class="btn" id="sc-load">從上課時間表帶入</button>
+          <button type="button" class="btn" id="sc-clear" hidden>不放時間表</button>
+        </div>
+        <div class="chips" id="sc-months" aria-label="要放的月份" hidden></div>
+        <p class="sc-sum" id="sc-sum">先在上課時間表選好日期（閱讀課、口說課、停課都會一起帶過來），再按這裡。</p>
+        <a class="sc-go" href="../schedule/">到上課時間表調整日期 →</a>
+      </div>
     </section>
 
     <section>
@@ -862,6 +889,97 @@ details .btns { margin-top: 8px; }
   });
   $('msg').addEventListener('input', function () { msgEdited = true; });
 
+
+  // ---- 完整上課時間表 (2026-12-02) ----
+  // Entries as the link carries them: [iso, start, len, mark] for a class,
+  // [iso, start, len, mark, reason or 1] for a day off.
+  var sched = [], scOut = {};
+  var SC_MARK = { reading: '閱讀課', speaking: '口說課', sprint: '衝刺課', review: '複習課', makeup: '補課' };
+  var SC_WHY = { fifth: '第 5 週', holiday: '國定假日', long: '連假', lny: '農曆新年', trip: '老師出差', leave: '老師請假', typhoon: '颱風' };
+  function iso(y, m, d) { return y + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d; }
+  // what 上課時間表 remembers, read the way it draws it: a fifth weekday is
+  // off unless he said otherwise; a mark only counts on a class
+  function fromSchedule() {
+    var o; try { o = JSON.parse(localStorage.getItem('course-schedule-v1') || 'null'); } catch (e) { o = null; }
+    if (!o || !o.picked) return [];
+    var t = new Date(), from = t.getFullYear() * 12 + t.getMonth(), out = [];
+    Object.keys(o.picked).forEach(function (k) {
+      var p = k.split('-').map(Number);
+      if (p.length !== 3 || p[0] * 12 + p[1] - 1 < from) return;
+      var day = new Date(p[0], p[1] - 1, p[2]), w = day.getDay();
+      var tm = (o.times && o.times[w]) || o.def || { start: 1170, len: 60 };
+      var off = k in (o.off || {}) ? o.off[k] : Math.ceil(p[2] / 7) === 5;
+      var e = [iso(p[0], p[1], p[2]), tm.start, tm.len, ''];
+      if (off) {
+        var why = (o.why || {})[k], r = why && why.r ? why.r : (Math.ceil(p[2] / 7) === 5 ? 'fifth' : 'none');
+        var words = r === 'other' ? String(why.t || '').trim().replace(/[.。]+$/, '') : SC_WHY[r] || '';
+        e.push(words || 1);
+      } else {
+        var tag = (o.tag || {})[k];
+        e[3] = tag === 'other' ? String(o.tagText || '').trim().replace(/[.。]+$/, '') : SC_MARK[tag] || '';
+      }
+      out.push(e);
+    });
+    return out.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+  }
+  function scMonth(e) { return e[0].slice(0, 7); }
+  function scKept() { return sched.filter(function (e) { return !scOut[scMonth(e)]; }); }
+  function drawSched() {
+    var box = $('sc-months'), months = [];
+    sched.forEach(function (e) { if (months.indexOf(scMonth(e)) < 0) months.push(scMonth(e)); });
+    box.textContent = '';
+    if (months.length > 1) {
+      var head = document.createElement('div'); head.className = 'grp'; head.textContent = '要放的月份';
+      var row = document.createElement('div'); row.className = 'row';
+      months.forEach(function (m) {
+        var n = sched.filter(function (e) { return scMonth(e) === m && !e[4]; }).length;
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip';
+        b.textContent = (+m.slice(5)) + ' 月・' + n + ' 堂';
+        b.setAttribute('aria-pressed', scOut[m] ? 'false' : 'true');
+        b.onclick = function () { scOut[m] = !scOut[m]; drawSched(); update(); };
+        row.appendChild(b);
+      });
+      box.appendChild(head); box.appendChild(row);
+    }
+    box.hidden = months.length < 2;
+    $('sc-clear').hidden = !sched.length;
+    $('sc-load').textContent = sched.length ? '重新從上課時間表帶入' : '從上課時間表帶入';
+    var kept = scKept(), cls = kept.filter(function (e) { return !e[4]; }), offs = kept.length - cls.length;
+    var p = $('sc-sum');
+    p.className = 'sc-sum';
+    if (!sched.length) { p.textContent = '先在上課時間表選好日期（閱讀課、口說課、停課都會一起帶過來），再按這裡。'; return; }
+    if (!cls.length) { p.textContent = '沒有選任何月份，學員頁不會出現時間表。'; return; }
+    p.textContent = '學員頁會列出 ' + cls.length + ' 堂課：' + md(cls[0][0]) + (cls.length > 1 ? ' – ' + md(cls[cls.length - 1][0]) : '') +
+      (offs ? '，另有 ' + offs + ' 天停課' : '') + '。';
+  }
+  $('sc-load').onclick = function () {
+    var got = fromSchedule();
+    if (!got.length) {
+      $('sc-sum').className = 'sc-sum warn';
+      $('sc-sum').textContent = '上課時間表裡還沒有這個月以後的日期。請先到上課時間表選好，再回來按一次。';
+      return;
+    }
+    sched = got; scOut = {};
+    // fill what is still empty: the first class, and the weekly time when
+    // every class shares one
+    var cls = got.filter(function (e) { return !e[4]; }), today = iso(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate());
+    var up = cls.filter(function (e) { return e[0] >= today; })[0];
+    if (up && !$('nd').value && mode() === 'new') $('nd').value = up[0];
+    if (cls.length && !$('t').value.trim()) {
+      var same = cls.every(function (e) { return e[1] === cls[0][1] && e[2] === cls[0][2]; });
+      if (same) {
+        var ws = [];
+        cls.forEach(function (e) { var w = DAYS[(new Date(e[0] + 'T00:00').getDay() + 6) % 7]; if (ws.indexOf(w) < 0) ws.push(w); });
+        ws.sort(function (x, y) { return DAYS.indexOf(x) - DAYS.indexOf(y); });
+        when = { days: ws, start: Math.floor(cls[0][1] / 60) + ':' + ('0' + cls[0][1] % 60).slice(-2), len: cls[0][2], other: false };
+        $('t').value = writeWhen(); drawWhen();
+      }
+    }
+    drawSched(); update();
+  };
+  $('sc-clear').onclick = function () { sched = []; scOut = {}; drawSched(); update(); };
+
   function collect() {
     var plans = [];
     $('plans').querySelectorAll('.plan-row').forEach(function (r) {
@@ -888,7 +1006,8 @@ details .btns { margin-top: 8px; }
       f: renew ? lines($('fo').value) : [],
       r: recHours && plans.some(function (p) { return p[0] === recHours; }) ? recHours : undefined,
       rr: recHours ? $('rr').value.trim() : '',
-      p: plans
+      p: plans,
+      c: scKept().length && scKept().some(function (e) { return !e[4]; }) ? scKept() : undefined
     };
   }
 
@@ -1039,6 +1158,9 @@ details .btns { margin-top: 8px; }
     $('rr').value = d.rr || '';
     msgEdited = false;
     setPlans((d.p && d.p.length) ? d.p : DEFAULT_PLANS);
+    sched = (Array.isArray(d.c) ? d.c : []).filter(function (e) { return Array.isArray(e) && /^\d{4}-\d{2}-\d{2}$/.test(e[0]); });
+    scOut = {};
+    drawSched();
     update();
     document.querySelectorAll('textarea').forEach(grow);
   }

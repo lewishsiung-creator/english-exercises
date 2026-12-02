@@ -668,3 +668,46 @@ footer.foot a { padding: 0; }
 @media (max-width: 420px) { .stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } .stat { padding: 14px 14px; } }
 @media (min-width: 760px) { .stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.4fr); } }
 .stat .num { white-space: nowrap; font-size: 40px; }
+
+/* ---------- 完整上課時間表 (2026-12-02) ----------
+   Every class from the link, month by month. A kind of class has its own
+   colour, in the page's own three: navy, copper, gold. 停課 is the dashed
+   amber of 上課時間表. */
+.sched { margin-top: 22px; }
+.sched h3 { margin: 0 0 2px; }
+.sched-sum { font-size: 15px; color: var(--ink-soft); margin: 0 0 10px; }
+.sched-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--ink-soft); margin: 0 0 4px; }
+.sched-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sched-legend i { width: 13px; height: 13px; border-radius: 50%; display: inline-block; background: var(--navy); }
+.sched-legend i.k1 { background: var(--copper); }
+.sched-legend i.k2 { background: var(--gold); }
+.sched-legend i.off { background: #fff8eb; border: 1.5px dashed #dda54a; }
+.sched-legend i.nx { background: none; box-shadow: inset 0 0 0 2.5px var(--gold); }
+.cal-month { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+.cal-month h4 { margin: 0 0 10px; font-size: 16px; }
+.cal-month h4 small { margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--ink-faint); }
+.cal-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 600px) { .cal-body { grid-template-columns: 238px minmax(0, 1fr); gap: 22px; align-items: start; } }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; max-width: 266px; text-align: center; font-family: var(--font-ui); }
+.cal-grid .wd { font: 600 12px var(--font-zh); color: var(--ink-faint); padding-bottom: 2px; }
+.cal-grid .dd { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 13.5px; color: var(--ink-faint); }
+.cal-grid .dd.on { background: var(--navy); color: #fff; font-weight: 700; }
+.cal-grid .dd.on.k1 { background: var(--copper); }
+.cal-grid .dd.on.k2 { background: var(--gold); color: var(--ink); }
+.cal-grid .dd.past { opacity: .35; }
+.cal-grid .dd.nx { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--gold); }
+.cal-grid .dd.off { background: #fff8eb; border: 1.5px dashed #dda54a; color: #a46f12; }
+.cal-list { list-style: none; margin: 0; padding: 0; }
+.cal-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; line-height: 1.5; }
+.cal-list li:last-child { border-bottom: 0; }
+.cal-list .dt { font-weight: 700; min-width: 5.4em; font-variant-numeric: tabular-nums; }
+.cal-list .tm { color: var(--ink-soft); }
+.cal-list .mk { padding: 0 10px; border-radius: var(--pill); font-size: 12.5px; font-weight: 700; background: #eceefa; color: var(--navy); white-space: nowrap; }
+.cal-list .mk.k1 { background: var(--copper-soft); color: var(--copper); }
+.cal-list .mk.k2 { background: #fdf3dc; color: #8a5a00; }
+.cal-list .mk.offtag { background: #fff8eb; color: #a46f12; box-shadow: inset 0 0 0 1px #dda54a; }
+.cal-list .mk.nxtag { background: var(--gold); color: var(--ink); }
+.cal-list .done { font-size: 12.5px; color: var(--ink-faint); }
+.cal-list li.past .dt, .cal-list li.past .tm, .cal-list li.past .mk { opacity: .5; }
+.cal-list li.off .dt { color: var(--ink-faint); text-decoration: line-through; }
+@media print { .cal-grid .dd, .cal-list .mk, .sched-legend i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

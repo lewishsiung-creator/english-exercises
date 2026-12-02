@@ -37,6 +37,10 @@
        f 下一期重點 lines (returning only; marked in the goals list since the
          visual pass) · r recommended plan's hours ·
        rr why, one sentence (all optional, 2026-11-21)
+       c the full class schedule (optional, 2026-12-02), one entry a date:
+         ["YYYY-MM-DD", start minutes, length minutes, mark] for a class
+         (mark 「閱讀課」 etc. or ""), with a fifth item for a day off: the
+         reason (「第 5 週」) or 1. Brought in from 上課時間表 by /course/make/.
        w Lewis's note at the top, one string per paragraph (optional;
          **bold** allowed; signed 「— Lewis」 automatically) -->
 <meta name="robots" content="noindex, nofollow">
@@ -72,7 +76,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&text=%E2%80%94%20Lewis&display=swap">
-<link rel="stylesheet" href="course.css?v=16">
+<link rel="stylesheet" href="course.css?v=17">
 <link rel="stylesheet" href="../type.css">
 </head>
 <body>
@@ -133,6 +137,14 @@
       <div class="fact i-time"><div class="k">上課時間</div><div class="v multi" id="time"></div></div>
       <div class="fact i-mode"><div class="k">上課方式</div><div class="v multi" id="mode"></div></div>
       <div class="fact i-start" id="next-f"><div class="k" id="next-k">第一堂課</div><div class="v" id="next"></div></div>
+    </div>
+    <!-- every class, month by month (2026-12-02): a small calendar for the
+         shape of it, and the list for the details -->
+    <div class="sched" id="sched" hidden>
+      <h3>完整上課時間表</h3>
+      <p class="sched-sum" id="sched-sum"></p>
+      <div class="sched-legend" id="sched-legend"></div>
+      <div id="sched-months"></div>
     </div>
   </section>
 
@@ -311,6 +323,105 @@ document.querySelectorAll('.copy').forEach(function (b) {
   }
   function set(id, text) { document.getElementById(id).textContent = text; }
 
+
+  // ---- 完整上課時間表 (2026-12-02) ----
+  // The dates come from the link, so every value is checked and drawn as
+  // text. Classes already over are faded; the next one is ringed in gold.
+  function hm(m) { var h = Math.floor(m / 60) % 24, x = m % 60; return ((h % 12) || 12) + ':' + (x < 10 ? '0' : '') + x; }
+  function part(m) { var h = Math.floor(m / 60); return h < 11 ? '早上' : h < 14 ? '中午' : h < 18 ? '下午' : '晚上'; }
+  function sched(d) {
+    var seen = {}, out = [];
+    (Array.isArray(d.c) ? d.c : []).forEach(function (e) {
+      if (!Array.isArray(e)) return;
+      var t = ymd(e[0]), a = Number(e[1]), n = Number(e[2]);
+      if (!t || seen[e[0]] || !(a >= 0 && a < 1440) || !(n >= 15 && n <= 300)) return;
+      seen[e[0]] = 1;
+      out.push({ y: t[0], m: t[1], d: t[2], iso: e[0], a: Math.round(a), n: Math.round(n),
+                 mark: str(e[3]).slice(0, 16), off: e[4] ? (typeof e[4] === 'string' ? str(e[4]).slice(0, 16) : '') : null });
+    });
+    return out.sort(function (x, y) { return x.iso < y.iso ? -1 : 1; }).slice(0, 120);
+  }
+  function drawSched(d) {
+    var list = sched(d), box = document.getElementById('sched-months');
+    box.textContent = '';
+    document.getElementById('sched').hidden = !list.length;
+    if (!list.length) return;
+    var now = new Date(), kinds = [], next = null, past = 0, offs = 0, n = 0;
+    list.forEach(function (c) {
+      c.w = new Date(c.y, c.m - 1, c.d).getDay();
+      c.past = new Date(c.y, c.m - 1, c.d, 0, c.a + c.n) <= now;
+      if (c.off != null) { offs++; return; }
+      n++;
+      if (c.past) past++; else if (!next) next = c;
+      if (c.mark && kinds.indexOf(c.mark) < 0) kinds.push(c.mark);
+    });
+    function k(c) { var i = kinds.indexOf(c.mark); return ' k' + (i < 0 ? 0 : Math.min(i, 2)); }
+    var first = list.filter(function (c) { return c.off == null; })[0];
+    var sum = '共 ' + n + ' 堂課';
+    if (first) sum += '・' + first.m + '/' + first.d + '（' + '日一二三四五六'.charAt(first.w) + '）開始';
+    if (past) sum += '・已上完 ' + past + ' 堂';
+    if (offs) sum += '・停課 ' + offs + ' 天';
+    set('sched-sum', sum);
+
+    // the key: one swatch a kind of class, then 停課 and 已上完 when there are any
+    var lg = document.getElementById('sched-legend');
+    lg.textContent = '';
+    function key(cls, text) { var s = el('span'); s.appendChild(el('i', cls)); s.appendChild(document.createTextNode(text)); lg.appendChild(s); }
+    if (kinds.length) kinds.forEach(function (t, i) { key('k' + Math.min(i, 2), t); });
+    if (kinds.length && list.some(function (c) { return c.off == null && !c.mark; })) key('k0', '上課');
+    if (offs) key('off', '停課');
+    if (next && n > 1) key('nx', '下一堂');
+    lg.hidden = !(kinds.length || offs || (next && n > 1));
+
+    var months = [];
+    list.forEach(function (c) {
+      var last = months[months.length - 1];
+      if (!last || last.y !== c.y || last.m !== c.m) months.push(last = { y: c.y, m: c.m, cs: [] });
+      last.cs.push(c);
+    });
+    months.forEach(function (mo) {
+      var wrap = el('div', 'cal-month'), h = el('h4', null, mo.y + ' 年 ' + mo.m + ' 月');
+      var cnt = mo.cs.filter(function (c) { return c.off == null; }).length;
+      if (cnt) h.appendChild(el('small', null, cnt + ' 堂'));
+      wrap.appendChild(h);
+      var body = el('div', 'cal-body');
+
+      // the month as a calendar, Sunday first
+      var grid = el('div', 'cal-grid'), by = {};
+      grid.setAttribute('aria-hidden', 'true');
+      mo.cs.forEach(function (c) { by[c.d] = c; });
+      '日一二三四五六'.split('').forEach(function (w) { grid.appendChild(el('div', 'wd', w)); });
+      var lead = new Date(mo.y, mo.m - 1, 1).getDay(), days = new Date(mo.y, mo.m, 0).getDate();
+      for (var i = 0; i < lead; i++) grid.appendChild(el('div', 'dd'));
+      for (var dd = 1; dd <= days; dd++) {
+        var c = by[dd], cls = 'dd';
+        if (c) cls += c.off != null ? ' off' : ' on' + k(c) + (c.past ? ' past' : '') + (c === next ? ' nx' : '');
+        grid.appendChild(el('div', cls, String(dd)));
+      }
+      body.appendChild(grid);
+
+      // …and every date in words
+      var ul = el('ul', 'cal-list');
+      mo.cs.forEach(function (c) {
+        var li = el('li', c.off != null ? 'off' : c.past ? 'past' : null);
+        li.appendChild(el('span', 'dt', c.m + '/' + c.d + '（' + '日一二三四五六'.charAt(c.w) + '）'));
+        if (c.off != null) {
+          li.appendChild(el('span', 'mk offtag', '停課'));
+          if (c.off) li.appendChild(el('span', 'tm', c.off));
+        } else {
+          li.appendChild(el('span', 'tm', part(c.a) + ' ' + hm(c.a) + '–' + hm(c.a + c.n)));
+          if (c.mark) li.appendChild(el('span', 'mk' + k(c), c.mark));
+          if (c === next && n > 1) li.appendChild(el('span', 'mk nxtag', '下一堂'));
+          if (c.past) li.appendChild(el('span', 'done', '✓ 已上完'));
+        }
+        ul.appendChild(li);
+      });
+      body.appendChild(ul);
+      wrap.appendChild(body);
+      box.appendChild(wrap);
+    });
+  }
+
   function render() {
     var d = decode(location.hash);
     document.getElementById('missing').hidden = !!d;
@@ -384,6 +495,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     set('next-k', '第一堂課');
     set('next', ns);
     document.getElementById('next-f').hidden = !ns || renew;
+    drawSched(d);
 
     // 學習成果 (returning only): s–e the finished course, h its hours
     var s = renew ? d.s : '', e = renew ? d.e : '', h = renew ? str(d.h) : '';
