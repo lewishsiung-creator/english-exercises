@@ -109,6 +109,10 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--navy); outl
 .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
 /* some, not all, of that weekday are class days */
 .chip.some { border-color: var(--navy); color: var(--navy); background: #eef0f8; }
+/* each class says its own mark (2026-12-02): 「1/6（三）閱讀」 */
+.chip .tg { margin-left: 5px; font-size: 12.5px; font-weight: 700; opacity: .75; }
+.chip[aria-pressed="true"] .tg { color: var(--gold); opacity: 1; }
+.tag-steps { margin: 10px 0 0; font-size: 13px; color: var(--ink-faint); line-height: 1.6; }
 .grp { margin: 10px 0 6px; font-size: 12.5px; font-weight: 700; color: var(--ink-faint); }
 
 /* the month calendar: tap a day to make it a class day */
@@ -337,6 +341,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
 
       <details class="tag-box" id="tag-box" hidden>
         <summary>特別標註<span class="hint">例如衝刺課，會寫進圖片和公告</span></summary>
+        <p class="tag-steps">每一堂課可以有不同的重點：先選種類，再點日期。點「閱讀／口說輪流」只會排沒有其他標註的課，已經標成衝刺課的會保留。</p>
         <div class="row-chips" id="tag-kinds"></div>
         <div class="why-other" id="tag-other" hidden><span>英文</span><input id="tag-in" placeholder="final review" aria-label="標註（英文）"></div>
         <div class="row-chips" id="tag-quick"></div>
@@ -1339,15 +1344,24 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     });
     $('tag-other').hidden = st.tagKind !== 'other';
     // 閱讀／口說輪流 (2026-12-02): the classes shown, in date order, become
-    // 閱讀課, 口說課, 閱讀課… in one tap; tapping again takes the marks off
-    var alt = cls.length > 1 && cls.every(function (d, i) { return st.tag[key(d)] === (i % 2 ? 'speaking' : 'reading'); });
+    // 閱讀課, 口說課, 閱讀課… in one tap; tapping again takes the marks off.
+    // Only classes without another mark take part, so ten classes can
+    // alternate while the last two stay 衝刺課 (Lewis, the same evening).
+    var free = cls.filter(function (d) { var t = st.tag[key(d)]; return !t || t === 'reading' || t === 'speaking'; });
+    var alt = free.length > 1 && free.every(function (d, i) { return st.tag[key(d)] === (i % 2 ? 'speaking' : 'reading'); });
     var q = $('tag-quick'); q.textContent = '';
     q.appendChild(chip('閱讀／口說輪流', alt, function () {
-      cls.forEach(function (d, i) {
+      free.forEach(function (d, i) {
         if (alt) delete st.tag[key(d)]; else st.tag[key(d)] = i % 2 ? 'speaking' : 'reading';
       });
       changed(true);
     }));
+    if (cls.some(function (d) { return st.tag[key(d)]; })) {
+      q.appendChild(chip('清除全部標註', false, function () {
+        cls.forEach(function (d) { delete st.tag[key(d)]; });
+        changed(true);
+      }));
+    }
     var ds = $('tag-dates'); ds.textContent = '';
     cls.forEach(function (d) {
       var k = key(d), on = st.tag[k] === st.tagKind;
@@ -1356,6 +1370,12 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         changed(true);
       });
       if (st.tag[k] && !on) b.classList.add('some');   // marked with another kind
+      // and which mark it has, in words: 閱讀 / 口說 / 衝刺 / his own
+      if (st.tag[k]) {
+        var row = TAGS.filter(function (t) { return t[0] === st.tag[k]; })[0];
+        var word = st.tag[k] === 'other' ? ((st.tagText || '').trim() || '其他') : row ? (row[1].length > 2 ? row[1].replace(/課$/, '') : row[1]) : '';
+        if (word) { var tg = document.createElement('span'); tg.className = 'tg'; tg.textContent = word; b.appendChild(tg); }
+      }
       ds.appendChild(b);
     });
     $('tag-ex').textContent = tagNotes().join('　');

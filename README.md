@@ -7700,6 +7700,10 @@ a form where Lewis types a student's name and class time and gets that page.
   course) are two more kinds (「Reading class」, 「Speaking class」), and the
   「閱讀／口說輪流」 chip marks the classes shown as reading, speaking,
   reading… in date order in one tap; tapping it again takes those marks off.
+  Each class can carry its own mark (same evening, his ten-plus-two case):
+  輪流 only touches classes with no other mark, so 衝刺課 on the last two
+  stays put; each date chip names its mark (「3/17（三）衝刺」), and
+  「清除全部標註」 takes every mark off.
   On the 清單 picture every mark (and every 停課 reason) now starts in one
   column after the longest time, and a mark is a pill — 口說課 white, every
   other mark gold, navy words; on the 月曆 picture a 口說課 day is filled
