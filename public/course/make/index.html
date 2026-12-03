@@ -345,6 +345,14 @@ details .btns { margin-top: 8px; }
       <label for="n">學員姓名<span class="req">*</span><span class="hint">幾位一起上，用 &amp; 或「、」分開，最多約 6 位</span></label>
       <input id="n" placeholder="例如：Vicky Hung" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next">
 
+      <!-- the course's name in 「Gary 的客製化課程」 (2026-12-03); only the
+           other name travels in the link (cn 1) -->
+      <label>課程名稱<span class="hint">學員頁會寫「Gary 的＿＿」</span></label>
+      <div class="ba" role="radiogroup" aria-label="課程名稱">
+        <label class="chk"><input type="radio" name="cn" value="0" checked><span>客製化課程</span></label>
+        <label class="chk"><input type="radio" name="cn" value="1"><span>國際商業期刊導讀</span></label>
+      </div>
+
       <label for="i">學員相關資訊<span class="hint">點選，或自己輸入</span></label>
       <div class="chips" id="info-chips" aria-label="常見學員資訊"></div>
       <textarea id="i" rows="2" placeholder="點上面的選項會自動加在這裡；也可以自己輸入，一行一項。例如：長榮大學美術學系（副教授）"></textarea>
@@ -1077,6 +1085,7 @@ details .btns { margin-top: 8px; }
       v: 1,
       k: mode(),
       n: $('n').value.trim(),
+      cn: document.querySelector('input[name="cn"]:checked').value === '1' ? 1 : undefined,
       t: $('t').value.trim(),
       // the finished course only belongs on a returning student's page
       s: renew ? $('sd').value : '',
@@ -1227,6 +1236,7 @@ details .btns { margin-top: 8px; }
 
   function fill(d) {
     $('n').value = d.n || '';
+    document.querySelector('input[name="cn"][value="' + (d.cn === 1 ? 1 : 0) + '"]').checked = true;
     $('t').value = d.t || '';
     readWhen(d.t || ''); drawWhen();
     $('sd').value = d.s || '';
