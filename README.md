@@ -7504,6 +7504,14 @@ a form where Lewis types a student's name and class time and gets that page.
   `ph`), 2026-12-03: two more tick boxes under 網站公告學費, on by default.
   Unticking 平均每小時 also drops the 每小時最划算 badge, which only makes
   sense next to it. Only an "off" travels (`oh: 0`, `ph: 0`).
+- **UX pass, 2026-12-03 — 學員頁要顯示的內容.** The show/hide switches had
+  grown into tick boxes and chips in four sections, pushing the plans down
+  in 學費方案. They now live in one folded section ⑥ after 學費方案, grouped
+  in the student page's order; its line says what is hidden (「已隱藏 3
+  項：…」) so a hidden line is never forgotten, and 全部顯示 (with 復原)
+  turns everything back on. Same keys in the link as below. 付款帳戶 moved
+  to the end of 學費方案, after 優惠期限. The places named in the entries
+  below are where each switch first went.
 - **時間表上方要列出的** (key `ss`, 2026-12-03): chips in the 完整上課時間表
   box, shown once a schedule is brought in — 標題, 共幾堂課, 哪天開始,
   已上完幾堂, 停課幾天. All on by default; `ss` lists the parts off

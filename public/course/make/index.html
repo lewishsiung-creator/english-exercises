@@ -280,6 +280,10 @@ summary { font-weight: 600; color: var(--ink); }
 .chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 15px; margin: 8px 0 0; cursor: pointer; }
 .chk input { width: 22px; height: 22px; flex: none; margin: 1px 0 0; accent-color: var(--navy); }
 summary { cursor: pointer; font-size: 14px; color: var(--ink-soft); }
+/* 學員頁要顯示的內容: its line says what is hidden, in copper when anything is */
+.vis > summary { font-size: 15px; color: var(--ink); line-height: 1.6; }
+.vis > summary.off { color: #9a5b00; }
+.vis .chips .grp:first-child { margin-top: 12px; }
 details .btns { margin-top: 8px; }
 /* easier to read on his iPhone (2026-12-02 UX pass): the grey hints a
    little larger and darker */
@@ -397,12 +401,6 @@ details .btns { margin-top: 8px; }
         </div>
         <div class="chips" id="sc-months" aria-label="要放的月份" hidden></div>
         <p class="sc-sum" id="sc-sum">先在上課時間表選好日期（閱讀課、口說課、停課都會一起帶過來），再按這裡。</p>
-        <!-- the heading and summary over the calendars, part by part
-             (2026-12-03); only the parts off travel (ss) -->
-        <div id="ss-wrap" hidden>
-          <label>時間表上方要列出的<span class="hint">點一下取消，再點一下列回來</span></label>
-          <div class="chips" id="ss-chips" aria-label="時間表上方要列出的"></div>
-        </div>
         <a class="sc-go" href="../schedule/">到上課時間表調整日期 →</a>
       </div>
     </section>
@@ -422,22 +420,7 @@ details .btns { margin-top: 8px; }
 
     <section>
       <h2>學費方案</h2>
-      <!-- the line pointing to his website's prices: off for a student on a
-           special plan (2026-12-02); only an "off" travels in the link -->
-      <label class="chk" style="margin:0 0 4px"><input type="checkbox" id="wf" checked><span>顯示「網站公告學費」連結<span class="hint">特殊方案的學員可以取消</span></span></label>
-      <!-- the heading over the plans and each plan's per-hour line, both
-           on by default (2026-12-03); only an "off" travels (oh 0, ph 0) -->
-      <label class="chk" style="margin:0 0 4px"><input type="checkbox" id="oh" checked><span>顯示「1-on-1 課程選項」標題<span class="hint">2、3 人時是「2 人課程選項」</span></span></label>
-      <label class="chk" style="margin:0 0 4px"><input type="checkbox" id="ak" checked><span>顯示「請主動告知您想安排的課程選項。」<span class="hint">在方案下面</span></span></label>
-      <label class="chk" style="margin:0 0 4px"><input type="checkbox" id="ph" checked><span>顯示「平均每小時」<span class="hint">取消時，「每小時最划算」標籤也不出現</span></span></label>
-      <!-- which account 付款方式 shows (2026-12-03): his own, or the
-           company's, which issues 發票; only the company travels (ba 1) -->
-      <label>付款帳戶</label>
-      <div class="ba" role="radiogroup" aria-label="付款帳戶">
-        <label class="chk"><input type="radio" name="ba" value="0" checked><span>個人帳戶<span class="hint">台灣銀行，也可用 LINE Pay</span></span></label>
-        <label class="chk"><input type="radio" name="ba" value="1"><span>公司帳戶<span class="hint">可開發票，會請學員告知抬頭和統編</span></span></label>
-      </div>
-      <label for="x">方案上方的說明<span class="hint">選填</span></label>
+      <label for="x" style="margin-top:0">方案上方的說明<span class="hint">選填</span></label>
       <textarea id="x" rows="2" placeholder="例如：2026 年 6 月開始，學費已做調整。"></textarea>
 
       <div class="chips" id="plan-chips" aria-label="選學費方案"></div>
@@ -458,16 +441,27 @@ details .btns { margin-top: 8px; }
       <label for="dl">優惠期限<span class="hint">選填，請學員在這天前確認</span></label>
       <input id="dl" type="date">
 
-      <!-- the 下一步 section, whole or line by line (2026-12-03): only an
-           "off" travels (nv 0, nc 0) -->
-      <label class="chk" style="margin:14px 0 4px"><input type="checkbox" id="nv" checked><span>顯示「下一步」<span class="hint">取消時，整個區塊都不出現</span></span></label>
-      <div id="nx-wrap">
-      <label>「下一步」要列出的項目<span class="hint">點一下取消，再點一下列回來</span></label>
-      <div class="chips" id="nx-chips" aria-label="下一步要列出的項目"></div>
+      <!-- which account 付款方式 shows (2026-12-03): his own, or the
+           company's, which issues 發票; only the company travels (ba 1) -->
+      <label>付款帳戶</label>
+      <div class="ba" role="radiogroup" aria-label="付款帳戶">
+        <label class="chk"><input type="radio" name="ba" value="0" checked><span>個人帳戶<span class="hint">台灣銀行，也可用 LINE Pay</span></span></label>
+        <label class="chk"><input type="radio" name="ba" value="1"><span>公司帳戶<span class="hint">可開發票，會請學員告知抬頭和統編</span></span></label>
       </div>
+    </section>
 
-      <label>付款方式、上課規則要列出的說明<span class="hint">點一下取消，再點一下列回來</span></label>
-      <div class="chips" id="hd-chips" aria-label="付款方式和上課規則要列出的說明"></div>
+    <!-- 學員頁要顯示的內容 (UX pass, 2026-12-03): every show/hide switch in
+         one place, in the student page's order, instead of tick boxes and
+         chips spread over four sections. Folded; its line says what is
+         hidden, so a hidden line is never forgotten. -->
+    <section>
+      <h2>學員頁要顯示的內容</h2>
+      <details class="vis" id="vis">
+        <summary id="vis-sum">目前全部都會顯示（點開可以調整）</summary>
+        <p class="status" style="margin:10px 0 0">點一下就不列，再點一下列回來。</p>
+        <div class="chips" id="vis-chips" aria-label="學員頁要顯示的內容"></div>
+        <div class="btns"><button type="button" class="btn" id="vis-all" hidden>全部顯示</button></div>
+      </details>
     </section>
 
     <section>
@@ -816,105 +810,87 @@ details .btns { margin-top: 8px; }
     r.addEventListener('change', function () { showMode(); loyal(mode() === 'renew'); update(); });
   });
 
-  // ---- 下一步: which items the page lists (2026-12-02, Lewis: sometimes all
-  // three, sometimes only one). Until he taps one, the page's own default
-  // stands — all three for a new student, only paying for a returning one —
-  // and the link carries nothing (`nx` left out).
+  // ---- 學員頁要顯示的內容 (UX pass, 2026-12-03): every show/hide switch
+  // in one list, in the order the student's page shows them. A chip
+  // pressed (✓) shows the line. Only what is off travels in the link:
+  // wf oh ph ak nv nc as 0, ss and hd as lists of keys, nx as before.
+  // 下一步's three steps keep their old default (all three new, only 3
+  // returning) until he taps one (nxPick).
   var NX = [[1, '告訴我選擇的課程方案'], [2, '確認上課時間'], [3, '轉帳並告知帳號末五碼']];
   var nxPick = null;   // null: the default for the mode
-  var ncOff = false;   // the closing line taken off
   function nxNow() { return nxPick || (mode() === 'renew' ? [3] : [1, 2, 3]); }
-  function drawNx() {
-    var box = $('nx-chips'), on = nxNow();
-    if (!box.children.length) {
-      var row = document.createElement('div'); row.className = 'row';
-      NX.forEach(function (n) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 'chip'; b.dataset.n = n[0];
-        b.textContent = n[0] + '. ' + n[1];
-        b.onclick = function () {
-          var cur = nxNow().slice(), i = cur.indexOf(n[0]);
-          if (i >= 0) cur.splice(i, 1); else cur.push(n[0]);
-          nxPick = cur.sort(); update();
-        };
-        row.appendChild(b);
-      });
-      // the closing line, 期待和您一起上課！ (2026-12-03): its own switch
-      var c = document.createElement('button');
-      c.type = 'button'; c.className = 'chip'; c.id = 'nc-chip';
-      c.onclick = function () { ncOff = !ncOff; update(); };
-      row.appendChild(c);
-      box.appendChild(row);
-    }
-    box.querySelectorAll('.chip[data-n]').forEach(function (b) {
-      b.setAttribute('aria-pressed', on.indexOf(+b.dataset.n) >= 0 ? 'true' : 'false');
-    });
-    $('nc-chip').textContent = '結尾：' + (mode() === 'renew' ? '期待繼續和您一起進步！' : '期待和您一起上課！');
-    $('nc-chip').setAttribute('aria-pressed', ncOff ? 'false' : 'true');
-    $('nx-wrap').hidden = !$('nv').checked;
-  }
-
-  // ---- 付款方式・上課規則: each line on the student's page can be taken off
-  // (2026-12-03, Lewis). All on by default; the link carries only the ones
-  // off (`hd`). 發票 shows only with the company account, 回放 only for a
-  // group, so their chips only appear then.
-  var HD = [
-    ['付款方式', [['p1', '轉帳到帳戶'], ['p2', '告知帳號末五碼'], ['p3', '需要發票請告知抬頭、統編'], ['p4', '確認後準備課程內容和課前作業']]],
-    ['請假', [['l1', '2 日前告知：另外安排時間'], ['l2', '2 日內告知：不另行補課']]],
-    ['課程須知', [['n1', 'Lewis 親自授課'], ['n2', '課程回放（團體課）'], ['n3', '預付方案'], ['n4', '退費規定']]]
+  var vOff = {};       // key → true when that line is taken off
+  function isCo() { return document.querySelector('input[name="ba"]:checked').value === '1'; }
+  var VIS = [
+    ['完整上課時間表', [['ss:t', '標題「完整上課時間表」'], ['ss:n', '共幾堂課'], ['ss:s', '哪天開始'], ['ss:p', '已上完幾堂'], ['ss:o', '停課幾天']],
+      function () { return scKept().length > 0; }],
+    ['學費說明', [['wf', '網站公告學費'], ['oh', function () { return '「' + (size > 1 ? size + ' 人' : '1-on-1 ') + '課程選項」標題'; }],
+      ['ph', '平均每小時・每小時最划算'], ['ak', '請主動告知您想安排的課程選項']]],
+    ['下一步', [['nv', '整個「下一步」'], ['nx:1', '1. ' + NX[0][1]], ['nx:2', '2. ' + NX[1][1]], ['nx:3', '3. ' + NX[2][1]],
+      ['nc', function () { return '結尾：' + (mode() === 'renew' ? '期待繼續和您一起進步！' : '期待和您一起上課！'); }]]],
+    ['付款方式', [['hd:p1', '轉帳到帳戶'], ['hd:p2', '告知帳號末五碼'], ['hd:p3', '需要發票請告知抬頭、統編'], ['hd:p4', '確認後準備課程內容和課前作業']]],
+    ['上課規則・請假', [['hd:l1', '2 日前告知：另外安排時間'], ['hd:l2', '2 日內告知：不另行補課']]],
+    ['上課規則・課程須知', [['hd:n1', 'Lewis 親自授課'], ['hd:n2', '課程回放（團體課）'], ['hd:n3', '預付方案'], ['hd:n4', '退費規定']]]
   ];
-  var hdOff = [];
-  function drawHd() {
-    var box = $('hd-chips');
+  // a line the page would not show anyway has no chip: 發票 without the
+  // company account, 回放 without a group, 下一步's lines when 下一步 is off
+  function visApplies(k) {
+    if (k === 'hd:p3') return isCo();
+    if (k === 'hd:n2') return size > 1;
+    if (/^(nx:|nc$)/.test(k)) return !vOff.nv;
+    return true;
+  }
+  function visOn(k) { return /^nx:/.test(k) ? nxNow().indexOf(+k.slice(3)) >= 0 : !vOff[k]; }
+  function visTap(k) {
+    if (/^nx:/.test(k)) {
+      var n = +k.slice(3), cur = nxNow().slice(), i = cur.indexOf(n);
+      if (i >= 0) cur.splice(i, 1); else cur.push(n);
+      nxPick = cur.sort();
+    } else if (vOff[k]) delete vOff[k]; else vOff[k] = true;
+    update();
+  }
+  function offList(pre) {
+    var out = [];
+    VIS.forEach(function (g) { g[1].forEach(function (it) { if (it[0].indexOf(pre + ':') === 0 && vOff[it[0]]) out.push(it[0].slice(pre.length + 1)); }); });
+    return out.length ? out : undefined;
+  }
+  function drawVis() {
+    var box = $('vis-chips'), hidden = [];
     if (!box.children.length) {
-      HD.forEach(function (g) {
-        var head = document.createElement('div'); head.className = 'grp'; head.textContent = g[0];
-        var row = document.createElement('div'); row.className = 'row';
+      VIS.forEach(function (g, gi) {
+        var head = document.createElement('div'); head.className = 'grp'; head.dataset.g = gi; head.textContent = g[0];
+        var row = document.createElement('div'); row.className = 'row'; row.dataset.g = gi;
         g[1].forEach(function (it) {
           var b = document.createElement('button');
-          b.type = 'button'; b.className = 'chip'; b.dataset.k = it[0]; b.textContent = it[1];
-          b.onclick = function () {
-            var i = hdOff.indexOf(it[0]);
-            if (i >= 0) hdOff.splice(i, 1); else hdOff.push(it[0]);
-            hdOff.sort(); update();
-          };
+          b.type = 'button'; b.className = 'chip'; b.dataset.k = it[0];
+          b.onclick = function () { visTap(it[0]); };
           row.appendChild(b);
         });
         box.appendChild(head); box.appendChild(row);
       });
     }
-    var co = document.querySelector('input[name="ba"]:checked').value === '1';
-    box.querySelectorAll('.chip').forEach(function (b) {
-      b.setAttribute('aria-pressed', hdOff.indexOf(b.dataset.k) < 0 ? 'true' : 'false');
-      b.hidden = (b.dataset.k === 'p3' && !co) || (b.dataset.k === 'n2' && size < 2);
-    });
-  }
-
-  // ---- the lines over the full schedule on the student's page: each part
-  // can be taken off (2026-12-03, Lewis); `ss` lists only the ones off
-  var SS = [['t', '標題：完整上課時間表'], ['n', '共幾堂課'], ['s', '哪天開始'], ['p', '已上完幾堂'], ['o', '停課幾天']];
-  var ssOff = [];
-  function drawSs() {
-    var box = $('ss-chips');
-    if (!box.children.length) {
-      var row = document.createElement('div'); row.className = 'row';
-      SS.forEach(function (it) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 'chip'; b.dataset.k = it[0]; b.textContent = it[1];
-        b.onclick = function () {
-          var i = ssOff.indexOf(it[0]);
-          if (i >= 0) ssOff.splice(i, 1); else ssOff.push(it[0]);
-          update();
-        };
-        row.appendChild(b);
+    VIS.forEach(function (g, gi) {
+      var show = !g[2] || g[2]();
+      box.querySelectorAll('[data-g="' + gi + '"]').forEach(function (x) { x.hidden = !show; });
+      g[1].forEach(function (it) {
+        var b = box.querySelector('[data-k="' + it[0] + '"]'), on = visOn(it[0]), ok = show && visApplies(it[0]);
+        var label = typeof it[1] === 'function' ? it[1]() : it[1];
+        b.textContent = label; b.hidden = !ok;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        // 下一步's steps only count once he has chosen them himself
+        if (ok && !on && (!/^nx:/.test(it[0]) || nxPick)) hidden.push(label.replace(/^\d\. /, ''));
       });
-      box.appendChild(row);
-    }
-    box.querySelectorAll('.chip').forEach(function (b) {
-      b.setAttribute('aria-pressed', ssOff.indexOf(b.dataset.k) < 0 ? 'true' : 'false');
     });
-    $('ss-wrap').hidden = !scKept().length;
+    var sum = $('vis-sum');
+    sum.textContent = hidden.length ? '已隱藏 ' + hidden.length + ' 項：' + hidden.slice(0, 3).join('、') + (hidden.length > 3 ? '…' : '') : '目前全部都會顯示（點開可以調整）';
+    sum.classList.toggle('off', hidden.length > 0);
+    $('vis-all').hidden = !hidden.length;
   }
+  $('vis-all').onclick = function () {
+    var was = { off: JSON.parse(JSON.stringify(vOff)), nx: nxPick };
+    vOff = {}; nxPick = null; update();
+    courseUndo('已全部顯示', function () { vOff = was.off; nxPick = was.nx; update(); });
+  };
 
   // ---- 學費方案: class size, then the packages, picked with a tap ----
   var size = 1;
@@ -1193,14 +1169,14 @@ details .btns { margin-top: 8px; }
       rr: recHours ? $('rr').value.trim() : '',
       p: plans,
       nx: nxPick ? nxPick.slice() : undefined,
-      wf: $('wf').checked ? undefined : 0,
-      oh: $('oh').checked ? undefined : 0,
-      ak: $('ak').checked ? undefined : 0,
-      nv: $('nv').checked ? undefined : 0,
-      nc: ncOff ? 0 : undefined,
-      hd: hdOff.length ? hdOff.slice() : undefined,
-      ss: ssOff.length && scKept().length ? SS.map(function (x) { return x[0]; }).filter(function (k) { return ssOff.indexOf(k) >= 0; }) : undefined,
-      ph: $('ph').checked ? undefined : 0,
+      wf: vOff.wf ? 0 : undefined,
+      oh: vOff.oh ? 0 : undefined,
+      ak: vOff.ak ? 0 : undefined,
+      nv: vOff.nv ? 0 : undefined,
+      nc: vOff.nc ? 0 : undefined,
+      hd: offList('hd'),
+      ss: scKept().length ? offList('ss') : undefined,
+      ph: vOff.ph ? 0 : undefined,
       ba: document.querySelector('input[name="ba"]:checked').value === '1' ? 1 : undefined,
       c: scKept().length && scKept().some(function (e) { return !e[4]; }) ? scKept() : undefined
     };
@@ -1280,9 +1256,7 @@ details .btns { margin-top: 8px; }
     drawPlanChips();
     drawFocus();
     drawRec();
-    drawNx();
-    drawHd();
-    drawSs();
+    drawVis();
     if (!msgEdited) { $('msg').value = writeMsg(); grow($('msg')); }
     var d = collect();
     var missing = [];
@@ -1355,16 +1329,12 @@ details .btns { margin-top: 8px; }
     size = d.q === 2 || d.q === 3 ? d.q : 1;
     $('fo').value = (d.f || []).join('\n');
     recHours = +d.r || 0;
-    $('wf').checked = d.wf !== 0;
-    $('oh').checked = d.oh !== 0;
-    $('ak').checked = d.ak !== 0;
-    $('nv').checked = d.nv !== 0;
-    ncOff = d.nc === 0;
-    $('ph').checked = d.ph !== 0;
+    vOff = {};
+    ['wf', 'oh', 'ak', 'nv', 'nc', 'ph'].forEach(function (k) { if (d[k] === 0) vOff[k] = true; });
+    (Array.isArray(d.ss) ? d.ss : []).forEach(function (k) { if (/^[tnspo]$/.test(k)) vOff['ss:' + k] = true; });
+    (Array.isArray(d.hd) ? d.hd : []).forEach(function (k) { if (/^(p[1-4]|l[12]|n[1-4])$/.test(k)) vOff['hd:' + k] = true; });
     document.querySelector('input[name="ba"][value="' + (d.ba === 1 ? 1 : 0) + '"]').checked = true;
     nxPick = Array.isArray(d.nx) ? d.nx.map(Number).filter(function (n) { return n >= 1 && n <= 3; }) : null;
-    ssOff = Array.isArray(d.ss) ? d.ss.map(String).filter(function (k) { return /^[tnspo]$/.test(k); }) : [];
-    hdOff = Array.isArray(d.hd) ? d.hd.map(String).filter(function (k) { return /^(p[1-4]|l[12]|n[1-4])$/.test(k); }) : [];
     $('rr').value = d.rr || '';
     msgEdited = false;
     setPlans((d.p && d.p.length) ? d.p : DEFAULT_PLANS);
