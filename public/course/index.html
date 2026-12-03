@@ -45,6 +45,13 @@
          A choice, like ba, so a link can only pick a name, not write one
        ba 1 shows the company account (可開發票) instead of Lewis's own
          (optional, 2026-12-03; missing shows his own, as before)
+       hd the lines of 付款方式 and 上課規則與須知 Lewis took off (optional,
+         2026-12-03), e.g. ["p4", "l2"]: p1 轉帳到… · p2 告知末五碼 ·
+         p3 發票 (company account only) · p4 確認轉帳後… · l1 2 日前 ·
+         l2 2 日內 · n1 Lewis 親自授課 · n2 課程回放 (groups only) ·
+         n3 預付方案 · n4 退費規定. Missing: every line, as before. A
+         heading with nothing under it goes too, and so does 上課規則 —
+         section and jump-bar pill — when all six of its lines are off
        oh 0 hides the 「1-on-1 課程選項」 heading over the plans · ph 0 hides
          each plan's 平均每小時 line, and with it the 每小時最划算 badge
          (both optional, 2026-12-03; missing shows them, as before)
@@ -206,33 +213,33 @@
       </dl>
       <button class="copy" type="button" data-copy="3465717012872">複製帳號</button>
     </div>
-    <ol class="steps">
+    <ol class="steps" id="pay-steps">
       <li id="pay-me"><strong>轉帳</strong>到 Lewis 的帳戶，也可使用 <span class="en">LINE Pay</span> 轉帳。</li>
       <li id="pay-co" hidden><strong>轉帳</strong>到上方的公司帳戶。</li>
-      <li>轉帳後，<strong>請主動告知您的帳號末五碼</strong>，以便確認。</li>
+      <li id="pay-5">轉帳後，<strong>請主動告知您的帳號末五碼</strong>，以便確認。</li>
       <li id="pay-inv" hidden>需要發票，請告知<strong>公司抬頭</strong>與<strong>統一編號</strong>。</li>
-      <li>確認轉帳後，即會開始準備為您客製的<strong>課程內容</strong>，並且提供<strong>課前作業</strong>。</li>
+      <li id="pay-go">確認轉帳後，即會開始準備為您客製的<strong>課程內容</strong>，並且提供<strong>課前作業</strong>。</li>
     </ol>
     </div>
   </section>
 
   <section id="s-leave">
     <h2>上課規則與須知</h2>
-    <h3>請假</h3>
-    <div class="rule">
+    <h3 id="lv-h">請假</h3>
+    <div class="rule" id="lv-1">
       <div class="when ok">2 日前</div>
       <p>如需請假或更動上課時間，<span class="hl">請於 2 日前告知</span>，我會配合另外安排時間。</p>
     </div>
-    <div class="rule">
+    <div class="rule" id="lv-2">
       <div class="when late">2 日內</div>
       <p>若於 2 日內告知，會針對您的課程進度額外準備學習內容，供您學習，不另行補課。</p>
     </div>
-    <h3>課程須知</h3>
-    <ul class="notes-list">
-      <li><strong>Lewis 親自授課</strong>所有課程皆由 Lewis 老師親自授課，品質與進度全程把關。</li>
+    <h3 id="nt-h">課程須知</h3>
+    <ul class="notes-list" id="nt-list">
+      <li id="n-me"><strong>Lewis 親自授課</strong>所有課程皆由 Lewis 老師親自授課，品質與進度全程把關。</li>
       <li id="n-replay" hidden><strong>課程回放（團體課程）</strong>若因故無法準時上線，可於該堂課結束後一個月內，無限次觀看課程回放影片，不影響學習進度。</li>
-      <li><strong>預付方案</strong>一次預付，分次使用；本方案費用適用於 2027 年 12 月 31 日前開課之課程。</li>
-      <li><strong>退費規定</strong>課程開始後恕不退費。</li>
+      <li id="n-pre"><strong>預付方案</strong>一次預付，分次使用；本方案費用適用於 2027 年 12 月 31 日前開課之課程。</li>
+      <li id="n-ref"><strong>退費規定</strong>課程開始後恕不退費。</li>
     </ul>
   </section>
 
@@ -639,6 +646,27 @@ document.querySelectorAll('.copy').forEach(function (b) {
     document.getElementById('rec-note').hidden = !recPlan;
     // the replay is for group classes only (Lewis, 2026-11-21)
     document.getElementById('n-replay').hidden = !group;
+
+    // the lines of 付款方式 and 上課規則 Lewis took off (hd, 2026-12-03);
+    // a line that never applies here (發票 without the company account,
+    // 回放 without a group) stays off whatever the link says
+    var hd = Array.isArray(d.hd) ? d.hd.map(String) : [];
+    function keep(k) { return hd.indexOf(k) < 0; }
+    function show(id, on) { document.getElementById(id).hidden = !on; return on; }
+    var co2 = d.ba === 1;
+    var payN = [show('pay-me', !co2 && keep('p1')), show('pay-co', co2 && keep('p1')), show('pay-5', keep('p2')),
+                show('pay-inv', co2 && keep('p3')), show('pay-go', keep('p4'))].filter(Boolean).length;
+    show('pay-steps', payN > 0);
+    var lvN = [show('lv-1', keep('l1')), show('lv-2', keep('l2'))].filter(Boolean).length;
+    show('lv-h', lvN > 0);
+    // the line between the two rules belongs to the second; alone, it has none
+    document.getElementById('lv-2').style.borderTop = keep('l1') ? '' : '0';
+    var ntN = [show('n-me', keep('n1')), show('n-replay', !!group && keep('n2')), show('n-pre', keep('n3')),
+               show('n-ref', keep('n4'))].filter(Boolean).length;
+    show('nt-h', ntN > 0); show('nt-list', ntN > 0);
+    show('s-leave', lvN + ntN > 0);
+    var pill = document.querySelector('a[href="#s-leave"]');
+    if (pill) pill.hidden = !(lvN + ntN);
     var oh = document.getElementById('opt-h');
     oh.textContent = '';
     if (group) oh.textContent = group + ' 人課程選項';

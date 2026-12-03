@@ -453,6 +453,9 @@ details .btns { margin-top: 8px; }
 
       <label>「下一步」要列出的項目<span class="hint">可多選；都不選就不列</span></label>
       <div class="chips" id="nx-chips" aria-label="下一步要列出的項目"></div>
+
+      <label>付款方式、上課規則要列出的說明<span class="hint">點一下取消，再點一下列回來</span></label>
+      <div class="chips" id="hd-chips" aria-label="付款方式和上課規則要列出的說明"></div>
     </section>
 
     <section>
@@ -830,6 +833,42 @@ details .btns { margin-top: 8px; }
     });
   }
 
+  // ---- 付款方式・上課規則: each line on the student's page can be taken off
+  // (2026-12-03, Lewis). All on by default; the link carries only the ones
+  // off (`hd`). 發票 shows only with the company account, 回放 only for a
+  // group, so their chips only appear then.
+  var HD = [
+    ['付款方式', [['p1', '轉帳到帳戶'], ['p2', '告知帳號末五碼'], ['p3', '需要發票請告知抬頭、統編'], ['p4', '確認後準備課程內容和課前作業']]],
+    ['請假', [['l1', '2 日前告知：另外安排時間'], ['l2', '2 日內告知：不另行補課']]],
+    ['課程須知', [['n1', 'Lewis 親自授課'], ['n2', '課程回放（團體課）'], ['n3', '預付方案'], ['n4', '退費規定']]]
+  ];
+  var hdOff = [];
+  function drawHd() {
+    var box = $('hd-chips');
+    if (!box.children.length) {
+      HD.forEach(function (g) {
+        var head = document.createElement('div'); head.className = 'grp'; head.textContent = g[0];
+        var row = document.createElement('div'); row.className = 'row';
+        g[1].forEach(function (it) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'chip'; b.dataset.k = it[0]; b.textContent = it[1];
+          b.onclick = function () {
+            var i = hdOff.indexOf(it[0]);
+            if (i >= 0) hdOff.splice(i, 1); else hdOff.push(it[0]);
+            hdOff.sort(); update();
+          };
+          row.appendChild(b);
+        });
+        box.appendChild(head); box.appendChild(row);
+      });
+    }
+    var co = document.querySelector('input[name="ba"]:checked').value === '1';
+    box.querySelectorAll('.chip').forEach(function (b) {
+      b.setAttribute('aria-pressed', hdOff.indexOf(b.dataset.k) < 0 ? 'true' : 'false');
+      b.hidden = (b.dataset.k === 'p3' && !co) || (b.dataset.k === 'n2' && size < 2);
+    });
+  }
+
   // ---- 學費方案: class size, then the packages, picked with a tap ----
   var size = 1;
   function people() { return size; }
@@ -1109,6 +1148,7 @@ details .btns { margin-top: 8px; }
       nx: nxPick ? nxPick.slice() : undefined,
       wf: $('wf').checked ? undefined : 0,
       oh: $('oh').checked ? undefined : 0,
+      hd: hdOff.length ? hdOff.slice() : undefined,
       ph: $('ph').checked ? undefined : 0,
       ba: document.querySelector('input[name="ba"]:checked').value === '1' ? 1 : undefined,
       c: scKept().length && scKept().some(function (e) { return !e[4]; }) ? scKept() : undefined
@@ -1190,6 +1230,7 @@ details .btns { margin-top: 8px; }
     drawFocus();
     drawRec();
     drawNx();
+    drawHd();
     if (!msgEdited) { $('msg').value = writeMsg(); grow($('msg')); }
     var d = collect();
     var missing = [];
@@ -1267,6 +1308,7 @@ details .btns { margin-top: 8px; }
     $('ph').checked = d.ph !== 0;
     document.querySelector('input[name="ba"][value="' + (d.ba === 1 ? 1 : 0) + '"]').checked = true;
     nxPick = Array.isArray(d.nx) ? d.nx.map(Number).filter(function (n) { return n >= 1 && n <= 3; }) : null;
+    hdOff = Array.isArray(d.hd) ? d.hd.map(String).filter(function (k) { return /^(p[1-4]|l[12]|n[1-4])$/.test(k); }) : [];
     $('rr').value = d.rr || '';
     msgEdited = false;
     setPlans((d.p && d.p.length) ? d.p : DEFAULT_PLANS);

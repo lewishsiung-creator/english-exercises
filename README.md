@@ -7504,6 +7504,14 @@ a form where Lewis types a student's name and class time and gets that page.
   `ph`), 2026-12-03: two more tick boxes under 網站公告學費, on by default.
   Unticking 平均每小時 also drops the 每小時最划算 badge, which only makes
   sense next to it. Only an "off" travels (`oh: 0`, `ph: 0`).
+- **付款方式、上課規則要列出的說明** (key `hd`, 2026-12-03): chips at the end
+  of 學費方案, one per line on the student's page — 付款方式 (轉帳到帳戶,
+  告知帳號末五碼, 發票, 確認後準備課程內容), 請假 (2 日前, 2 日內) and 課程須知
+  (Lewis 親自授課, 課程回放, 預付方案, 退費規定). All on by default; `hd`
+  lists only the ones off (p1–p4, l1–l2, n1–n4). The 發票 chip shows only
+  with the company account and 課程回放 only for a group, because the page
+  only has those lines then. A heading with nothing under it goes too, and
+  with all six rules off the whole 上課規則 section and its jump-bar pill go.
 - **課程名稱** (key `cn`, 2026-12-03): two radios under 學員姓名 — 客製化課程
   (the default, 「Gary 的客製化課程」) or 國際商業期刊導讀, which stands alone
   as the heading with no student's name (Lewis, the same day). The link
