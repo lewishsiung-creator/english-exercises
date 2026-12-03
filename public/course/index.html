@@ -17,6 +17,9 @@
 
      Lewis's bank account is fixed text on the page, the same for every
      student — he asked for it on 2026-11-13, knowing the repo is public.
+     A second, his company's account (it issues 發票), since 2026-12-03:
+     he picks one of the two for each page (key ba), so a link can only
+     choose between these two fixed accounts, never bring its own.
 
      Hash format: #d=<base64url of UTF-8 JSON>, keys kept short so the link
      stays pasteable into LINE:
@@ -37,6 +40,8 @@
        f 下一期重點 lines (returning only; marked in the goals list since the
          visual pass) · r recommended plan's hours ·
        rr why, one sentence (all optional, 2026-11-21)
+       ba 1 shows the company account (可開發票) instead of Lewis's own
+         (optional, 2026-12-03; missing shows his own, as before)
        wf 0 hides the 網站公告學費 line, for a student on a special plan
          (optional, 2026-12-02; missing or 1 shows it, as before)
        nx the 下一步 items to show, e.g. [1, 3] (optional, 2026-12-02):
@@ -175,7 +180,7 @@
   <section id="s-pay">
     <h2>付款方式</h2>
     <div class="pay">
-    <div class="bank">
+    <div class="bank" id="bank-me">
       <div class="title">Lewis’ Bank Account</div>
       <dl>
         <dt>銀行</dt><dd><span class="nb">台灣銀行</span> <span class="nb">五福分行</span></dd>
@@ -185,9 +190,21 @@
       </dl>
       <button class="copy" type="button" data-copy="271004096719">複製帳號</button>
     </div>
+    <div class="bank" id="bank-co" hidden>
+      <div class="title">公司帳戶・可開發票</div>
+      <dl>
+        <dt>銀行</dt><dd><span class="nb">合作金庫銀行</span> <span class="nb">鼓山分行</span></dd>
+        <dt>代號</dt><dd class="code">006</dd>
+        <dt>帳號</dt><dd class="acct">3465 717 012 872</dd>
+        <dt>戶名</dt><dd>集思管理顧問有限公司</dd>
+      </dl>
+      <button class="copy" type="button" data-copy="3465717012872">複製帳號</button>
+    </div>
     <ol class="steps">
-      <li><strong>轉帳</strong>到 Lewis 的帳戶，也可使用 <span class="en">LINE Pay</span> 轉帳。</li>
+      <li id="pay-me"><strong>轉帳</strong>到 Lewis 的帳戶，也可使用 <span class="en">LINE Pay</span> 轉帳。</li>
+      <li id="pay-co" hidden><strong>轉帳</strong>到上方的公司帳戶。</li>
       <li>轉帳後，<strong>請主動告知您的帳號末五碼</strong>，以便確認。</li>
+      <li id="pay-inv" hidden>需要發票，請告知<strong>公司抬頭</strong>與<strong>統一編號</strong>。</li>
       <li>確認轉帳後，即會開始準備為您客製的<strong>課程內容</strong>，並且提供<strong>課前作業</strong>。</li>
     </ol>
     </div>
@@ -546,6 +563,10 @@ document.querySelectorAll('.copy').forEach(function (b) {
     if (shown.length % 2) shown[shown.length - 1].classList.add('wide');
 
     document.getElementById('site-fee').hidden = d.wf === 0;
+    // which account: his own, or the company's that issues 發票 (ba 1)
+    var co = d.ba === 1;
+    ['bank-me', 'pay-me'].forEach(function (id) { document.getElementById(id).hidden = co; });
+    ['bank-co', 'pay-co', 'pay-inv'].forEach(function (id) { document.getElementById(id).hidden = !co; });
 
     var intro = str(d.x);
     set('intro', intro);

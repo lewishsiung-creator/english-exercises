@@ -411,6 +411,13 @@ details .btns { margin-top: 8px; }
       <!-- the line pointing to his website's prices: off for a student on a
            special plan (2026-12-02); only an "off" travels in the link -->
       <label class="chk" style="margin:0 0 4px"><input type="checkbox" id="wf" checked><span>顯示「網站公告學費」連結<span class="hint">特殊方案的學員可以取消</span></span></label>
+      <!-- which account 付款方式 shows (2026-12-03): his own, or the
+           company's, which issues 發票; only the company travels (ba 1) -->
+      <label>付款帳戶</label>
+      <div class="ba" role="radiogroup" aria-label="付款帳戶">
+        <label class="chk"><input type="radio" name="ba" value="0" checked><span>個人帳戶<span class="hint">台灣銀行，也可用 LINE Pay</span></span></label>
+        <label class="chk"><input type="radio" name="ba" value="1"><span>公司帳戶<span class="hint">可開發票，會請學員告知抬頭和統編</span></span></label>
+      </div>
       <label for="x">方案上方的說明<span class="hint">選填</span></label>
       <textarea id="x" rows="2" placeholder="例如：2026 年 6 月開始，學費已做調整。"></textarea>
 
@@ -1081,6 +1088,7 @@ details .btns { margin-top: 8px; }
       p: plans,
       nx: nxPick ? nxPick.slice() : undefined,
       wf: $('wf').checked ? undefined : 0,
+      ba: document.querySelector('input[name="ba"]:checked').value === '1' ? 1 : undefined,
       c: scKept().length && scKept().some(function (e) { return !e[4]; }) ? scKept() : undefined
     };
   }
@@ -1232,6 +1240,7 @@ details .btns { margin-top: 8px; }
     $('fo').value = (d.f || []).join('\n');
     recHours = +d.r || 0;
     $('wf').checked = d.wf !== 0;
+    document.querySelector('input[name="ba"][value="' + (d.ba === 1 ? 1 : 0) + '"]').checked = true;
     nxPick = Array.isArray(d.nx) ? d.nx.map(Number).filter(function (n) { return n >= 1 && n <= 3; }) : null;
     $('rr').value = d.rr || '';
     msgEdited = false;

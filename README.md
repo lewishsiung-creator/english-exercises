@@ -7493,6 +7493,12 @@ a form where Lewis types a student's name and class time and gets that page.
   學費方案, on by default. Lewis unticks it for a student on a special plan;
   only the "off" travels in the link (`wf: 0`), so older links still show
   the line.
+- **付款帳戶** (key `ba`, 2026-12-03): two radios under it — 個人帳戶
+  (台灣銀行, the default) or 公司帳戶 (合作金庫銀行, the company's account,
+  which issues 發票). Both accounts are fixed text in `/course/index.html`;
+  the link only chooses (`ba: 1` for the company), so it can never bring an
+  account of its own, and older links still show his own. With the company
+  account the steps drop LINE Pay and add 「需要發票，請告知公司抬頭與統一編號。」
 - **「下一步」要列出的項目** (key `nx`, 2026-12-02 — Lewis: sometimes all
   three, sometimes only one). Three chips under 優惠期限: 1 告訴我選擇的課程方案,
   2 確認上課時間, 3 轉帳並告知帳號末五碼. Until he taps one the page keeps its
