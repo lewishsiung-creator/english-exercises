@@ -40,9 +40,9 @@
        f 下一期重點 lines (returning only; marked in the goals list since the
          visual pass) · r recommended plan's hours ·
        rr why, one sentence (all optional, 2026-11-21)
-       cn the course's name in 「Gary 的客製化課程」: 1 國際商業期刊導讀
-         (optional, 2026-12-03; missing is 客製化課程). An index into a fixed
-         list here, like ba, so a link can only pick a name, not write one
+       cn the course's name: 1 makes the heading 國際商業期刊導讀, with no
+         student's name (optional, 2026-12-03; missing is 「Gary 的客製化課程」).
+         A choice, like ba, so a link can only pick a name, not write one
        ba 1 shows the company account (可開發票) instead of Lewis's own
          (optional, 2026-12-03; missing shows his own, as before)
        wf 0 hides the 網站公告學費 line, for a student on a special plan
@@ -481,9 +481,9 @@ document.querySelectorAll('.copy').forEach(function (b) {
     document.title = heading + '｜' + name;
     set('name', name);
     var first = who(name);
-    // the course's name: 客製化課程, or 國際商業期刊導讀 (cn 1, 2026-12-03)
-    var COURSE = ['客製化課程', '國際商業期刊導讀'];
-    set('about-h', first + (/^[A-Za-z]/.test(first) ? ' 的' : '的') + (COURSE[d.cn] || COURSE[0]));
+    // the course's name: 「Gary 的客製化課程」, or 國際商業期刊導讀 alone,
+    // without the student's name (cn 1, 2026-12-03, Lewis)
+    set('about-h', d.cn === 1 ? '國際商業期刊導讀' : first + (/^[A-Za-z]/.test(first) ? ' 的' : '的') + '客製化課程');
 
     // Lewis's note: paragraphs, **bold** and dates picked out, built with
     // textContent like everything else. A short greeting first is styled

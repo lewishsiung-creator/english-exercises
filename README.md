@@ -7501,10 +7501,9 @@ a form where Lewis types a student's name and class time and gets that page.
   The LINE preview of a /c/ short link (`functions/c/[code].js`) uses the
   same rule, from `who` in `functions/_course.js`, so it names everyone too.
 - **課程名稱** (key `cn`, 2026-12-03): two radios under 學員姓名 — 客製化課程
-  (the default) or 國際商業期刊導讀, for the heading 「Gary 的＿＿」 on the
-  student's page. The names are a fixed list in `/course/index.html`; the
-  link carries only `cn: 1`, so older links still read 客製化課程. A new
-  name is one more entry in that list and one more radio.
+  (the default, 「Gary 的客製化課程」) or 國際商業期刊導讀, which stands alone
+  as the heading with no student's name (Lewis, the same day). The link
+  carries only `cn: 1`, never text, so older links still read 客製化課程.
 - **付款帳戶** (key `ba`, 2026-12-03): two radios under it — 個人帳戶
   (台灣銀行, the default) or 公司帳戶 (合作金庫銀行, the company's account,
   which issues 發票). Both accounts are fixed text in `/course/index.html`;
