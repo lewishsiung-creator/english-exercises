@@ -7504,6 +7504,10 @@ a form where Lewis types a student's name and class time and gets that page.
   `ph`), 2026-12-03: two more tick boxes under 網站公告學費, on by default.
   Unticking 平均每小時 also drops the 每小時最划算 badge, which only makes
   sense next to it. Only an "off" travels (`oh: 0`, `ph: 0`).
+- **時間表上方要列出的** (key `ss`, 2026-12-03): chips in the 完整上課時間表
+  box, shown once a schedule is brought in — 標題, 共幾堂課, 哪天開始,
+  已上完幾堂, 停課幾天. All on by default; `ss` lists the parts off
+  (t n s p o). With every summary part off the line goes too.
 - **顯示「下一步」** (key `nv`) and its closing line (key `nc`), 2026-12-03:
   a tick box above the 下一步 chips hides the whole section; a fourth chip,
   結尾：期待和您一起上課！ (期待繼續和您一起進步！ for a returning student),

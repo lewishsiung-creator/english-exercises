@@ -52,6 +52,9 @@
          n3 預付方案 · n4 退費規定. Missing: every line, as before. A
          heading with nothing under it goes too, and so does 上課規則 —
          section and jump-bar pill — when all six of its lines are off
+       ss the parts over the full schedule Lewis took off (optional,
+         2026-12-03), e.g. ["t", "o"]: t the heading 完整上課時間表 · n 共 N 堂課 ·
+         s …開始 · p 已上完 N 堂 · o 停課 N 天. Missing: all of them
        nv 0 hides the whole 下一步 section · nc 0 hides its closing line
          期待和您一起上課！ (both optional, 2026-12-03; missing shows them).
          The section also goes when nothing is left in it
@@ -170,7 +173,7 @@
     <!-- every class, month by month (2026-12-02): a small calendar for the
          shape of it, and the list for the details -->
     <div class="sched" id="sched" hidden>
-      <h3>完整上課時間表</h3>
+      <h3 id="sched-h">完整上課時間表</h3>
       <p class="sched-sum" id="sched-sum"></p>
       <div class="sched-legend" id="sched-legend"></div>
       <div id="sched-months"></div>
@@ -407,11 +410,17 @@ document.querySelectorAll('.copy').forEach(function (b) {
     });
     function k(c) { var i = kinds.indexOf(c.mark); return ' k' + (i < 0 ? 0 : Math.min(i, 2)); }
     var first = list.filter(function (c) { return c.off == null; })[0];
-    var sum = '共 ' + n + ' 堂課';
-    if (first) sum += '・' + first.m + '/' + first.d + '（' + '日一二三四五六'.charAt(first.w) + '）開始';
-    if (past) sum += '・已上完 ' + past + ' 堂';
-    if (offs) sum += '・停課 ' + offs + ' 天';
-    set('sched-sum', sum);
+    // each part over the calendars can be taken off (ss, 2026-12-03)
+    var ss = Array.isArray(d.ss) ? d.ss.map(String) : [];
+    function keep(p) { return ss.indexOf(p) < 0; }
+    var parts = [];
+    if (keep('n')) parts.push('共 ' + n + ' 堂課');
+    if (first && keep('s')) parts.push(first.m + '/' + first.d + '（' + '日一二三四五六'.charAt(first.w) + '）開始');
+    if (past && keep('p')) parts.push('已上完 ' + past + ' 堂');
+    if (offs && keep('o')) parts.push('停課 ' + offs + ' 天');
+    set('sched-sum', parts.join('・'));
+    document.getElementById('sched-sum').hidden = !parts.length;
+    document.getElementById('sched-h').hidden = !keep('t');
 
     // the key: one swatch a kind of class, then 停課 and 已上完 when there are any
     var lg = document.getElementById('sched-legend');
