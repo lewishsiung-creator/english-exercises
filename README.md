@@ -7493,6 +7493,11 @@ a form where Lewis types a student's name and class time and gets that page.
   學費方案, on by default. Lewis unticks it for a student on a special plan;
   only the "off" travels in the link (`wf: 0`), so older links still show
   the line.
+- **Several students on one page** (2026-12-03, Lewis: up to six names).
+  學員姓名 takes 「Amy & Venus」 or 「Amy、Venus、Kelly」; when the line has
+  &, 、, a comma, / or "and", `who()` (in both pages) keeps the whole line
+  for the 客製化課程 heading, the greetings and the 開頭的話 templates
+  instead of the first word. One name still becomes its first word.
 - **付款帳戶** (key `ba`, 2026-12-03): two radios under it — 個人帳戶
   (台灣銀行, the default) or 公司帳戶 (合作金庫銀行, the company's account,
   which issues 發票). Both accounts are fixed text in `/course/index.html`;

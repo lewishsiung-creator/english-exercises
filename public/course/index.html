@@ -310,6 +310,13 @@ document.querySelectorAll('.copy').forEach(function (b) {
     } catch (e) { return null; }
   }
   function str(x) { return typeof x === 'string' ? x.trim() : ''; }
+  // what to call the student: the first word of one name (Vicky Hung →
+  // Vicky), or the whole line when several study together — 「Amy & Venus」,
+  // up to six names (2026-12-03, Lewis), would otherwise become just Amy
+  function who(n) {
+    n = (n || '').trim();
+    return /[&＆、,，\/+]|\sand\s/i.test(n) ? n.replace(/\s+/g, ' ') : n.split(/\s+/)[0];
+  }
   function lines(x) {
     return (Array.isArray(x) ? x : []).map(str).filter(Boolean);
   }
@@ -470,7 +477,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     set('title', heading);
     document.title = heading + '｜' + name;
     set('name', name);
-    var first = name.split(/\s+/)[0];
+    var first = who(name);
     set('about-h', first + (/^[A-Za-z]/.test(first) ? ' 的' : '的') + '客製化課程');
 
     // Lewis's note: paragraphs, **bold** and dates picked out, built with

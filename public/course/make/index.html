@@ -342,7 +342,7 @@ details .btns { margin-top: 8px; }
 
     <section>
       <h2>學員</h2>
-      <label for="n">學員姓名<span class="req">*</span></label>
+      <label for="n">學員姓名<span class="req">*</span><span class="hint">幾位一起上，用 &amp; 或「、」分開，最多約 6 位</span></label>
       <input id="n" placeholder="例如：Vicky Hung" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next">
 
       <label for="i">學員相關資訊<span class="hint">點選，或自己輸入</span></label>
@@ -527,6 +527,13 @@ details .btns { margin-top: 8px; }
   // welcome: for a new student before the first class, asked for the same
   // day; written by Claude in the recap's voice, from what the page itself
   // promises (a course built round them, the 課前作業, LINE questions).
+  // what to call the student: the first word of one name (Vicky Hung →
+  // Vicky), or the whole line when several study together — 「Amy & Venus」,
+  // up to six names (2026-12-03, Lewis), would otherwise become just Amy
+  function who(n) {
+    n = (n || '').trim();
+    return /[&＆、,，\/+]|\sand\s/i.test(n) ? n.replace(/\s+/g, ' ') : n.split(/\s+/)[0];
+  }
   var NOTES = {
     recap: function (first) { return [
       'Hi ' + (first || '__') + ',',
@@ -939,7 +946,7 @@ details .btns { margin-top: 8px; }
   function md(iso) { var m = /^\d{4}-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? (+m[1]) + '/' + (+m[2]) : ''; }
   function mdEn(iso) { var m = /^\d{4}-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? MONTHS[+m[1] - 1] + ' ' + (+m[2]) : ''; }
   function writeMsg() {
-    var first = $('n').value.trim().split(/\s+/)[0] || '__', renew = mode() === 'renew';
+    var first = who($('n').value) || '__', renew = mode() === 'renew';
     if (msgLang === 'en') {
       var dle = mdEn($('dl').value);
       return 'Hi ' + first + '! ' + (renew
@@ -1276,7 +1283,7 @@ details .btns { margin-top: 8px; }
   document.querySelectorAll('[data-note]').forEach(function (b) {
     b.onclick = function () {
       if ($('w').value.trim() && !confirm('要用範本取代目前寫的內容嗎？')) return;
-      var text = NOTES[b.getAttribute('data-note')]($('n').value.trim().split(/\s+/)[0]).join('\n\n');
+      var text = NOTES[b.getAttribute('data-note')](who($('n').value)).join('\n\n');
       // dates already in the form go straight into the template: the recap's
       // "From … to …" is the finished course; a welcome's first class is the
       // next course's start
