@@ -7504,8 +7504,9 @@ a form where Lewis types a student's name and class time and gets that page.
   `ph`), 2026-12-03: two more tick boxes under 網站公告學費, on by default.
   Unticking 平均每小時 also drops the 每小時最划算 badge, which only makes
   sense next to it. Only an "off" travels (`oh: 0`, `ph: 0`).
-- **「請主動告知您想安排的課程選項。」 removed** (2026-12-03, Lewis) from
-  every page, old links included: 下一步 already asks which plan.
+- **顯示「請主動告知您想安排的課程選項。」** (key `ak`, 2026-12-03): Lewis
+  first had the line removed, then the same day asked for a choice. A tick
+  box with the other 顯示 boxes, on by default; only `ak: 0` travels.
 - **付款方式、上課規則要列出的說明** (key `hd`, 2026-12-03): chips at the end
   of 學費方案, one per line on the student's page — 付款方式 (轉帳到帳戶,
   告知帳號末五碼, 發票, 確認後準備課程內容), 請假 (2 日前, 2 日內) and 課程須知

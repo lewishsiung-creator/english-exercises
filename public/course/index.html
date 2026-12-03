@@ -52,6 +52,8 @@
          n3 預付方案 · n4 退費規定. Missing: every line, as before. A
          heading with nothing under it goes too, and so does 上課規則 —
          section and jump-bar pill — when all six of its lines are off
+       ak 0 hides 「請主動告知您想安排的課程選項。」 under the plans
+         (optional, 2026-12-03; missing shows it)
        oh 0 hides the 「1-on-1 課程選項」 heading over the plans · ph 0 hides
          each plan's 平均每小時 line, and with it the 每小時最划算 badge
          (both optional, 2026-12-03; missing shows them, as before)
@@ -180,8 +182,9 @@
     <div class="plans" id="plans"></div>
     <div class="rec-note" id="rec-note" hidden><span class="ic ic-chat" aria-hidden="true"></span><p><strong id="rec-h"></strong><span id="rec-why"></span></p></div>
 
-    <!-- 「請主動告知您想安排的課程選項。」 stood here until 2026-12-03, when
-         Lewis took it off every page; 下一步 already asks which plan -->
+    <!-- Lewis took this off every page on 2026-12-03, then the same day
+         made it a choice instead (ak 0 hides it) -->
+    <p class="ask" id="ask"><span class="ic ic-bulb" aria-hidden="true"></span><strong>請主動告知您想安排的課程選項。</strong></p>
     <div class="perks">
       <div class="perks-h"><span class="ic ic-gift" aria-hidden="true"></span>特別優惠</div>
       <ul>
@@ -673,6 +676,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     if (group) oh.textContent = group + ' 人課程選項';
     else { oh.appendChild(el('span', 'en', '1-on-1')); oh.appendChild(document.createTextNode(' 課程選項')); }
     oh.hidden = d.oh === 0;   // Lewis can hide it (2026-12-03)
+    document.getElementById('ask').hidden = d.ak === 0;   // and this (2026-12-03)
 
     // 優惠期限: said once, in 下一步
     var dl = dayCN(d.dl), anySale = plans.some(function (p) { return p.sale && p.sale < p.price; });

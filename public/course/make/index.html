@@ -422,6 +422,7 @@ details .btns { margin-top: 8px; }
       <!-- the heading over the plans and each plan's per-hour line, both
            on by default (2026-12-03); only an "off" travels (oh 0, ph 0) -->
       <label class="chk" style="margin:0 0 4px"><input type="checkbox" id="oh" checked><span>顯示「1-on-1 課程選項」標題<span class="hint">2、3 人時是「2 人課程選項」</span></span></label>
+      <label class="chk" style="margin:0 0 4px"><input type="checkbox" id="ak" checked><span>顯示「請主動告知您想安排的課程選項。」<span class="hint">在方案下面</span></span></label>
       <label class="chk" style="margin:0 0 4px"><input type="checkbox" id="ph" checked><span>顯示「平均每小時」<span class="hint">取消時，「每小時最划算」標籤也不出現</span></span></label>
       <!-- which account 付款方式 shows (2026-12-03): his own, or the
            company's, which issues 發票; only the company travels (ba 1) -->
@@ -1148,6 +1149,7 @@ details .btns { margin-top: 8px; }
       nx: nxPick ? nxPick.slice() : undefined,
       wf: $('wf').checked ? undefined : 0,
       oh: $('oh').checked ? undefined : 0,
+      ak: $('ak').checked ? undefined : 0,
       hd: hdOff.length ? hdOff.slice() : undefined,
       ph: $('ph').checked ? undefined : 0,
       ba: document.querySelector('input[name="ba"]:checked').value === '1' ? 1 : undefined,
@@ -1305,6 +1307,7 @@ details .btns { margin-top: 8px; }
     recHours = +d.r || 0;
     $('wf').checked = d.wf !== 0;
     $('oh').checked = d.oh !== 0;
+    $('ak').checked = d.ak !== 0;
     $('ph').checked = d.ph !== 0;
     document.querySelector('input[name="ba"][value="' + (d.ba === 1 ? 1 : 0) + '"]').checked = true;
     nxPick = Array.isArray(d.nx) ? d.nx.map(Number).filter(function (n) { return n >= 1 && n <= 3; }) : null;
