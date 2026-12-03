@@ -80,3 +80,12 @@ export async function authError(request, env) {
   const a = await checkPass(request, env);
   return a === 'ok' || a === 'set' ? null : json({ error: a }, 401);
 }
+
+// What to call the student: the first word of one name (Vicky Hung → Vicky),
+// or the whole line when several study together — 「Amy & Venus」, up to six
+// names (2026-12-03, Lewis). The same rule as who() in /course/ and
+// /course/make/, so the LINE preview names everyone the page does.
+export const who = (n) => {
+  n = String(n || '').trim();
+  return /[&＆、,，\/+]|\sand\s/i.test(n) ? n.replace(/\s+/g, ' ') : n.split(/\s+/)[0];
+};

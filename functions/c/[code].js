@@ -1,4 +1,4 @@
-import { CODE, readHash, isRenew } from '../_course.js';
+import { CODE, readHash, isRenew, who } from '../_course.js';
 
 // /c/<code> → /course/#d=…
 //
@@ -29,7 +29,7 @@ export async function onRequestGet({ request, params, env }) {
   }
 
   const name = String(d.n || '').trim();
-  const first = name.split(/\s+/)[0] || name;
+  const first = who(name) || name;
   const renew = isRenew(d);
   const title = renew ? `${first} 的下一期課程安排` : `${first} 的上課時間 & 學費說明`;
   let desc;
