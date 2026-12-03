@@ -112,7 +112,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="brand"><img src="../logo.png" alt=""><span class="en">Lewis Biz English · 1-on-1 課程</span></div>
+    <div class="brand"><img src="../logo.png" alt=""><span class="en" id="brand-t">Lewis Biz English · 1-on-1 課程</span></div>
     <h1 id="title">上課時間 &amp; 學費說明</h1>
     <p class="for" id="name"></p>
     <a class="about" href="https://campsite.bio/lewistoeic" target="_blank" rel="noopener">關於 Lewis 教練 →</a>
@@ -679,6 +679,9 @@ document.querySelectorAll('.copy').forEach(function (b) {
     if (group) oh.textContent = group + ' 人課程選項';
     else { oh.appendChild(el('span', 'en', '1-on-1')); oh.appendChild(document.createTextNode(' 課程選項')); }
     oh.hidden = d.oh === 0;   // Lewis can hide it (2026-12-03)
+    // the line by the logo follows the course (2026-12-03, Lewis): the
+    // course's own name for 國際商業期刊導讀, else 1-on-1 or N 人課程
+    set('brand-t', 'Lewis Biz English · ' + (d.cn === 1 ? '國際商業期刊導讀' : group ? group + ' 人課程' : '1-on-1 課程'));
     document.getElementById('ask').hidden = d.ak === 0;   // and this (2026-12-03)
 
     // 優惠期限: said once, in 下一步

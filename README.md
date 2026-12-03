@@ -7524,6 +7524,8 @@ a form where Lewis types a student's name and class time and gets that page.
   (the default, 「Gary 的客製化課程」) or 國際商業期刊導讀, which stands alone
   as the heading with no student's name (Lewis, the same day). The link
   carries only `cn: 1`, never text, so older links still read 客製化課程.
+  The line by the logo follows too: Lewis Biz English · 國際商業期刊導讀, or
+  for 客製化課程 · 1-on-1 課程 / · 2 人課程 / · 3 人課程 by class size.
 - **付款帳戶** (key `ba`, 2026-12-03): two radios under it — 個人帳戶
   (台灣銀行, the default) or 公司帳戶 (合作金庫銀行, the company's account,
   which issues 發票). Both accounts are fixed text in `/course/index.html`;
