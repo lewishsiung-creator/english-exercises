@@ -7504,6 +7504,11 @@ a form where Lewis types a student's name and class time and gets that page.
   `ph`), 2026-12-03: two more tick boxes under 網站公告學費, on by default.
   Unticking 平均每小時 also drops the 每小時最划算 badge, which only makes
   sense next to it. Only an "off" travels (`oh: 0`, `ph: 0`).
+- **顯示「下一步」** (key `nv`) and its closing line (key `nc`), 2026-12-03:
+  a tick box above the 下一步 chips hides the whole section; a fourth chip,
+  結尾：期待和您一起上課！ (期待繼續和您一起進步！ for a returning student),
+  takes off the closing line. Only an "off" travels. With no steps, no
+  deadline and no closing line left, the section goes by itself.
 - **顯示「請主動告知您想安排的課程選項。」** (key `ak`, 2026-12-03): Lewis
   first had the line removed, then the same day asked for a choice. A tick
   box with the other 顯示 boxes, on by default; only `ak: 0` travels.

@@ -52,6 +52,9 @@
          n3 預付方案 · n4 退費規定. Missing: every line, as before. A
          heading with nothing under it goes too, and so does 上課規則 —
          section and jump-bar pill — when all six of its lines are off
+       nv 0 hides the whole 下一步 section · nc 0 hides its closing line
+         期待和您一起上課！ (both optional, 2026-12-03; missing shows them).
+         The section also goes when nothing is left in it
        ak 0 hides 「請主動告知您想安排的課程選項。」 under the plans
          (optional, 2026-12-03; missing shows it)
        oh 0 hides the 「1-on-1 課程選項」 heading over the plans · ph 0 hides
@@ -694,6 +697,10 @@ document.querySelectorAll('.copy').forEach(function (b) {
     document.getElementById('nx-steps').hidden = !shownN;
     document.getElementById('nx-steps').classList.toggle('single', shownN === 1);
     set('nx-close', renew ? '期待繼續和您一起進步！' : '期待和您一起上課！');
+    // the closing line and the whole section can go (nc 0, nv 0; 2026-12-03),
+    // and a section with nothing left in it goes by itself
+    document.getElementById('nx-close').hidden = d.nc === 0;
+    document.getElementById('s-next').hidden = d.nv === 0 || (!shownN && !dl && d.nc === 0);
   }
 
   render();

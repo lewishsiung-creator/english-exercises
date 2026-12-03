@@ -452,8 +452,13 @@ details .btns { margin-top: 8px; }
       <label for="dl">優惠期限<span class="hint">選填，請學員在這天前確認</span></label>
       <input id="dl" type="date">
 
-      <label>「下一步」要列出的項目<span class="hint">可多選；都不選就不列</span></label>
+      <!-- the 下一步 section, whole or line by line (2026-12-03): only an
+           "off" travels (nv 0, nc 0) -->
+      <label class="chk" style="margin:14px 0 4px"><input type="checkbox" id="nv" checked><span>顯示「下一步」<span class="hint">取消時，整個區塊都不出現</span></span></label>
+      <div id="nx-wrap">
+      <label>「下一步」要列出的項目<span class="hint">點一下取消，再點一下列回來</span></label>
       <div class="chips" id="nx-chips" aria-label="下一步要列出的項目"></div>
+      </div>
 
       <label>付款方式、上課規則要列出的說明<span class="hint">點一下取消，再點一下列回來</span></label>
       <div class="chips" id="hd-chips" aria-label="付款方式和上課規則要列出的說明"></div>
@@ -811,6 +816,7 @@ details .btns { margin-top: 8px; }
   // and the link carries nothing (`nx` left out).
   var NX = [[1, '告訴我選擇的課程方案'], [2, '確認上課時間'], [3, '轉帳並告知帳號末五碼']];
   var nxPick = null;   // null: the default for the mode
+  var ncOff = false;   // the closing line taken off
   function nxNow() { return nxPick || (mode() === 'renew' ? [3] : [1, 2, 3]); }
   function drawNx() {
     var box = $('nx-chips'), on = nxNow();
@@ -827,11 +833,19 @@ details .btns { margin-top: 8px; }
         };
         row.appendChild(b);
       });
+      // the closing line, 期待和您一起上課！ (2026-12-03): its own switch
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'chip'; c.id = 'nc-chip';
+      c.onclick = function () { ncOff = !ncOff; update(); };
+      row.appendChild(c);
       box.appendChild(row);
     }
-    box.querySelectorAll('.chip').forEach(function (b) {
+    box.querySelectorAll('.chip[data-n]').forEach(function (b) {
       b.setAttribute('aria-pressed', on.indexOf(+b.dataset.n) >= 0 ? 'true' : 'false');
     });
+    $('nc-chip').textContent = '結尾：' + (mode() === 'renew' ? '期待繼續和您一起進步！' : '期待和您一起上課！');
+    $('nc-chip').setAttribute('aria-pressed', ncOff ? 'false' : 'true');
+    $('nx-wrap').hidden = !$('nv').checked;
   }
 
   // ---- 付款方式・上課規則: each line on the student's page can be taken off
@@ -1150,6 +1164,8 @@ details .btns { margin-top: 8px; }
       wf: $('wf').checked ? undefined : 0,
       oh: $('oh').checked ? undefined : 0,
       ak: $('ak').checked ? undefined : 0,
+      nv: $('nv').checked ? undefined : 0,
+      nc: ncOff ? 0 : undefined,
       hd: hdOff.length ? hdOff.slice() : undefined,
       ph: $('ph').checked ? undefined : 0,
       ba: document.querySelector('input[name="ba"]:checked').value === '1' ? 1 : undefined,
@@ -1308,6 +1324,8 @@ details .btns { margin-top: 8px; }
     $('wf').checked = d.wf !== 0;
     $('oh').checked = d.oh !== 0;
     $('ak').checked = d.ak !== 0;
+    $('nv').checked = d.nv !== 0;
+    ncOff = d.nc === 0;
     $('ph').checked = d.ph !== 0;
     document.querySelector('input[name="ba"][value="' + (d.ba === 1 ? 1 : 0) + '"]').checked = true;
     nxPick = Array.isArray(d.nx) ? d.nx.map(Number).filter(function (n) { return n >= 1 && n <= 3; }) : null;
