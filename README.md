@@ -7500,6 +7500,10 @@ a form where Lewis types a student's name and class time and gets that page.
   instead of the first word. One name still becomes its first word.
   The LINE preview of a /c/ short link (`functions/c/[code].js`) uses the
   same rule, from `who` in `functions/_course.js`, so it names everyone too.
+- **顯示「1-on-1 課程選項」標題** (key `oh`) and **顯示「平均每小時」** (key
+  `ph`), 2026-12-03: two more tick boxes under 網站公告學費, on by default.
+  Unticking 平均每小時 also drops the 每小時最划算 badge, which only makes
+  sense next to it. Only an "off" travels (`oh: 0`, `ph: 0`).
 - **課程名稱** (key `cn`, 2026-12-03): two radios under 學員姓名 — 客製化課程
   (the default, 「Gary 的客製化課程」) or 國際商業期刊導讀, which stands alone
   as the heading with no student's name (Lewis, the same day). The link

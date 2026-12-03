@@ -45,6 +45,9 @@
          A choice, like ba, so a link can only pick a name, not write one
        ba 1 shows the company account (可開發票) instead of Lewis's own
          (optional, 2026-12-03; missing shows his own, as before)
+       oh 0 hides the 「1-on-1 課程選項」 heading over the plans · ph 0 hides
+         each plan's 平均每小時 line, and with it the 每小時最划算 badge
+         (both optional, 2026-12-03; missing shows them, as before)
        wf 0 hides the 網站公告學費 line, for a student on a special plan
          (optional, 2026-12-02; missing or 1 shows it, as before)
        nx the 下一步 items to show, e.g. [1, 3] (optional, 2026-12-02):
@@ -594,7 +597,8 @@ document.querySelectorAll('.copy').forEach(function (b) {
     }).filter(function (p) { return p.rate; });
     // the plan that is cheapest per hour is marked — only when it alone is
     var rates = plans.map(function (p) { return p.rate; }), best = Math.min.apply(null, rates);
-    var marked = plans.length > 1 && rates.filter(function (r) { return r === best; }).length === 1;
+    var perOn = d.ph !== 0;   // 平均每小時, unless Lewis hid it (ph 0)
+    var marked = perOn && plans.length > 1 && rates.filter(function (r) { return r === best; }).length === 1;
     // Lewis's own pick (r hours) leads; the cheapest-per-hour badge stays on
     // another card, and gives way when they are the same card
     var rec = num(d.r), recPlan = plans.filter(function (p) { return p.hours === rec; })[0];
@@ -623,7 +627,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
         only.appendChild(document.createTextNode(money(price)));
         card.appendChild(only);
       }
-      card.appendChild(el('div', 'per', (group ? '每人平均每小時 ' : '平均每小時 ') + money(pay / hours)));
+      if (perOn) card.appendChild(el('div', 'per', (group ? '每人平均每小時 ' : '平均每小時 ') + money(pay / hours)));
       box.appendChild(card);
     });
     box.hidden = !box.children.length;
@@ -639,6 +643,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     oh.textContent = '';
     if (group) oh.textContent = group + ' 人課程選項';
     else { oh.appendChild(el('span', 'en', '1-on-1')); oh.appendChild(document.createTextNode(' 課程選項')); }
+    oh.hidden = d.oh === 0;   // Lewis can hide it (2026-12-03)
 
     // 優惠期限: said once, in 下一步
     var dl = dayCN(d.dl), anySale = plans.some(function (p) { return p.sale && p.sale < p.price; });
