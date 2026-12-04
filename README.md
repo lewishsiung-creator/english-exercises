@@ -7504,6 +7504,12 @@ a form where Lewis types a student's name and class time and gets that page.
   `ph`), 2026-12-03: two more tick boxes under 網站公告學費, on by default.
   Unticking 平均每小時 also drops the 每小時最划算 badge, which only makes
   sense next to it. Only an "off" travels (`oh: 0`, `ph: 0`).
+- **已完成的課程 for a new student too** (2026-12-04, Lewis). The
+  已完成的課程 fields (開始日期, 結束日期, 已完成時數) used to be for 舊學員續課
+  only; they now show in both modes. Filled in, the page shows 學習成果 with
+  them, whichever mode; left empty, nothing. 下一期課程開始 in 學習成果 stays
+  a returning student's. Links already sent are unchanged: a new student's
+  link never carried `s`/`e`/`h` before.
 - **UX pass, 2026-12-03 — 學員頁要顯示的內容.** The show/hide switches had
   grown into tick boxes and chips in four sections, pushing the plans down
   in 學費方案. They now live in one folded section ⑥ after 學費方案, grouped

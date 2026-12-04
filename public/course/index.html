@@ -25,7 +25,8 @@
      stays pasteable into LINE:
        v 1 · n name · t time · m mode (ignored since 2026-11-21: always ZOOM)
        i info lines · g goals lines
-       s, e the finished course's first and last day · ns the next course's
+       s, e the finished course's first and last day (shown for a new
+         student too since 2026-12-04, when the link carries them) · ns the next course's
          first day (all optional, "YYYY-MM-DD"; Lewis made s/e mean the
          finished course on 2026-11-21)
        h hours of class completed (optional; a plain number shows as
@@ -572,8 +573,10 @@ document.querySelectorAll('.copy').forEach(function (b) {
     document.getElementById('next-f').hidden = !ns || renew || hasSched;
     drawSched(d);
 
-    // 學習成果 (returning only): s–e the finished course, h its hours
-    var s = renew ? d.s : '', e = renew ? d.e : '', h = renew ? str(d.h) : '';
+    // 學習成果: s–e the finished course, h its hours. Returning students
+    // only until 2026-12-04; now whenever the link carries them, because
+    // Lewis wanted to be able to show them on a new student's page too
+    var s = d.s || '', e = d.e || '', h = str(d.h);
     var hb = document.getElementById('st-h');
     hb.textContent = '';
     if (/^\d+(\.\d+)?$/.test(h)) { hb.appendChild(document.createTextNode(h)); hb.appendChild(el('small', null, '小時')); }
@@ -586,7 +589,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     document.getElementById('st-range').hidden = !ymd(s) && !ymd(e);
     set('st-n', ns);
     document.getElementById('st-next').hidden = !(renew && ns);
-    document.getElementById('s-done').hidden = !(renew && (ymd(s) || ymd(e) || h || ns));
+    document.getElementById('s-done').hidden = !(ymd(s) || ymd(e) || h || (renew && ns));
 
     // Order: a new student reads what to do right after the fees, then how
     // to pay; a returning student, who knows the way, ends on 下一步.

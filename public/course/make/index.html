@@ -380,8 +380,10 @@ details .btns { margin-top: 8px; }
 
       <p class="fixed-mode">上課方式：<strong><span class="en">ZOOM</span> 線上會議</strong><span class="hint">固定</span></p>
 
-      <div class="dates only-renew">
-        <p class="group">已完成的課程<span class="hint">選填・這一期已經上完的課</span></p>
+      <!-- for a new student too since 2026-12-04 (Lewis): filled in, the
+           dates and hours show on the page as 學習成果; left empty, nothing -->
+      <div class="dates">
+        <p class="group">已完成的課程<span class="hint">選填・填了才會在學員頁顯示「學習成果」</span></p>
         <div class="two">
           <div><label for="sd">開始日期</label><input id="sd" type="date"></div>
           <div><label for="ed">結束日期</label><input id="ed" type="date"></div>
@@ -1153,10 +1155,11 @@ details .btns { margin-top: 8px; }
       n: $('n').value.trim(),
       cn: document.querySelector('input[name="cn"]:checked').value === '1' ? 1 : undefined,
       t: $('t').value.trim(),
-      // the finished course only belongs on a returning student's page
-      s: renew ? $('sd').value : '',
-      e: renew ? $('ed').value : '',
-      h: renew ? $('hr').value.trim() : '',
+      // the finished course: shown whenever filled in, for a new student
+      // too (2026-12-04; it used to belong to a returning student only)
+      s: $('sd').value,
+      e: $('ed').value,
+      h: $('hr').value.trim(),
       ns: $('nd').value,
       dl: $('dl').value,
       i: lines($('i').value),
