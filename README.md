@@ -7821,6 +7821,12 @@ a form where Lewis types a student's name and class time and gets that page.
   month. The file is named class-time-2026-12-to-2027-02.png.
   The small calendars can't say 「Class off」 in the box, so their gold line
   lists every class off, with or without a reason (「3/31 Class off」).
+  Gold notes line kept inside the frame (2026-12-05, his December picture
+  with four classes off ran past the right edge): classes off with the same
+  reason share one note (「12/7, 12/14 & 12/21 Class off · James 請假」), and
+  when the notes still don't fit at 20px they break onto a second line,
+  between notes, with the calendar moved down to make room (`noteLines`).
+  Every notes `fillText` also passes maxW, so nothing can pass the frame.
   特別標註 (2026-12-02, first used for his 4/7 and 4/14 衝刺課): an open-able
   box under 停課原因 — pick 衝刺課 / 複習課 / 補課 / 其他 (his own English),
   then tap the class dates it goes on. The mark is written small in gold

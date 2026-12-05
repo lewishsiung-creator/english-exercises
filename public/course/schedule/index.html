@@ -937,10 +937,11 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
         fitFont(g, lg, 600, 32, 832);
         g.fillStyle = 'rgba(255,255,255,.88)'; g.fillText(lg, 124, 244);
         // and the classes off with a reason, small, in gold
-        var notes = offNotes().concat(tagNotes()).join('   ·   ');
-        if (notes) { fitFont(g, notes, 600, 24, 832); g.fillStyle = GOLD; g.fillText(notes, 124, 284); }
-        // the calendar moves down a little to make room for that line
-        if (notes) paintCal(g, 124, 832, 342, 360, 888, monthsIn()[0]); else paintCal(g, 124, 832, 318, 338, 884, monthsIn()[0]);
+        var notes = offNotes().concat(tagNotes());
+        var nl = notes.length ? noteLines(g, notes, 24, 832, 124, 284, 32) : 0;
+        // the calendar moves down a little to make room for that line (or two)
+        var dy = nl ? 24 + (nl - 1) * 32 : 0;
+        paintCal(g, 124, 832, 318 + dy, 338 + dy + (nl ? -2 : 0), nl ? 888 : 884, monthsIn()[0]);
       } else paintList(g, 196, 300, 880, 790, 60);
     } else {
       // left: the title, stacked; for the calendar, the times under it
@@ -983,8 +984,12 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
       var lg = legendLine();
       y += wide ? 62 : 58;
       fitFont(g, lg, 600, wide ? 34 : 30, CW); g.fillStyle = 'rgba(255,255,255,.88)'; g.fillText(lg, L, y);
-      var notes = offNotes(true).concat(tagNotes()).join('   ·   ');
-      if (notes) { y += wide ? 44 : 40; fitFont(g, notes, 600, wide ? 26 : 24, CW); g.fillStyle = GOLD; g.fillText(notes, L, y); }
+      var notes = offNotes(true).concat(tagNotes());
+      if (notes.length) {
+        y += wide ? 44 : 40;
+        var lh = wide ? 34 : 32;
+        if (noteLines(g, notes, wide ? 26 : 24, CW, L, y, lh) === 2) y += lh;
+      }
     }
     var top = y + 34;
     // the same number of rows in every month, so the calendars line up
@@ -1034,9 +1039,42 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
   // 「12/30 Class off · Holiday」 for each class off that has a reason
   // (all: every class off, even without a reason — the small calendars of
   // several months have no room to say 「Class off」 in the box)
+  // Classes off with the same reason share one note, so the line stays
+  // short: 「12/7, 12/14 & 12/21 Class off · James 請假」
   function offNotes(all) {
-    return monthDates().filter(isOff).filter(function (d) { return all || whyShort(d); })
-      .map(function (d) { return md(d) + ' Class off' + (whyShort(d) ? ' · ' + whyShort(d) : ''); });
+    var gs = [], by = {};
+    monthDates().filter(isOff).forEach(function (d) {
+      var w = whyShort(d);
+      if (!w && !all) return;
+      if (!by[w]) { by[w] = { w: w, ds: [] }; gs.push(by[w]); }
+      by[w].ds.push(d);
+    });
+    return gs.map(function (gr) {
+      var ds = gr.ds.map(md), last = ds.pop();
+      return (ds.length ? ds.join(', ') + ' & ' : '') + last + ' Class off' + (gr.w ? ' · ' + gr.w : '');
+    });
+  }
+  // the gold notes line: one line when it fits at a readable size, else two
+  // lines (broken between notes), and never wider than maxW; gives back how
+  // many lines it used
+  function noteLines(g, notes, size, maxW, x, y, lineH) {
+    var sep = '   ·   ', one = notes.join(sep);
+    g.fillStyle = GOLD;
+    if (fitFont(g, one, 600, size, maxW) >= 20 && g.measureText(one).width <= maxW || notes.length < 2) {
+      g.fillText(one, x, y, maxW); return 1;
+    }
+    // split where the two halves come out most even
+    var best = null;
+    for (var i = 1; i < notes.length; i++) {
+      var a = notes.slice(0, i).join(sep), b = notes.slice(i).join(sep);
+      g.font = '600 ' + size + 'px ' + SANS;
+      var wMax = Math.max(g.measureText(a).width, g.measureText(b).width);
+      if (!best || wMax < best.w) best = { a: a, b: b, w: wMax };
+    }
+    var s = Math.min(fitFont(g, best.a, 600, size, maxW), fitFont(g, best.b, 600, size, maxW));
+    g.font = '600 ' + s + 'px ' + SANS;
+    g.fillText(best.a, x, y, maxW); g.fillText(best.b, x, y + lineH, maxW);
+    return 2;
   }
   function paintLegendStack(g, x, y, maxW, small) {
     var gs = legendGroups(), many = small || gs.length > 3, gap = many ? 92 : 124;
@@ -1047,7 +1085,7 @@ canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-sha
     });
     var ny = y + gap * gs.length;
     offNotes(small).concat(tagNotes()).slice(0, 3).forEach(function (t, i) {
-      g.fillStyle = GOLD; fitFont(g, t, 600, small ? 24 : 30, maxW); g.fillText(t, x, ny + (small ? 34 : 42) * i);
+      g.fillStyle = GOLD; fitFont(g, t, 600, small ? 24 : 30, maxW); g.fillText(t, x, ny + (small ? 34 : 42) * i, maxW);
     });
   }
 
