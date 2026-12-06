@@ -124,6 +124,20 @@ const ART = {
       <circle class="bull" cx="150" cy="160" r="9"/>
     </svg>`,
 
+  /* A bridge, for the bridge sentences: two banks, topic A and topic B, and
+     the orange span that carries a listener from one to the other. */
+  bridge: `
+    <svg viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+      <g class="court-lines" fill="none">
+        <path d="M0 214H300M0 234H300"/>
+        <path d="M90 214V110M150 214V94M210 214V110"/>
+        <path d="M66 214A84 84 0 0 1 234 214"/>
+      </g>
+      <path class="arc" d="M30 214A120 120 0 0 1 270 214" fill="none"/>
+      <circle class="bull" cx="30" cy="214" r="12"/>
+      <circle class="bull" cx="270" cy="214" r="12"/>
+    </svg>`,
+
   target: `
     <svg viewBox="0 0 300 300" aria-hidden="true" focusable="false">
       <g class="court-lines" fill="none">
@@ -495,7 +509,10 @@ const BLOCKS = {
   /* 自學 adds two things, and 教學 shows neither: a 記住了 button on every
      card, and a count of them under the heading. The mark is stored against the
      card's English, so the same phrase appearing in a later session is already
-     marked — and renaming a phrase silently drops its mark. */
+     marked — and renaming a phrase silently drops its mark.
+
+     `say` is optional: what the speaker reads when the card's English is a
+     pattern rather than a phrase ("be good at + V-ing" is read "be good at"). */
   phrases: (b) => `
     <div class="phrases">
       ${label(b)}
@@ -503,7 +520,7 @@ const BLOCKS = {
       <ul class="cards">
         ${b.items.map((i) => `
           <li class="card" tabindex="0" role="button" aria-expanded="false" data-k="${text(i.en)}">
-            <p class="card-en">${text(i.en)}${speakBtn(i.en)}</p>
+            <p class="card-en">${text(i.en)}${speakBtn(i.say || i.en)}</p>
             <div class="card-back">
               <p class="card-zh">${text(i.zh)}</p>
               <p class="card-eg">${text(i.eg)}${speakBtn(i.eg, 'say say-quiet')}</p>

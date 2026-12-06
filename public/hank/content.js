@@ -171,8 +171,8 @@
    PICTURES
    --------
    A session may carry `art`, the name of a drawing in render.js (ART): it sits
-   behind the scoreboard under the session's title. 'court', 'target' and
-   'clock' exist.
+   behind the scoreboard under the session's title. 'court', 'target',
+   'clock' and 'bridge' exist.
    The scoreboard's numbers are counted from the session's own blocks, so there
    is nothing to keep in step — add a card and the count moves.
 
@@ -231,6 +231,46 @@
    something else, the note is where he will see it.
 
    No lesson date was given. The date is the day the journal was handed over.
+
+   SESSION 4 IS SESSION 3'S PIECE AGAIN, FROM LEWIS'S OWN SHEET
+   -------------------------------------------------------------
+   A week after session 3 went up, Lewis sent his own feedback sheet on the
+   same piece ("Weekly Talk Feedback — A Busy Week: Exams, Hot Pot and
+   Basketball"). Asked whether it should replace session 3 or sit beside it,
+   he chose beside. So the two sessions revise the same week twice: session 3
+   as a written journal (this page's revision), session 4 as a talk (his).
+
+   In session 4 the sheet is the session. His revised talk, his "What I
+   Changed and Why" table, his nineteen phrases with their Chinese and example
+   sentences, his five questions, his "One Thing to Work On" and his sign-off
+   are on the page in his words. The page adds the Chinese, the starters and
+   the practice, as session 1 did for his first sheet.
+
+   What follows from there being two:
+
+   - The two revisions DISAGREE, and the page says so once, in the note under
+     session 4's opening: session 3 marks "This Tuesday" as a mistake for a
+     reader; his talk keeps it for a listener in the same week. Do not "fix"
+     either session to match the other.
+   - Session 4 does not repeat what session 3 already has: no timeline, no
+     story quiz, no "have been + -ing" note, no drill tiles. A `link` to #s3
+     stands in for them. Its matching set and gap-fill use different items
+     from session 3's.
+   - No `fix` in session 4. The sheet's table is "You wrote / Try this" and
+     says "Yours was understandable" and "Yours was correct" along the way,
+     so every row is `contrast`, as in session 1.
+   - It is a TALK: the page says "your talk" and "a listener".
+
+   One row of the table holds two changes ("within three minutes / If we fail
+   to reach"). It is two `contrast` cards with the same note, because a
+   speaker button cannot read a slash.
+
+   A phrase card may carry `say`: what the speaker button reads when the
+   card's English is a pattern rather than a phrase ("be good at + V-ing").
+   The 記住了 mark is still stored against `en`. Six cards have the same
+   English in sessions 3 and 4, so a mark made on one shows on both.
+
+   The sheet is undated. The date is the day it was handed over.
 
    SAMPLE BANNER
    -------------
@@ -3040,6 +3080,734 @@ const NOTEBOOK = {
           en: 'Our goal is to make a total of 50 baskets within three minutes.',
           zh: '我們的目標是在三分鐘內總共投進五十球。',
           by: 'the number your whole team is chasing 你們全隊都在追的那個數字',
+        },
+      ],
+    },
+
+    // ================================================================ 4
+    {
+      id: 's4',
+      n: 4,
+      dateEn: '6 December 2026',
+      dateZh: '2026 年 12 月 6 日',
+      en: 'A Busy Week: Exams, Hot Pot and Basketball',
+      zh: '忙碌的一週：考試、火鍋和籃球',
+      art: 'bridge',
+
+      focus: [
+        { en: 'Your revised talk', zh: '修改後的口說稿', to: 's4-a' },
+        { en: 'What I changed and why', zh: '我改了什麼，為什麼', to: 's4-b' },
+        { en: '19 phrases to keep', zh: '19 個要繼續用的片語', to: 's4-c' },
+        { en: 'Five questions', zh: '五個問題', to: 's4-d' },
+        { en: 'Bridge sentences', zh: '銜接句', to: 's4-e' },
+      ],
+
+      blocks: [
+        {
+          t: 'lead',
+          en: 'Great job on this week’s talk! You told three stories in one week (exams, hot pot and basketball), and your basketball details were really clear. Here is my feedback.',
+          zh: '這個星期的口說做得很好！你在一個星期裡講了三個故事（考試、火鍋和籃球），而且籃球的細節講得非常清楚。以下是我給你的回饋。',
+        },
+
+        {
+          t: 'note',
+          en: 'The same week, a second look',
+          zh: '同一個星期，再看一次',
+          bodyEn: 'Session 3 worked on this piece as a written journal. This session is my feedback on it as a talk, so the version below is tuned for saying out loud, and a few choices are different. One example: session 3 changed “This Tuesday” to “On Tuesday” for a reader. When you are speaking in the same week, “This Tuesday” is fine, so it stays here.',
+          bodyZh: '第 3 堂課把這篇當成「寫下來的日誌」來修改。這一堂課是我針對「口說」給你的回饋，所以下面的版本是為了說出口而調整的，有幾個地方的選擇不一樣。舉一個例子：第 3 堂課為了讀者，把 This Tuesday 改成了 On Tuesday；但如果你是在同一個星期裡開口說，This Tuesday 沒有問題，所以這裡保留。',
+        },
+
+        {
+          t: 'link',
+          href: '#s3',
+          en: 'Session 3: the timeline, the quiz and the drill',
+          zh: '第 3 堂課：時間軸、小測驗和訓練項目',
+          noteEn: 'The same week as a written journal, with eight questions on the story and a closer look at “have been + -ing”.',
+          noteZh: '同一個星期寫成日誌的版本，附上八題內容理解，以及 have been + V-ing 的說明。',
+        },
+
+        // ------------------------------------------------------------ A
+        {
+          t: 'part',
+          id: 's4-a',
+          n: 'A',
+          en: 'Your revised talk',
+          zh: '修改後的口說稿',
+        },
+
+        {
+          t: 'note',
+          en: 'A talk is for saying',
+          zh: '口說稿是拿來「說」的',
+          bodyEn: 'This is your talk, one draft later. The ideas and the order are yours. Read it once for the story. Then tap the speaker button on a paragraph, listen, and say that paragraph out loud yourself. Part B shows each change and the reason for it.',
+          bodyZh: '這是你的口說稿修改一次之後的樣子，想法和順序都是你的。先讀一遍，看故事；接著點段落旁的喇叭按鈕，聽完之後自己把那一段大聲說出來。B 部分會列出每一處修改和原因。',
+        },
+
+        {
+          t: 'summary',
+          n: '1',
+          titleEn: 'A day off before the exams',
+          titleZh: '考試前的一天假',
+          en: 'This Tuesday, our school had a day off because of our upcoming school anniversary celebration. Also, our exams are next week, so I stayed home and studied in the morning. There are still many things for the exams that I am not very familiar with. However, I think chemistry has become the easiest subject for me. The formulas for chemistry calculations are quite easy for me, and I am also pretty good at drawing diagrams. Now, I only need to memorize some properties, such as the properties of different compounds, molecules, and elements. If I can remember all of them, I think I can get a really high score in chemistry.',
+          zh: '這個星期二，因為校慶快到了，我們學校放假一天。另外，下星期就要考試了，所以我早上待在家裡讀書。考試範圍裡還有很多我不太熟的東西。不過，我覺得化學已經變成我最拿手的科目了。化學計算的公式對我來說滿簡單的，畫圖我也滿擅長的。現在我只需要背一些性質，例如不同化合物、分子和元素的性質。如果能把它們全部記住，我想我的化學可以考到很高的分數。',
+        },
+
+        {
+          t: 'summary',
+          n: '2',
+          titleEn: 'Basketball, then hot pot',
+          titleZh: '打完球，吃火鍋',
+          en: 'In the afternoon, I went out to play basketball with my classmates. In the evening, we went to eat hot pot. I really love hot pot. I could eat it many times a week. Recently, the weather has been getting colder, so I have been eating hot pot more often. I have found out that my favorite kind of hot pot is not the clear soup kind, where you have to add flavor yourself. Instead, I prefer hot pot with a flavorful soup, such as spicy hot pot and milk hot pot. I think they taste better because the soup already has a lot of flavor, so I don’t need any dipping sauce.',
+          zh: '下午，我和同學出去打籃球。晚上，我們去吃火鍋。我真的很愛吃火鍋，一個星期吃很多次都沒問題。最近天氣越來越冷，所以我更常吃火鍋了。我發現我最喜歡的火鍋並不是清湯的那一種，因為那種要自己調味。我比較喜歡湯頭有味道的火鍋，例如麻辣鍋和牛奶鍋。我覺得它們比較好吃，因為湯頭本身就很夠味，所以我不需要任何沾醬。',
+        },
+
+        {
+          t: 'summary',
+          n: '3',
+          titleEn: 'Training for the league',
+          titleZh: '為聯賽而練',
+          en: 'Besides the exams next week, our basketball league is also about to begin. Because of this, our coach has been training us very hard this week. We have been doing more physical training and shooting practice. Our physical training includes shuttle runs, laps around the track, and wheelbarrow walks. For shooting practice, we do partner shooting drills and three-player fast breaks. In each fast break drill, three players attack together. One player makes a layup, while the other two take jump shots. Our goal is to make a total of 50 baskets in three minutes. So far, our best record is only 43 baskets, so we still haven’t reached 50. If we don’t reach the goal, we have to do push-ups or burpees for every basket we are short. Sometimes, when we are not shooting well, we only make around 20 baskets. That means we have to do a lot of burpees, which is absolutely exhausting! We also have to repeat this drill about four or five times in each practice, so it is really tiring. At the end of each practice, we play a five-on-five game between the junior high team and the senior high team.',
+          zh: '除了下星期的考試，我們的籃球聯賽也即將開始。因此，教練這個星期把我們操得很兇。我們做了更多的體能訓練和投籃練習。體能訓練包括折返跑、跑操場，還有推車走。投籃練習的部分，我們會做兩人一組的投籃，以及三人快攻。每一次快攻練習都是三個人一起進攻：一個人上籃，另外兩個人跳投。我們的目標是在三分鐘內總共投進五十球。到目前為止，我們最好的紀錄只有四十三球，所以還沒達到五十。如果沒有達標，每差一球就要做伏地挺身或波比跳。有時候手感不好，我們只投進二十球左右。那就表示要做很多波比跳，真的累到不行！這個項目每次練習還要重複大約四到五次，所以真的很累。每次練習的最後，國中隊和高中隊會打一場五對五的比賽。',
+        },
+
+        {
+          t: 'summary',
+          n: '4',
+          titleEn: 'Hopes for next week',
+          titleZh: '對下星期的期待',
+          en: 'Even so, I think all this training will help us perform better in the league. I hope our team can play more consistently next week. Recently, I hurt my lower back, but I don’t know how it happened. It hurts a lot whenever I lean forward during lunch break. I have already seen a doctor, and I hope my back will feel better by next week. I also hope our team can play really well and get a good result in the league!',
+          zh: '即使如此，我認為這些訓練會讓我們在聯賽中表現得更好。我希望我們隊下星期可以打得更穩定。最近我傷到了下背，但不知道是怎麼弄傷的。每次午休往前趴的時候都很痛。我已經去看過醫生了，希望下星期之前背會舒服一點。我也希望我們隊能好好發揮，在聯賽中拿到好成績！',
+        },
+
+        // ------------------------------------------------------------ B
+        {
+          t: 'part',
+          id: 's4-b',
+          n: 'B',
+          en: 'What I changed and why',
+          zh: '我改了什麼，為什麼',
+        },
+
+        {
+          t: 'lead',
+          en: 'Here is each change from the feedback sheet, with my note under it. Read the note, then say the right-hand version out loud.',
+          zh: '以下是回饋單上的每一處修改，下面附上我給你的說明。先讀說明，再把右邊的版本大聲說出來。',
+        },
+
+        {
+          t: 'contrast',
+          en: 'You wrote, and try this',
+          zh: '你原本寫的，和可以試試的說法',
+          hintEn: 'On the left, your words. On the right, the words in the revised talk. Both sides have a speaker button.',
+          hintZh: '左邊是你原本的用字，右邊是修改後口說稿裡的用字。兩邊都有喇叭按鈕可以聽。',
+          coldEn: 'You wrote',
+          coldZh: '你原本寫的',
+          warmEn: 'Try this',
+          warmZh: '試試這樣說',
+          items: [
+            {
+              caseEn: 'Giving the reason',
+              caseZh: '說明原因',
+              cold: { en: 'because we will have our school anniversary celebration later', zh: '因為我們之後會舉辦校慶' },
+              warm: { en: 'because of our upcoming school anniversary celebration', zh: '因為校慶快到了' },
+              whyEn: 'Yours was understandable. This version shows the reason more clearly.',
+              whyZh: '你原本的說法聽得懂。這個版本把原因表達得更清楚。',
+            },
+            {
+              caseEn: 'When the exams are',
+              caseZh: '考試在什麼時候',
+              cold: { en: 'our exams are coming next week', zh: '我們的考試下星期要來了' },
+              warm: { en: 'our exams are next week', zh: '我們下星期考試' },
+              whyEn: 'Simpler is better here.',
+              whyZh: '這裡越簡單越好。',
+            },
+            {
+              caseEn: 'Where “for the exams” goes',
+              caseZh: 'for the exams 要放哪裡',
+              cold: { en: 'many things that I am not very familiar with for the exams', zh: '很多我不太熟的東西，是考試要考的' },
+              warm: { en: 'many things for the exams that I am not very familiar with', zh: '考試範圍裡很多我不太熟的東西' },
+              whyEn: 'Keep “for the exams” right after “things”.',
+              whyZh: '讓 for the exams 緊接在 things 後面。',
+            },
+            {
+              caseEn: 'Talking about a skill',
+              caseZh: '談一項技能',
+              cold: { en: 'pretty familiar with drawing diagrams', zh: '對畫圖相當熟悉' },
+              warm: { en: 'pretty good at drawing diagrams', zh: '滿擅長畫圖' },
+              whyEn: 'For a skill, say “good at”. It also avoids repeating “familiar”.',
+              whyZh: '談技能要說 good at。這樣也避免重複使用 familiar。',
+            },
+            {
+              caseEn: 'What has properties',
+              caseZh: '有「性質」的是什麼',
+              cold: { en: 'different chemical formulas', zh: '不同的化學式' },
+              warm: { en: 'different compounds', zh: '不同的化合物' },
+              whyEn: 'A formula is how we write a substance. The properties belong to the compound. Is that what you meant?',
+              whyZh: '化學式（formula）是我們把一種物質「寫下來」的方式；性質屬於化合物（compound）本身。你是這個意思嗎？',
+            },
+            {
+              caseEn: 'Dinner time',
+              caseZh: '晚餐時間',
+              cold: { en: 'At night', zh: '在夜裡' },
+              warm: { en: 'In the evening', zh: '在晚上' },
+              whyEn: 'Dinner time sounds more natural as “in the evening”.',
+              whyZh: '晚餐時間說 in the evening 比較自然。',
+            },
+            {
+              caseEn: 'Saying what you love',
+              caseZh: '說自己愛什麼',
+              cold: { en: 'I think I am someone who really loves eating hot pot because I can eat it', zh: '我想我是一個真的很愛吃火鍋的人，因為我可以吃' },
+              warm: { en: 'I really love hot pot. I could eat it', zh: '我真的很愛火鍋。我可以吃' },
+              whyEn: 'Short sentences are easier to say out loud.',
+              whyZh: '短句比較容易說出口。',
+            },
+            {
+              caseEn: 'How often',
+              caseZh: '多常',
+              cold: { en: 'many times every week', zh: '每個星期很多次' },
+              warm: { en: 'many times a week', zh: '一個星期很多次' },
+              whyEn: 'Remember the pattern: once a week, three times a week.',
+              whyZh: '記住這個句型：once a week（一週一次）、three times a week（一週三次）。',
+            },
+            {
+              caseEn: 'Clear soup',
+              caseZh: '清湯',
+              cold: { en: 'add your own ingredients', zh: '自己加料' },
+              warm: { en: 'add flavor yourself', zh: '自己調味' },
+              whyEn: 'Clear soup is plain, so you add the flavor. Tell me if you meant something else.',
+              whyZh: '清湯本身沒什麼味道，所以味道要自己加。如果你想說的是別的意思，請告訴我。',
+            },
+            {
+              caseEn: 'Something that starts soon',
+              caseZh: '快要開始的事',
+              cold: { en: 'is also coming soon', zh: '也快要來了' },
+              warm: { en: 'is also about to begin', zh: '也即將開始' },
+              whyEn: 'A natural way to talk about an event that starts soon.',
+              whyZh: '談「快要開始的活動」時，這是很自然的說法。',
+            },
+            {
+              caseEn: 'The verb for a layup',
+              caseZh: '上籃要用哪個動詞',
+              cold: { en: 'does a layup', zh: '做一個上籃' },
+              warm: { en: 'makes a layup', zh: '上籃得分' },
+              whyEn: 'Basketball players say “make a layup”.',
+              whyZh: '打籃球的人會說 make a layup。',
+            },
+            {
+              caseEn: 'Sounding like speaking (1)',
+              caseZh: '聽起來像在說話（一）',
+              cold: { en: 'within three minutes', zh: '在三分鐘之內' },
+              warm: { en: 'in three minutes', zh: '三分鐘內' },
+              whyEn: 'Yours was correct. These just sound more like speaking.',
+              whyZh: '你原本的是對的。這些說法只是聽起來更像口語。',
+            },
+            {
+              caseEn: 'Sounding like speaking (2)',
+              caseZh: '聽起來像在說話（二）',
+              cold: { en: 'If we fail to reach', zh: '如果我們未能達到' },
+              warm: { en: 'If we don’t reach', zh: '如果我們沒達到' },
+              whyEn: 'Yours was correct. These just sound more like speaking.',
+              whyZh: '你原本的是對的。這些說法只是聽起來更像口語。',
+            },
+            {
+              caseEn: 'The penalty rule',
+              caseZh: '處罰的規則',
+              cold: { en: 'based on how many baskets we are short', zh: '依照我們差幾球' },
+              warm: { en: 'for every basket we are short', zh: '每差一球' },
+              whyEn: 'This makes the penalty rule very clear.',
+              whyZh: '這樣說，處罰的規則就非常清楚。',
+            },
+            {
+              caseEn: 'An injury',
+              caseZh: '受傷',
+              cold: { en: 'Although I don’t know why, I recently hurt my lower back', zh: '雖然我不知道為什麼，我最近傷到了下背' },
+              warm: { en: 'Recently, I hurt my lower back, but I don’t know how it happened.', zh: '最近我傷到了下背，但不知道是怎麼弄傷的。' },
+              whyEn: 'For an injury, “how it happened” fits better than “why”.',
+              whyZh: '談受傷，how it happened（怎麼發生的）比 why（為什麼）合適。',
+            },
+          ],
+        },
+
+        // ------------------------------------------------------------ C
+        {
+          t: 'part',
+          id: 's4-c',
+          n: 'C',
+          en: 'Phrases I want you to keep using',
+          zh: '希望你繼續用的片語',
+        },
+
+        {
+          t: 'lead',
+          en: 'Nineteen phrases from your talk, in four groups. Tap a card for the Chinese and an example sentence. Eight of them are about training, and those are the ones you will need when someone asks about your team.',
+          zh: '十九個出自你口說稿的片語，分成四組。點一下卡片，就會出現中文和例句。其中八個和訓練有關，別人問起你的球隊時，你最用得上的就是它們。',
+        },
+
+        {
+          t: 'phrases',
+          en: 'Exams',
+          zh: '考試',
+          items: [
+            {
+              en: 'have a day off',
+              zh: '放一天假',
+              eg: 'We had a day off for the school anniversary.',
+              egZh: '我們因為校慶放了一天假。',
+            },
+            {
+              en: 'be familiar with',
+              zh: '熟悉',
+              eg: 'I am not familiar with this chapter yet.',
+              egZh: '我對這一章還不熟。',
+            },
+            {
+              en: 'be good at + V-ing',
+              say: 'be good at',
+              zh: '擅長',
+              eg: 'She is good at drawing diagrams.',
+              egZh: '她很擅長畫圖。',
+            },
+            {
+              en: 'memorize properties',
+              zh: '背物質性質',
+              eg: 'I need to memorize the properties of metals.',
+              egZh: '我需要背金屬的性質。',
+            },
+            {
+              en: 'get a high score',
+              zh: '拿高分',
+              eg: 'I want to get a high score in math.',
+              egZh: '我想在數學拿高分。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'Hot pot',
+          zh: '火鍋',
+          items: [
+            {
+              en: 'go out to eat',
+              zh: '出去吃飯',
+              eg: 'We went out to eat after practice.',
+              egZh: '練習結束後，我們出去吃飯。',
+            },
+            {
+              en: 'a flavorful soup',
+              zh: '有味道的湯頭',
+              eg: 'Spicy hot pot has a flavorful soup.',
+              egZh: '麻辣鍋的湯頭很有味道。',
+            },
+            {
+              en: 'dipping sauce',
+              zh: '沾醬',
+              eg: 'I don’t need dipping sauce with milk hot pot.',
+              egZh: '吃牛奶鍋的時候，我不需要沾醬。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'Training',
+          zh: '訓練',
+          items: [
+            {
+              en: 'be about to begin',
+              zh: '即將開始',
+              eg: 'The league is about to begin.',
+              egZh: '聯賽即將開始。',
+            },
+            {
+              en: 'train hard',
+              zh: '努力訓練',
+              eg: 'Our coach makes us train hard.',
+              egZh: '教練要我們努力訓練。',
+            },
+            {
+              en: 'run laps',
+              zh: '跑圈',
+              eg: 'We ran five laps around the track.',
+              egZh: '我們繞著操場跑了五圈。',
+            },
+            {
+              en: 'make a layup',
+              zh: '上籃得分',
+              eg: 'He made an easy layup.',
+              egZh: '他輕鬆上籃得分。',
+            },
+            {
+              en: 'take a jump shot',
+              zh: '跳投',
+              eg: 'I took a jump shot from the corner.',
+              egZh: '我在底角跳投。',
+            },
+            {
+              en: 'reach a goal',
+              zh: '達成目標',
+              eg: 'We still haven’t reached our goal.',
+              egZh: '我們還沒有達成目標。',
+            },
+            {
+              en: 'fall short of',
+              zh: '未達到',
+              eg: 'We fell short of 50 baskets.',
+              egZh: '我們沒有達到五十球。',
+            },
+            {
+              en: 'play consistently',
+              zh: '打得穩定',
+              eg: 'We need to play more consistently.',
+              egZh: '我們需要打得更穩定。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'Your back, and the league',
+          zh: '你的背，和聯賽',
+          items: [
+            {
+              en: 'hurt my back',
+              zh: '背受傷',
+              eg: 'I hurt my back during practice.',
+              egZh: '我在練習的時候傷到了背。',
+            },
+            {
+              en: 'see a doctor',
+              zh: '看醫生',
+              eg: 'I saw a doctor on Wednesday.',
+              egZh: '我星期三去看了醫生。',
+            },
+            {
+              en: 'get a good result',
+              zh: '取得好成績',
+              eg: 'I hope we get a good result.',
+              egZh: '希望我們能拿到好成績。',
+            },
+          ],
+        },
+
+        {
+          t: 'match',
+          en: 'Put the halves together',
+          zh: '把兩半接起來',
+          hintEn: 'Tap a beginning on the left, then its ending on the right. A wrong pair shakes and lets go — try another.',
+          hintZh: '先點左邊的開頭，再點右邊對應的結尾。配錯會晃一下然後放開，再試別的就好。',
+          pairs: [
+            { a: 'go out to', b: 'eat' },
+            { a: 'a flavorful', b: 'soup' },
+            { a: 'memorize the', b: 'properties' },
+            { a: 'the league is about to', b: 'begin' },
+            { a: 'run five', b: 'laps' },
+            { a: 'make an easy', b: 'layup' },
+            { a: 'fall short', b: 'of our goal' },
+            { a: 'play more', b: 'consistently' },
+          ],
+        },
+
+        {
+          t: 'gap',
+          en: 'Choose the piece that fits',
+          zh: '選出放得進去的那一個',
+          hintEn: 'Eight sentences, one blank each. Every one comes from your talk, the cards above or my notes. The reason appears when you get it right.',
+          hintZh: '八個句子，每句一個空格，全部出自你的口說稿、上面的卡片或我的說明。答對之後，原因就會出現。',
+          items: [
+            {
+              text: 'I am pretty good ___ drawing diagrams.',
+              textZh: '我滿擅長畫圖的。',
+              options: ['in', 'at', 'with'],
+              answer: 1,
+              why: {
+                en: 'For a skill, it is always “good at”: good at math, good at shooting. A verb after “at” takes -ing.',
+                zh: '談技能，一定是 good at：good at math、good at shooting。at 後面的動詞要加 -ing。',
+              },
+            },
+            {
+              text: 'We went to eat hot pot ___ the evening.',
+              textZh: '我們晚上去吃火鍋。',
+              options: ['at', 'on', 'in'],
+              answer: 2,
+              why: {
+                en: 'In the morning, in the afternoon, in the evening. Only “night” is different: at night.',
+                zh: 'in the morning、in the afternoon、in the evening。只有 night 不一樣：at night。',
+              },
+            },
+            {
+              text: 'I could eat hot pot many times ___ week.',
+              textZh: '我一個星期可以吃很多次火鍋。',
+              options: ['a', 'in', 'for'],
+              answer: 0,
+              why: {
+                en: 'The pattern from my note: once a week, three times a week, many times a week.',
+                zh: '就是我說明裡的那個句型：once a week、three times a week、many times a week。',
+              },
+            },
+            {
+              text: 'Our basketball league is about ___.',
+              textZh: '我們的籃球聯賽即將開始。',
+              options: ['begin', 'beginning', 'to begin'],
+              answer: 2,
+              why: {
+                en: '“Be about to” + verb means it will happen very soon: the game is about to start, the bell is about to ring.',
+                zh: '「be about to + 動詞」表示「馬上就要發生」：the game is about to start、the bell is about to ring。',
+              },
+            },
+            {
+              text: 'One player ___ a layup, while the other two take jump shots.',
+              textZh: '一個人上籃，另外兩個人跳投。',
+              options: ['plays', 'makes', 'throws'],
+              answer: 1,
+              why: {
+                en: 'Basketball players say “make a layup”. You also make a shot, make a three-pointer and make a free throw.',
+                zh: '打籃球的人會說 make a layup。同樣地：make a shot、make a three-pointer、make a free throw。',
+              },
+            },
+            {
+              text: 'We have to do push-ups or burpees ___ every basket we are short.',
+              textZh: '每差一球，我們就要做伏地挺身或波比跳。',
+              options: ['for', 'by', 'with'],
+              answer: 0,
+              why: {
+                en: '“For every” gives the price of each one: one burpee for every basket, ten dollars for every ticket.',
+                zh: 'for every 說的是「每一個的代價」：one burpee for every basket、ten dollars for every ticket。',
+              },
+            },
+            {
+              text: 'We only made 43, so we fell ___ of 50 baskets.',
+              textZh: '我們只投進四十三球，所以沒有達到五十球。',
+              options: ['short', 'less', 'few'],
+              answer: 0,
+              why: {
+                en: '“Fall short of” a number or a goal means you did not reach it. The past form of “fall” is “fell”.',
+                zh: 'fall short of 後面接數字或目標，表示「沒有達到」。fall 的過去式是 fell。',
+              },
+            },
+            {
+              text: 'Recently, I hurt my lower back, but I don’t know ___ it happened.',
+              textZh: '最近我傷到了下背，但不知道是怎麼弄傷的。',
+              options: ['what', 'who', 'how'],
+              answer: 2,
+              why: {
+                en: 'For an injury, we ask how it happened: lifting something, falling, landing badly.',
+                zh: '談受傷，要問的是「怎麼」發生的（how）：搬東西、跌倒、落地沒站穩。',
+              },
+            },
+          ],
+        },
+
+        // ------------------------------------------------------------ D
+        {
+          t: 'part',
+          id: 's4-d',
+          n: 'D',
+          en: 'Let’s talk about these in class',
+          zh: '上課時一起聊聊這些',
+        },
+
+        {
+          t: 'discuss',
+          en: 'Five questions',
+          zh: '五個問題',
+          items: [
+            {
+              en: 'How did you feel about having a day off just before your exams?',
+              zh: '考試前剛好放一天假，你有什麼感覺？',
+              starters: [
+                { en: 'I felt…, because…', zh: '我覺得……，因為……' },
+                { en: 'It gave me time to…', zh: '這讓我有時間……' },
+                { en: 'To be honest, I would rather…', zh: '老實說，我寧願……' },
+              ],
+            },
+            {
+              en: 'Why do you think chemistry has become easier for you than other subjects?',
+              zh: '你覺得為什麼化學對你來說變得比其他科目簡單？',
+              starters: [
+                { en: 'I think it is because…', zh: '我想是因為……' },
+                { en: 'I am good at…, so…', zh: '我擅長……，所以……' },
+                { en: 'Compared with…, chemistry is…', zh: '和……比起來，化學……' },
+              ],
+            },
+            {
+              en: 'When your team doesn’t reach 50 baskets, what usually goes wrong?',
+              zh: '你們隊沒有達到五十球的時候，通常是哪裡出了問題？',
+              starters: [
+                { en: 'Usually, we miss too many…', zh: '通常是我們太多……沒進。' },
+                { en: 'When we get tired, we…', zh: '累了之後，我們會……' },
+                { en: 'We fall short because…', zh: '我們沒達標，是因為……' },
+              ],
+            },
+            {
+              en: 'Do you think penalties like burpees help a team improve? Why or why not?',
+              zh: '你覺得像波比跳這樣的處罰，能幫助球隊進步嗎？為什麼？',
+              starters: [
+                { en: 'I think they do, because…', zh: '我覺得有幫助，因為……' },
+                { en: 'I don’t think so. When we are exhausted, we…', zh: '我不這麼認為。累到不行的時候，我們……' },
+                { en: 'A better way would be to…', zh: '比較好的做法是……' },
+              ],
+            },
+            {
+              en: 'How will you take care of your back and still get ready for the league?',
+              zh: '你打算怎麼照顧自己的背，同時又為聯賽做好準備？',
+              starters: [
+                { en: 'First, I will…', zh: '首先，我會……' },
+                { en: 'During practice, I will try not to…', zh: '練習的時候，我會盡量不要……' },
+                { en: 'If it still hurts, I will…', zh: '如果還是會痛，我會……' },
+              ],
+            },
+          ],
+        },
+
+        // ------------------------------------------------------------ E
+        {
+          t: 'part',
+          id: 's4-e',
+          n: 'E',
+          en: 'One thing to work on next time',
+          zh: '下次要加強的一件事',
+        },
+
+        {
+          t: 'note',
+          en: 'Bridge sentences',
+          zh: '銜接句',
+          bodyEn: 'Hank, your talk had three different topics, and sometimes the jump from one to the next felt sudden. Try starting each new part with a short “bridge” sentence. Pattern: After [topic A], [topic B] … or Besides [topic A], [topic B] …',
+          bodyZh: 'Hank，你的口說稿有三個不同的主題，有時候從一個跳到下一個會顯得突然。試著在每個新段落的開頭，加一句簡短的「銜接句」。句型：After［主題 A］,［主題 B］……，或是 Besides［主題 A］,［主題 B］……',
+        },
+
+        {
+          t: 'steps',
+          en: 'The pattern, twice',
+          zh: '這個句型的兩個例子',
+          hintEn: 'You already did this well with “Besides the exams next week…”. Now try it in every paragraph!',
+          hintZh: '你用「Besides the exams next week…」的時候已經做得很好了。現在試著在每一段都這樣做！',
+          items: [
+            {
+              titleEn: 'After [topic A], [topic B]',
+              titleZh: 'After［主題 A］,［主題 B］',
+              en: 'After a morning of studying, I needed a break, so in the afternoon I played basketball with my classmates.',
+              zh: '讀了一個早上的書，我需要休息一下，所以下午我和同學去打籃球。',
+            },
+            {
+              titleEn: 'Besides [topic A], [topic B]',
+              titleZh: 'Besides［主題 A］,［主題 B］',
+              en: 'Besides the exams next week, our basketball league is also about to begin.',
+              zh: '除了下星期的考試，我們的籃球聯賽也即將開始。',
+            },
+          ],
+        },
+
+        {
+          t: 'gap',
+          en: 'Build the bridge',
+          zh: '把橋搭起來',
+          hintEn: 'Four bridge sentences. The first two are the ones above. The last two are about other people, so you can see the pattern working on a different week.',
+          hintZh: '四個銜接句。前兩句就是上面那兩句；後兩句講的是別人，讓你看看這個句型換一個星期也一樣能用。',
+          items: [
+            {
+              text: '___ a morning of studying, I needed a break, so in the afternoon I played basketball with my classmates.',
+              textZh: '讀了一個早上的書，我需要休息一下，所以下午我和同學去打籃球。',
+              options: ['Besides', 'After', 'Although'],
+              answer: 1,
+              why: {
+                en: '“After” closes topic A and moves forward in time. The studying is finished, and the basketball comes next.',
+                zh: 'After 把主題 A 收起來，然後在時間上往前走：書讀完了，接下來是打球。',
+              },
+            },
+            {
+              text: '___ the exams next week, our basketball league is also about to begin.',
+              textZh: '除了下星期的考試，我們的籃球聯賽也即將開始。',
+              options: ['After', 'Although', 'Besides'],
+              answer: 2,
+              why: {
+                en: '“Besides” puts a second thing on top of the first. The exams are still coming, and now there is the league too. This is the bridge you built yourself.',
+                zh: 'Besides 是在第一件事之上，再加第二件事：考試還是要考，現在又多了聯賽。這是你自己搭起來的那座橋。',
+              },
+            },
+            {
+              text: '___ three hours of practice, the whole team was starving, so everyone went out to eat.',
+              textZh: '練了三個小時之後，全隊都餓壞了，所以大家一起出去吃飯。',
+              options: ['After', 'Besides', 'Although'],
+              answer: 0,
+              why: {
+                en: 'First the practice, then the meal. When topic B happens later than topic A, the bridge is “After”.',
+                zh: '先練球，再吃飯。主題 B 發生在主題 A 之後的時候，銜接句就用 After。',
+              },
+            },
+            {
+              text: '___ being our point guard, she is also the team captain.',
+              textZh: '除了是我們的控球後衛，她也是隊長。',
+              options: ['After', 'Besides', 'Although'],
+              answer: 1,
+              why: {
+                en: 'Two things are true at the same time, so the bridge is “Besides”. After “besides”, a verb takes -ing: besides being, besides studying.',
+                zh: '兩件事同時成立，所以銜接句用 Besides。besides 後面的動詞要加 -ing：besides being、besides studying。',
+              },
+            },
+          ],
+        },
+
+        {
+          t: 'task',
+          en: 'Say it again, with bridges',
+          zh: '加上銜接句，再說一次',
+          instructionEn: 'Choose one topic and talk for about one minute, or write six to eight sentences. One rule: begin each new part with a bridge sentence, “After…” or “Besides…”. Use at least three phrases from the tick-list.',
+          instructionZh: '選一個題目，開口說大約一分鐘，或是寫六到八句話。只有一條規則：每個新段落都用銜接句開頭，After… 或 Besides…。至少用上「目標片語」裡的三個。',
+          prompts: [
+            {
+              en: 'Your busy week again: exams, hot pot and basketball, with a bridge at the start of each part.',
+              zh: '再講一次你忙碌的這一週：考試、火鍋和籃球，每一段的開頭都加上銜接句。',
+            },
+            {
+              en: 'Three things you did last weekend.',
+              zh: '上個週末你做的三件事。',
+            },
+            {
+              en: 'A school day in three parts: the morning, lunch break, and practice after school.',
+              zh: '把一個上學日分成三段：早上、午休，和放學後的練習。',
+            },
+            {
+              en: 'This week’s talk, if you already know what it will be about.',
+              zh: '這個星期的口說題目——如果你已經知道要講什麼的話。',
+            },
+          ],
+          checklist: [
+            { en: 'have a day off', zh: '放一天假' },
+            { en: 'be good at', zh: '擅長' },
+            { en: 'be about to begin', zh: '即將開始' },
+            { en: 'train hard', zh: '努力訓練' },
+            { en: 'make a layup', zh: '上籃得分' },
+            { en: 'reach a goal', zh: '達成目標' },
+            { en: 'fall short of', zh: '未達到' },
+            { en: 'play consistently', zh: '打得穩定' },
+          ],
+          frames: [
+            {
+              en: 'After a morning of…, I…',
+              zh: '……了一個早上之後，我……',
+            },
+            {
+              en: 'Besides…, … is also about to begin.',
+              zh: '除了……，……也即將開始。',
+            },
+            {
+              en: 'After…, we went out to eat.',
+              zh: '……之後，我們出去吃飯。',
+            },
+            {
+              en: 'Even so, I think…',
+              zh: '即使如此，我認為……',
+            },
+          ],
+        },
+
+        {
+          t: 'quote',
+          en: 'Take care of your back, and good luck with both your exams and the league!',
+          zh: '好好照顧你的背，也祝你考試和聯賽都順利！',
+          by: 'Lewis 路老師 💪',
         },
       ],
     },

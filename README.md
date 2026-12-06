@@ -5819,6 +5819,53 @@ of the way round — forty-three baskets out of fifty), four pictograms (`book`,
 `pot`, `timer`, `plus`), and a timeline of exactly five stops now takes one row
 of five instead of stranding the fifth (`--stops`).
 
+### Session 4 — a busy week, as a talk
+
+6 December 2026. **The same piece as session 3, from a second source.** A week
+after session 3 went up, Lewis sent his own feedback sheet on it — *Weekly Talk
+Feedback: A Busy Week: Exams, Hot Pot and Basketball*. Asked whether it should
+replace session 3 or sit beside it, he chose beside. So the notebook now
+revises one week twice: session 3 as a written journal (the page's revision),
+session 4 as a talk (his). It runs A–E, the sheet's own five sections.
+
+**In session 4 the sheet is the session.** His revised talk, his *What I
+Changed and Why* table, his nineteen phrases with their Chinese and example
+sentences, his five questions, his *One Thing to Work On* and his sign-off are
+on the page in his words. The page adds what session 1 added to his first
+sheet: the Chinese, sentence starters, and practice — a matching set, two
+gap-fills and a speaking task.
+
+**The two revisions disagree, and the page says so once.** Session 3 marks
+*This Tuesday* as a mistake; his talk keeps it. Session 3 cuts `I think` and
+`also` to one each; his talk keeps several. A `note` under session 4's opening
+gives the reason a student can use — one was revised for a reader, the other
+for a listener in the same week — and neither session should be edited to
+match the other.
+
+**Session 4 does not repeat session 3.** No timeline, no story quiz, no
+`have been + -ing` note and no drill tiles: a `link` block to `#s3` stands in
+for them, and its matching set and gap-fill use different items from session
+3's.
+
+**No `fix`.** The table is *You wrote / Try this* and says "Yours was
+understandable" and "Yours was correct" along the way, so every row is a
+`contrast` card under his column heads. One row holds two changes (*within
+three minutes / If we fail to reach*); it became two cards with the same note,
+because a speaker button cannot read a slash — fifteen cards from fourteen
+rows.
+
+His focus is **bridge sentences** — *After [topic A], [topic B]* and *Besides
+[topic A], [topic B]* — and that is Part E: his note, the pattern as two step
+tiles (his example, and the *Besides* sentence Hank had already written), a
+four-item gap-fill, and a task whose one rule is to open each part with a
+bridge.
+
+New for this session: a phrase card can carry **`say`**, what the 🔊 reads when
+the card's English is a pattern rather than a phrase (*be good at + V-ing* is
+read "be good at"; the 記住了 mark is still stored against `en`), and the
+`bridge` art — two banks and an orange span — which on a phone is tucked into
+the corner so the near bank cannot land on a numeral.
+
 ## Winkle's pages — adult, one-to-one, a hub
 
 `public/winkle/` — **Winkle's Learning Notes · Winkle 的學習筆記** — is a small hub for one

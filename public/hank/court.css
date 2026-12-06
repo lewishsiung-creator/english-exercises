@@ -1271,4 +1271,7 @@ button.legend-n:hover { transform: scale(1.12); }
    quieter, where it cannot run behind a numeral. */
 @media (max-width: 899px) {
   .poster-clock .poster-art { right: -112px; top: -96px; width: 230px; opacity: .7; }
+  /* The bridge too: its near bank is an orange dot, and left where the art
+     sits by default it lands on the third numeral. */
+  .poster-bridge .poster-art { right: -150px; top: -130px; width: 230px; opacity: .7; }
 }
