@@ -391,7 +391,8 @@ document.querySelectorAll('.copy').forEach(function (b) {
       if (!t || seen[e[0]] || !(a >= 0 && a < 1440) || !(n >= 15 && n <= 300)) return;
       seen[e[0]] = 1;
       out.push({ y: t[0], m: t[1], d: t[2], iso: e[0], a: Math.round(a), n: Math.round(n),
-                 mark: str(e[3]).slice(0, 16), off: e[4] ? (typeof e[4] === 'string' ? str(e[4]).slice(0, 16) : '') : null });
+                 mark: str(e[3]).slice(0, 60), off: e[4] ? (typeof e[4] === 'string' ? str(e[4]).slice(0, 60) : '') : null });
+      // 60, not 16: 「Lewis’ family trip」 was cut to 「Lewis’ family tr」 (2026-12-07)
     });
     return out.sort(function (x, y) { return x.iso < y.iso ? -1 : 1; }).slice(0, 120);
   }

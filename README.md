@@ -7630,6 +7630,10 @@ a form where Lewis types a student's name and class time and gets that page.
   the chips then says which finished months are left out, and counts
   「其中 4 堂已上完」. Links already sent don't change.
   On the student's page those months fold under 「已上完的月份」 as before.
+  A 停課 reason or class mark shows up to 60 characters on the student's
+  page (16 until 2026-12-07, which cut 「Lewis’ family trip」 to
+  「Lewis’ family tr」); the link always carried the whole text, so links
+  already sent show it in full too.
 - **已完成時數** (optional, key `h`; called 上課時數 until 2026-11-21, when
   Lewis made it the finished course's hours and it moved into the dates box)
   shows under 上課安排 as 「20 小時」 when it is a plain number, as typed
