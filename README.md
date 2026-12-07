@@ -7622,6 +7622,13 @@ a form where Lewis types a student's name and class time and gets that page.
   navy, copper or gold; 停課 is the dashed amber; classes already over fade
   with 「✓ 已上完」 and the next one is ringed in gold with 「下一堂」. Every
   entry is checked before it is drawn, and drawn as text.
+  Finished classes (2026-12-07, Lewis wanted the classes already done on the
+  page too): months before the ones 上課時間表 is showing, which it still
+  remembers (two months back), now come in as well, but as unticked month
+  chips labelled 「11 月・4 堂・已上完」, so an old link and the default
+  stay as they were. One tap puts them in; the summary under the chips says
+  which finished months are still left out, and counts 「其中 4 堂已上完」.
+  On the student's page those months fold under 「已上完的月份」 as before.
 - **已完成時數** (optional, key `h`; called 上課時數 until 2026-11-21, when
   Lewis made it the finished course's hours and it moved into the dates box)
   shows under 上課安排 as 「20 小時」 when it is a plain number, as typed
