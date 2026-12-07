@@ -153,9 +153,15 @@
    Because the whole original is in hand, this session can do what session 1
    could not, and the line between its two blocks is the rule to keep:
 
-   - `fix` holds ONLY what is wrong, verbatim and whole: "This Friday" for a
-     Friday that is over, "played some activities", a sentence with no verb,
-     and "the food ... too delicious". Four, because there were four.
+   - `fix` holds ONLY what is wrong, verbatim and whole: "played some
+     activities", a sentence with no verb, and "the food ... too delicious".
+     Three. There were four until 7 December 2026: "This Friday" for a Friday
+     that was over had a ✕ too. Lewis's own sheet (session 4) keeps "This
+     Tuesday", and he had the Friday card taken out of `fix`. It is now the
+     first `contrast` card — the revision still says "Last Friday", so the
+     change keeps its reason — and its note says "This Friday" is fine when
+     said in the same week. Do not put a ✕ on "This + a day that is over"
+     again in a new session.
    - `contrast` holds what was already correct and is now better: clearer,
      shorter, or a more exact word. Full sentences on both sides this time.
 
@@ -217,8 +223,11 @@
 
    - what he carried over and got right: "the other two" (session 1's "the
      other"), four correct "have been + -ing", no repeated "delicious";
-   - what came back: "This Tuesday" is session 2's "This Friday" again, and
-     the `fix` says so rather than explaining it as if for the first time.
+   - what came back: nothing is named any more. Session 3's `fix` on "This
+     Tuesday" used to say "the same repair as This Friday"; that pointer went
+     when session 2's card left `fix` (see above). The Tuesday card itself is
+     still a `fix`, because session 4's opening note is written around it and
+     Lewis was asked about session 2 only. Ask before touching it.
 
    The writing focus counts words, as session 2's did ("However" four times,
    then three here). This time it is "I think" (five) and "also" (six); the
@@ -1137,7 +1146,7 @@ const NOTEBOOK = {
       art: 'target',
 
       focus: [
-        { en: 'Four sentences, fixed', zh: '四個句子，修過一遍', to: 's2-fix' },
+        { en: 'Three sentences, fixed', zh: '三個句子，修過一遍', to: 's2-fix' },
         { en: 'too / so', zh: 'too 與 so', to: 's2-too' },
         { en: 'The revised essay', zh: '修改後的文章', to: 's2-b' },
         { en: 'Good → better', zh: '從不錯到更好', to: 's2-c' },
@@ -1150,8 +1159,8 @@ const NOTEBOOK = {
       blocks: [
         {
           t: 'lead',
-          en: 'You wrote about your class field trip to the Hunter School in Wulai: singing on the bus, Atayal words and dances, bamboo rice, archery, wild boar, traps, and a show at the end. This page keeps that essay — four sentences that needed a repair, the revised version, the phrases worth keeping, and one habit to work on.',
-          zh: '你寫了班上去烏來獵人學校校外教學的經過：在車上唱歌、學泰雅語和舞蹈、做竹筒飯、射箭、烤山豬肉、看陷阱，最後還有表演。這一頁把那篇文章留下來——四個需要修正的句子、修改後的版本、值得記下來的片語，以及一個可以改進的習慣。',
+          en: 'You wrote about your class field trip to the Hunter School in Wulai: singing on the bus, Atayal words and dances, bamboo rice, archery, wild boar, traps, and a show at the end. This page keeps that essay — three sentences that needed a repair, the revised version, the phrases worth keeping, and one habit to work on.',
+          zh: '你寫了班上去烏來獵人學校校外教學的經過：在車上唱歌、學泰雅語和舞蹈、做竹筒飯、射箭、烤山豬肉、看陷阱，最後還有表演。這一頁把那篇文章留下來——三個需要修正的句子、修改後的版本、值得記下來的片語，以及一個可以改進的習慣。',
         },
 
         {
@@ -1165,8 +1174,8 @@ const NOTEBOOK = {
           t: 'part',
           id: 's2-a',
           n: 'A',
-          en: 'Four sentences, fixed',
-          zh: '四個句子，修過一遍',
+          en: 'Three sentences, fixed',
+          zh: '三個句子，修過一遍',
         },
 
         {
@@ -1174,15 +1183,9 @@ const NOTEBOOK = {
           id: 's2-fix',
           en: 'Your own sentences, repaired',
           zh: '你自己的句子，修過一遍',
-          hintEn: 'These four sentences are exactly as you wrote them. Each one has something that needs a repair. Try to find it yourself first, then tap the sentence to check.',
-          hintZh: '這四個句子和你寫的一模一樣，每一句都有一個需要修正的地方。先自己找找看，再點一下句子對答案。',
+          hintEn: 'These three sentences are exactly as you wrote them. Each one has something that needs a repair. Try to find it yourself first, then tap the sentence to check.',
+          hintZh: '這三個句子和你寫的一模一樣，每一句都有一個需要修正的地方。先自己找找看，再點一下句子對答案。',
           items: [
-            {
-              wrong: 'This Friday, our class went on a school field trip to the Hunter School in Wulai.',
-              right: 'Last Friday, our class went on a field trip to the Hunter School in Wulai.',
-              whyEn: '“This Friday” usually means the Friday that is coming. The trip is finished, so the reader needs “Last Friday”, or simply “On Friday”. “School” can go too: a class trip is already a school trip.',
-              whyZh: 'This Friday 通常指「即將到來的這個星期五」。這趟校外教學已經結束了，所以讀者需要的是 Last Friday，或直接說 On Friday。school 也可以拿掉：班上的校外教學本來就是學校的活動。',
-            },
             {
               wrong: 'They also played some activities with us and taught us traditional dances.',
               right: 'They also played some games with us and taught us traditional dances.',
@@ -1226,8 +1229,8 @@ const NOTEBOOK = {
           t: 'note',
           en: 'What changed, and what did not',
           zh: '改了什麼，沒改什麼',
-          bodyEn: 'The ideas, the order and the voice are still yours. Nothing was added that you did not write about. Three things changed: the four repairs from Part A, a few words that are more exact, and fewer repeated words. Read it once for the story. Then read it again and count how many times you can find “However”.',
-          bodyZh: '想法、順序和語氣都還是你的，沒有加進任何你沒寫到的事。改的有三件事：A 部分的四個修正、幾個更精確的用字，以及減少重複的字。先讀一遍，看故事；再讀一遍，數數看 However 出現了幾次。',
+          bodyEn: 'The ideas, the order and the voice are still yours. Nothing was added that you did not write about. Three things changed: the three repairs from Part A, a few words that are more exact, and fewer repeated words. Read it once for the story. Then read it again and count how many times you can find “However”.',
+          bodyZh: '想法、順序和語氣都還是你的，沒有加進任何你沒寫到的事。改的有三件事：A 部分的三個修正、幾個更精確的用字，以及減少重複的字。先讀一遍，看故事；再讀一遍，數數看 However 出現了幾次。',
         },
 
         {
@@ -1389,8 +1392,8 @@ const NOTEBOOK = {
 
         {
           t: 'lead',
-          en: 'These seven sentences were not wrong. A reader understands every one of them. The revised version is clearer, shorter, or uses a more exact word, so read the reason under each pair.',
-          zh: '這七個句子本來並沒有錯，讀者每一句都看得懂。修改後的版本只是更清楚、更簡短，或用了更精確的字，所以請讀每一組下面的原因。',
+          en: 'These eight sentences were not wrong. A reader understands every one of them. The revised version is clearer, shorter, or uses a more exact word, so read the reason under each pair.',
+          zh: '這八個句子本來並沒有錯，讀者每一句都看得懂。修改後的版本只是更清楚、更簡短，或用了更精確的字，所以請讀每一組下面的原因。',
         },
 
         {
@@ -1404,6 +1407,14 @@ const NOTEBOOK = {
           warmEn: 'Revised',
           warmZh: '修改後',
           items: [
+            {
+              caseEn: 'Which Friday',
+              caseZh: '哪一個星期五',
+              cold: { en: 'This Friday, our class went on a school field trip to the Hunter School in Wulai.', zh: '這個星期五，我們班去烏來的獵人學校參加學校的校外教學。' },
+              warm: { en: 'Last Friday, our class went on a field trip to the Hunter School in Wulai.', zh: '上個星期五，我們班去烏來的獵人學校校外教學。' },
+              whyEn: 'Said in the same week, “This Friday” is fine, and “went” already tells a listener the trip is over. On paper, “Last Friday” leaves no doubt about which Friday you mean. “School” can go too: a class trip is already a school trip.',
+              whyZh: '在同一個星期裡開口說，This Friday 沒有問題，而且 went 已經讓聽的人知道這趟行程結束了。寫在紙上時，Last Friday 讓讀者不必猜是哪一個星期五。school 也可以拿掉：班上的校外教學本來就是學校的活動。',
+            },
             {
               caseEn: 'Tired before the day began',
               caseZh: '還沒開始就累了',
@@ -1632,13 +1643,13 @@ const NOTEBOOK = {
           hintZh: '八個句子，每句一個空格。答對之後，原因就會出現。',
           items: [
             {
-              text: '___ Friday, our class went on a field trip to Wulai.',
+              text: 'Last Friday, our class went ___ a field trip to Wulai.',
               textZh: '上個星期五，我們班去烏來校外教學。',
-              options: ['This', 'Last', 'Next'],
+              options: ['to', 'on', 'for'],
               answer: 1,
               why: {
-                en: 'The verb is “went”, so the trip is over. A Friday that is over is “last Friday”.',
-                zh: '動詞是 went，表示這趟行程已經結束。已經過去的星期五是 last Friday。',
+                en: 'You go on a trip: go on a field trip, go on a hike, go on vacation. “Go to” is for the place: go to Wulai.',
+                zh: '「去旅行」用 go on：go on a field trip、go on a hike、go on vacation。go to 後面接的是地點：go to Wulai。',
               },
             },
             {
@@ -2235,8 +2246,8 @@ const NOTEBOOK = {
 
         {
           t: 'summary',
-          en: 'This is your strongest piece so far, and three things show it. First, the drill. You explain it with numbers — three players, fifty baskets, three minutes, a best of forty-three — so a reader who has never seen it could run it. Second, only two sentences needed a repair. Last time there were four. Third, you used what we practiced: “One player does a layup, while the other two take jump shots” gets “the other” exactly right, and you described the hot pot without using “delicious” once.',
-          zh: '這是你目前寫得最好的一篇，有三件事可以證明。第一，那個訓練項目。你用數字把它說清楚了——三個人、五十球、三分鐘、最佳紀錄四十三球——所以沒看過的讀者也能照著做。第二，只有兩個句子需要修正，上次是四個。第三，你把練過的東西用上了：「One player does a layup, while the other two take jump shots」裡的 the other 用得完全正確，而且你描述火鍋時，一次都沒有用 delicious。',
+          en: 'This is your strongest piece so far, and three things show it. First, the drill. You explain it with numbers — three players, fifty baskets, three minutes, a best of forty-three — so a reader who has never seen it could run it. Second, only two sentences needed a repair. Last time there were three. Third, you used what we practiced: “One player does a layup, while the other two take jump shots” gets “the other” exactly right, and you described the hot pot without using “delicious” once.',
+          zh: '這是你目前寫得最好的一篇，有三件事可以證明。第一，那個訓練項目。你用數字把它說清楚了——三個人、五十球、三分鐘、最佳紀錄四十三球——所以沒看過的讀者也能照著做。第二，只有兩個句子需要修正，上次是三個。第三，你把練過的東西用上了：「One player does a layup, while the other two take jump shots」裡的 the other 用得完全正確，而且你描述火鍋時，一次都沒有用 delicious。',
         },
 
         {
@@ -2262,14 +2273,14 @@ const NOTEBOOK = {
           id: 's3-fix',
           en: 'Your own sentences, repaired',
           zh: '你自己的句子，修過一遍',
-          hintEn: 'These two sentences are exactly as you wrote them. One of them has a mistake you have made before. Try to find it yourself first, then tap the sentence to check.',
-          hintZh: '這兩個句子和你寫的一模一樣，其中一句的錯誤你以前犯過。先自己找找看，再點一下句子對答案。',
+          hintEn: 'These two sentences are exactly as you wrote them. Each one has something that needs a repair. Try to find it yourself first, then tap the sentence to check.',
+          hintZh: '這兩個句子和你寫的一模一樣，每一句都有一個需要修正的地方。先自己找找看，再點一下句子對答案。',
           items: [
             {
               wrong: 'This Tuesday, our school had a day off because we will have our school anniversary celebration later.',
               right: 'On Tuesday, our school had a day off because we will have our school anniversary celebration later.',
-              whyEn: 'The same repair as “This Friday” in your last essay. With a day that is already over, write “On Tuesday” or “Last Tuesday”. “This Tuesday” makes a reader look ahead, and then “had” pulls them back.',
-              whyZh: '和你上一篇的 This Friday 是同一個修正。已經過去的那一天，要寫 On Tuesday 或 Last Tuesday。This Tuesday 會讓讀者往未來看，接著 had 又把他們拉回過去。',
+              whyEn: 'With a day that is already over, write “On Tuesday” or “Last Tuesday”. “This Tuesday” makes a reader look ahead, and then “had” pulls them back.',
+              whyZh: '已經過去的那一天，要寫 On Tuesday 或 Last Tuesday。This Tuesday 會讓讀者往未來看，接著 had 又把他們拉回過去。',
             },
             {
               wrong: 'Although I don’t know why, I recently hurt my lower back, and it hurts a lot whenever I lean forward during lunch break.',

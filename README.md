@@ -5760,10 +5760,14 @@ Lewis's own, and this one is not.
 It runs A–F, and it opens with the notebook's **first `fix` block**. With the
 whole original in hand the line between the two blocks can be drawn properly:
 
-- **`fix` holds only what is wrong**, verbatim and whole — *This Friday* for a
-  Friday that is over, *played some activities*, a sentence with no verb, and
-  *the food … too delicious*. Four items, because there were four.
-- **`contrast` holds what was correct and is now better** — seven full
+- **`fix` holds only what is wrong**, verbatim and whole — *played some
+  activities*, a sentence with no verb, and *the food … too delicious*. Three
+  items. There were four until 7 December 2026: *This Friday*, for a Friday
+  that was over, had a ✕ as well. Lewis's own sheet in session 4 keeps *This
+  Tuesday*, and he had the Friday card taken out of `fix`. It is now the first
+  `contrast` card, whose note says the phrase is fine when said in the same
+  week. A new session should not mark *This* + a day that is over as wrong.
+- **`contrast` holds what was correct and is now better** — eight full
   sentences, *You wrote* against *Revised*, each with the reason.
 
 A `note` takes the one mistake worth a paragraph: 太好吃了 is praise, *too
@@ -5794,9 +5798,10 @@ session uses it on purpose, in both directions:
   (session 1's *the other*), four correct `have been + -ing` — which get a note
   of their own, since the tense was never taught here and he used it anyway —
   and a paragraph about hot pot with no *delicious* in it.
-- **What came back** is named as coming back: *This Tuesday* is session 2's
-  *This Friday*, and the `fix` says "the same repair as" rather than explaining
-  it as if for the first time.
+- **What came back** is no longer named. The `fix` on *This Tuesday* used to
+  say "the same repair as *This Friday*"; that pointer went when session 2's
+  card left `fix`. The Tuesday card is still a `fix` here, because session 4's
+  opening note is written around it.
 
 Only **two** sentences needed a repair, against four last time, and the page
 tells him so. Nine more are in `contrast`.
