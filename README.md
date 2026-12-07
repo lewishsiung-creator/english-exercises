@@ -7624,10 +7624,11 @@ a form where Lewis types a student's name and class time and gets that page.
   entry is checked before it is drawn, and drawn as text.
   Finished classes (2026-12-07, Lewis wanted the classes already done on the
   page too): months before the ones 上課時間表 is showing, which it still
-  remembers (two months back), now come in as well, but as unticked month
-  chips labelled 「11 月・4 堂・已上完」, so an old link and the default
-  stay as they were. One tap puts them in; the summary under the chips says
-  which finished months are still left out, and counts 「其中 4 堂已上完」.
+  remembers (two months back), now come in as well, ticked like the rest
+  (first unticked; the same day he asked for them ticked), with month chips
+  labelled 「11 月・4 堂・已上完」. A tap leaves one out; the summary under
+  the chips then says which finished months are left out, and counts
+  「其中 4 堂已上完」. Links already sent don't change.
   On the student's page those months fold under 「已上完的月份」 as before.
 - **已完成時數** (optional, key `h`; called 上課時數 until 2026-11-21, when
   Lewis made it the finished course's hours and it moved into the dates box)

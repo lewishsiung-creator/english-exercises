@@ -1061,8 +1061,9 @@ details .btns { margin-top: 8px; }
     // the months 上課時間表 is showing (`view` + `span`, 2026-12-02 UX pass),
     // never before this month; an older save: this month on.
     // Months before that, which 上課時間表 still remembers (two months
-    // back), come too but start unticked (scEarly), so the classes already
-    // finished can go on the student page with one tap (2026-12-07)
+    // back), come too, ticked like the rest (his choice, 2026-12-07), so
+    // the classes already finished show on the student page; a tap on the
+    // month chip leaves one out
     var t = new Date(), from = t.getFullYear() * 12 + t.getMonth(), to = Infinity, out = [];
     var v = /^(\d{4})-(\d{2})$/.exec(o.view || '');
     if (v) { var a = +v[1] * 12 + (+v[2] - 1); to = a + Math.max(1, Math.min(4, +o.span || 1)) - 1; from = Math.max(from, a); }
@@ -1133,7 +1134,6 @@ details .btns { margin-top: 8px; }
       return;
     }
     sched = got; scOut = {};
-    Object.keys(scEarly).forEach(function (m) { scOut[m] = true; });
     // fill what is still empty: the first class, and the weekly time when
     // every class shares one
     var cls = got.filter(function (e) { return !e[4]; }), today = iso(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate());
