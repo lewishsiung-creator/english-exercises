@@ -214,8 +214,8 @@
    ------------------------------------------------
    Session 3 is the same kind of source as session 2 — Hank's own journal,
    unrevised, pasted into chat — and is built the same way: `fix` for what is
-   wrong (two sentences this time), `contrast` for what was correct and is now
-   better (nine), a revision that adds no facts.
+   wrong (one sentence), `contrast` for what was correct and is now better
+   (ten), a revision that adds no facts.
 
    What is new is that there is now a RECORD to write against, and the session
    uses it on purpose. Anything in a new essay that an earlier session already
@@ -223,11 +223,10 @@
 
    - what he carried over and got right: "the other two" (session 1's "the
      other"), four correct "have been + -ing", no repeated "delicious";
-   - what came back: nothing is named any more. Session 3's `fix` on "This
-     Tuesday" used to say "the same repair as This Friday"; that pointer went
-     when session 2's card left `fix` (see above). The Tuesday card itself is
-     still a `fix`, because session 4's opening note is written around it and
-     Lewis was asked about session 2 only. Ask before touching it.
+   - what came back: nothing is named any more. "This Tuesday" was a `fix`
+     here, pointing back at session 2's "This Friday". On 7 December 2026
+     Lewis had both taken out of `fix` (see above); each is now the first
+     `contrast` card of its session, with the same note.
 
    The writing focus counts words, as session 2's did ("However" four times,
    then three here). This time it is "I think" (five) and "also" (six); the
@@ -258,8 +257,9 @@
    What follows from there being two:
 
    - The two revisions DISAGREE, and the page says so once, in the note under
-     session 4's opening: session 3 marks "This Tuesday" as a mistake for a
-     reader; his talk keeps it for a listener in the same week. Do not "fix"
+     session 4's opening: session 3 changes "This Tuesday" to "On Tuesday" for a
+     reader (a `contrast` card, not a ✕); his talk keeps it for a listener in
+     the same week. Do not "fix"
      either session to match the other.
    - Session 4 does not repeat what session 3 already has: no timeline, no
      story quiz, no "have been + -ing" note, no drill tiles. A `link` to #s3
@@ -2229,7 +2229,7 @@ const NOTEBOOK = {
 
       focus: [
         { en: 'have been + -ing', zh: 'have been + V-ing', to: 's3-been' },
-        { en: 'Two sentences, fixed', zh: '兩個句子，修過一遍', to: 's3-fix' },
+        { en: 'One sentence, fixed', zh: '一個句子，修過一遍', to: 's3-fix' },
         { en: 'The revised journal', zh: '修改後的日誌', to: 's3-b' },
         { en: 'Good → better', zh: '從不錯到更好', to: 's3-c' },
         { en: '16 collocations', zh: '16 個搭配詞', to: 's3-d' },
@@ -2240,14 +2240,14 @@ const NOTEBOOK = {
       blocks: [
         {
           t: 'lead',
-          en: 'You wrote about a day off and the week around it: studying chemistry in the morning, basketball and hot pot later, and a coach who has been training the team hard before the league. This page keeps that journal — two sentences that needed a repair, the revised version, the phrases worth keeping, and two small words you lean on.',
-          zh: '你寫了放假的那一天，和它前後的這個星期：早上讀化學、後來打球和吃火鍋，還有教練在聯賽前把球隊操得很兇。這一頁把那篇日誌留下來——兩個需要修正的句子、修改後的版本、值得記下來的片語，以及兩個你太常依賴的小字。',
+          en: 'You wrote about a day off and the week around it: studying chemistry in the morning, basketball and hot pot later, and a coach who has been training the team hard before the league. This page keeps that journal — one sentence that needed a repair, the revised version, the phrases worth keeping, and two small words you lean on.',
+          zh: '你寫了放假的那一天，和它前後的這個星期：早上讀化學、後來打球和吃火鍋，還有教練在聯賽前把球隊操得很兇。這一頁把那篇日誌留下來——一個需要修正的句子、修改後的版本、值得記下來的片語，以及兩個你太常依賴的小字。',
         },
 
         {
           t: 'summary',
-          en: 'This is your strongest piece so far, and three things show it. First, the drill. You explain it with numbers — three players, fifty baskets, three minutes, a best of forty-three — so a reader who has never seen it could run it. Second, only two sentences needed a repair. Last time there were three. Third, you used what we practiced: “One player does a layup, while the other two take jump shots” gets “the other” exactly right, and you described the hot pot without using “delicious” once.',
-          zh: '這是你目前寫得最好的一篇，有三件事可以證明。第一，那個訓練項目。你用數字把它說清楚了——三個人、五十球、三分鐘、最佳紀錄四十三球——所以沒看過的讀者也能照著做。第二，只有兩個句子需要修正，上次是三個。第三，你把練過的東西用上了：「One player does a layup, while the other two take jump shots」裡的 the other 用得完全正確，而且你描述火鍋時，一次都沒有用 delicious。',
+          en: 'This is your strongest piece so far, and three things show it. First, the drill. You explain it with numbers — three players, fifty baskets, three minutes, a best of forty-three — so a reader who has never seen it could run it. Second, only one sentence needed a repair. Last time there were three. Third, you used what we practiced: “One player does a layup, while the other two take jump shots” gets “the other” exactly right, and you described the hot pot without using “delicious” once.',
+          zh: '這是你目前寫得最好的一篇，有三件事可以證明。第一，那個訓練項目。你用數字把它說清楚了——三個人、五十球、三分鐘、最佳紀錄四十三球——所以沒看過的讀者也能照著做。第二，只有一個句子需要修正，上次是三個。第三，你把練過的東西用上了：「One player does a layup, while the other two take jump shots」裡的 the other 用得完全正確，而且你描述火鍋時，一次都沒有用 delicious。',
         },
 
         {
@@ -2264,8 +2264,8 @@ const NOTEBOOK = {
           t: 'part',
           id: 's3-a',
           n: 'A',
-          en: 'Two sentences, fixed',
-          zh: '兩個句子，修過一遍',
+          en: 'One sentence, fixed',
+          zh: '一個句子，修過一遍',
         },
 
         {
@@ -2273,15 +2273,9 @@ const NOTEBOOK = {
           id: 's3-fix',
           en: 'Your own sentences, repaired',
           zh: '你自己的句子，修過一遍',
-          hintEn: 'These two sentences are exactly as you wrote them. Each one has something that needs a repair. Try to find it yourself first, then tap the sentence to check.',
-          hintZh: '這兩個句子和你寫的一模一樣，每一句都有一個需要修正的地方。先自己找找看，再點一下句子對答案。',
+          hintEn: 'This sentence is exactly as you wrote it. Something in it needs a repair. Try to find it yourself first, then tap the sentence to check.',
+          hintZh: '這個句子和你寫的一模一樣，裡面有需要修正的地方。先自己找找看，再點一下句子對答案。',
           items: [
-            {
-              wrong: 'This Tuesday, our school had a day off because we will have our school anniversary celebration later.',
-              right: 'On Tuesday, our school had a day off because we will have our school anniversary celebration later.',
-              whyEn: 'With a day that is already over, write “On Tuesday” or “Last Tuesday”. “This Tuesday” makes a reader look ahead, and then “had” pulls them back.',
-              whyZh: '已經過去的那一天，要寫 On Tuesday 或 Last Tuesday。This Tuesday 會讓讀者往未來看，接著 had 又把他們拉回過去。',
-            },
             {
               wrong: 'Although I don’t know why, I recently hurt my lower back, and it hurts a lot whenever I lean forward during lunch break.',
               right: 'I recently hurt my lower back, although I don’t know how, and it hurts a lot whenever I lean forward during lunch break.',
@@ -2312,8 +2306,8 @@ const NOTEBOOK = {
           t: 'note',
           en: 'What changed, and what did not',
           zh: '改了什麼，沒改什麼',
-          bodyEn: 'The ideas, the order and the voice are still yours, and nothing was added that you did not write about. Three things changed: the two repairs from Part A, a few words that are more exact, and two small words that appeared too often. Read it once for the story. Then read it again and count “I think” and “also”.',
-          bodyZh: '想法、順序和語氣都還是你的，沒有加進任何你沒寫到的事。改的有三件事：A 部分的兩個修正、幾個更精確的用字，以及兩個出現太多次的小字。先讀一遍，看故事；再讀一遍，數數看 I think 和 also 各出現了幾次。',
+          bodyEn: 'The ideas, the order and the voice are still yours, and nothing was added that you did not write about. Three things changed: the repair from Part A, a few words that are more exact, and two small words that appeared too often. Read it once for the story. Then read it again and count “I think” and “also”.',
+          bodyZh: '想法、順序和語氣都還是你的，沒有加進任何你沒寫到的事。改的有三件事：A 部分的修正、幾個更精確的用字，以及兩個出現太多次的小字。先讀一遍，看故事；再讀一遍，數數看 I think 和 also 各出現了幾次。',
         },
 
         {
@@ -2464,8 +2458,8 @@ const NOTEBOOK = {
 
         {
           t: 'lead',
-          en: 'These nine sentences were not wrong. A reader understands every one of them. The revised version is clearer, shorter, or uses a more exact word, so read the reason under each pair.',
-          zh: '這九個句子本來並沒有錯，讀者每一句都看得懂。修改後的版本只是更清楚、更簡短，或用了更精確的字，所以請讀每一組下面的原因。',
+          en: 'These ten sentences were not wrong. A reader understands every one of them. The revised version is clearer, shorter, or uses a more exact word, so read the reason under each pair.',
+          zh: '這十個句子本來並沒有錯，讀者每一句都看得懂。修改後的版本只是更清楚、更簡短，或用了更精確的字，所以請讀每一組下面的原因。',
         },
 
         {
@@ -2479,6 +2473,14 @@ const NOTEBOOK = {
           warmEn: 'Revised',
           warmZh: '修改後',
           items: [
+            {
+              caseEn: 'Which Tuesday',
+              caseZh: '哪一個星期二',
+              cold: { en: 'This Tuesday, our school had a day off because we will have our school anniversary celebration later.', zh: '這個星期二，我們學校放假，因為之後要辦校慶。' },
+              warm: { en: 'On Tuesday, our school had a day off because we will have our school anniversary celebration later.', zh: '星期二，我們學校放假，因為之後要辦校慶。' },
+              whyEn: 'Said in the same week, “This Tuesday” is fine, and “had” already tells a listener the day is over. On paper, “On Tuesday” leaves no doubt about which Tuesday you mean.',
+              whyZh: '在同一個星期裡開口說，This Tuesday 沒有問題，而且 had 已經讓聽的人知道那一天過去了。寫在紙上時，On Tuesday 讓讀者不必猜是哪一個星期二。',
+            },
             {
               caseEn: 'Keep the detail next to its noun',
               caseZh: '讓補充說明緊跟著它的名詞',

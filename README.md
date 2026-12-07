@@ -5798,13 +5798,13 @@ session uses it on purpose, in both directions:
   (session 1's *the other*), four correct `have been + -ing` — which get a note
   of their own, since the tense was never taught here and he used it anyway —
   and a paragraph about hot pot with no *delicious* in it.
-- **What came back** is no longer named. The `fix` on *This Tuesday* used to
-  say "the same repair as *This Friday*"; that pointer went when session 2's
-  card left `fix`. The Tuesday card is still a `fix` here, because session 4's
-  opening note is written around it.
+- **What came back** is no longer named. *This Tuesday* was a `fix` here,
+  pointing back at session 2's *This Friday*. On 7 December 2026 Lewis had
+  both taken out of `fix`; each is now the first `contrast` card of its
+  session, with the same note.
 
-Only **two** sentences needed a repair, against four last time, and the page
-tells him so. Nine more are in `contrast`.
+Only **one** sentence needed a repair, against three last time, and the page
+tells him so. Ten more are in `contrast`.
 
 The writing focus counts words again. Session 2 counted *However* (four; he
 used three here). This one counts **`I think` (five) and `also` (six)**; the
@@ -5840,8 +5840,9 @@ on the page in his words. The page adds what session 1 added to his first
 sheet: the Chinese, sentence starters, and practice — a matching set, two
 gap-fills and a speaking task.
 
-**The two revisions disagree, and the page says so once.** Session 3 marks
-*This Tuesday* as a mistake; his talk keeps it. Session 3 cuts `I think` and
+**The two revisions disagree, and the page says so once.** Session 3
+changes *This Tuesday* to *On Tuesday* (a `contrast` card, not a ✕); his talk
+keeps it. Session 3 cuts `I think` and
 `also` to one each; his talk keeps several. A `note` under session 4's opening
 gives the reason a student can use — one was revised for a reader, the other
 for a listener in the same week — and neither session should be edited to
