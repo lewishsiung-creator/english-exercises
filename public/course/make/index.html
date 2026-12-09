@@ -34,7 +34,7 @@
 <title>課程說明頁產生器｜Lewis Biz English</title>
 <meta name="theme-color" content="#2f3c7e">
 <link rel="icon" href="../../logo.png">
-<link rel="stylesheet" href="../course.css?v=18">
+<link rel="stylesheet" href="../course.css?v=19">
 <link rel="stylesheet" href="../../type.css">
 <style>
 body { background: var(--paper); }
@@ -161,6 +161,10 @@ form.mode-new .only-renew, form.mode-renew .only-new { display: none !important;
 .sc-sum { margin: 10px 0 0; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
 .sc-sum.warn { color: #9a5b00; }
 .sc-go { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--ink-faint); }
+.sc + .sc { margin-top: 12px; }
+.ts-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.ts-list li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.ts-list b { flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--gold); color: var(--ink); font-size: 14px; }
 input:focus, textarea:focus { outline: 2px solid var(--navy); outline-offset: -1px; border-color: transparent; }
 .bad { border-color: #b0202a !important; background: #fdf3f2; }
 
@@ -404,6 +408,19 @@ details .btns { margin-top: 8px; }
         <div class="chips" id="sc-months" aria-label="要放的月份" hidden></div>
         <p class="sc-sum" id="sc-sum">先在上課時間表選好日期（閱讀課、口說課、停課都會一起帶過來），再按這裡。</p>
         <a class="sc-go" href="../schedule/">到上課時間表調整日期 →</a>
+      </div>
+
+      <!-- 2026-12-09, Lewis: the numbered times of 時段選項 on the student's
+           page too, so the student can reply a number -->
+      <div class="sc">
+        <p class="group">時段選項<span class="hint">選填・讓學員從幾個時段選一個</span></p>
+        <div class="btns">
+          <button type="button" class="btn" id="ts-load">從時段選項帶入</button>
+          <button type="button" class="btn" id="ts-clear" hidden>不放時段</button>
+        </div>
+        <ol class="ts-list" id="ts-list" hidden></ol>
+        <p class="sc-sum" id="ts-sum">先在時段選項排好時段，再按這裡。</p>
+        <a class="sc-go" href="../slots/">到時段選項調整時段 →</a>
       </div>
     </section>
 
@@ -1155,6 +1172,63 @@ details .btns { margin-top: 8px; }
   };
   $('sc-clear').onclick = function () { sched = []; scOut = {}; drawSched(); update(); };
 
+  // ---- 時段選項 (2026-12-09) ----
+  // what 時段選項 remembers (course-slots-v1), as the link carries it:
+  // [[weekdays], start, length, "YYYY-MM-DD" or ""] for every week,
+  // ["YYYY-MM-DD", start, length] for one day
+  var slotsIn = [];
+  function okSlot(e) {
+    return Array.isArray(e) && e[1] >= 0 && e[1] < 1440 && e[2] >= 15 && e[2] <= 300 &&
+      (Array.isArray(e[0]) ? e[0].length > 0 : /^\d{4}-\d{2}-\d{2}$/.test(e[0]));
+  }
+  function fromSlots() {
+    var o; try { o = JSON.parse(localStorage.getItem('course-slots-v1') || 'null'); } catch (e) { o = null; }
+    if (!o || !Array.isArray(o.opts)) return [];
+    return o.opts.slice(0, 6).map(function (x) {
+      if (!x) return null;
+      var start = Number(x.start), len = Number(x.len);
+      if (x.kind === 'once' && /^\d{4}-\d{2}-\d{2}$/.test(x.date || '')) return [x.date, start, len];
+      var ds = (x.days || []).map(Number).filter(function (w) { return w >= 0 && w <= 6; }).sort();
+      return [ds, start, len, /^\d{4}-\d{2}-\d{2}$/.test(x.from || '') ? x.from : ''];
+    }).filter(okSlot);
+  }
+  // 「每週一、三　晚上 7:30–8:30（1/4 起）」, as the student page writes it
+  function slotText(e) {
+    var hm = function (m) { var h = Math.floor(m / 60) % 24; return ((h % 12) || 12) + ':' + ('0' + m % 60).slice(-2); };
+    var h = Math.floor(e[1] / 60), pt = h < 11 ? '早上' : h < 14 ? '中午' : h < 18 ? '下午' : '晚上';
+    var t = pt + ' ' + hm(e[1]) + '–' + hm(e[1] + e[2]), W = '日一二三四五六';
+    if (!Array.isArray(e[0])) return md(e[0]) + '（' + W.charAt(new Date(e[0] + 'T00:00').getDay()) + '）　' + t;
+    return '每週' + e[0].map(function (w) { return W.charAt(w); }).join('、') + '　' + t + (e[3] ? '（' + md(e[3]) + ' 起）' : '');
+  }
+  function drawSlotsIn() {
+    var ol = $('ts-list'); ol.textContent = '';
+    slotsIn.forEach(function (e, i) {
+      var li = document.createElement('li'), b = document.createElement('b'), t = document.createElement('span');
+      b.textContent = i + 1; t.textContent = slotText(e);
+      li.appendChild(b); li.appendChild(t); ol.appendChild(li);
+    });
+    ol.hidden = !slotsIn.length;
+    $('ts-clear').hidden = !slotsIn.length;
+    $('ts-load').textContent = slotsIn.length ? '重新從時段選項帶入' : '從時段選項帶入';
+    $('ts-sum').className = 'sc-sum';
+    $('ts-sum').textContent = slotsIn.length
+      ? '學員頁「上課安排」會列出這 ' + slotsIn.length + ' 個時段，請學員回覆號碼。' + ($('t').value.trim() ? '' : '上課時間沒填也可以。')
+      : '先在時段選項排好時段，再按這裡。';
+  }
+  $('ts-load').onclick = function () {
+    var got = fromSlots();
+    if (!got.length) {
+      $('ts-sum').className = 'sc-sum warn';
+      $('ts-sum').textContent = '時段選項裡還沒有時段。請先到時段選項排好，再回來按一次。';
+      return;
+    }
+    slotsIn = got; drawSlotsIn(); update();
+  };
+  $('ts-clear').onclick = function () {
+    var was = slotsIn; slotsIn = []; drawSlotsIn(); update();
+    courseUndo('已拿掉時段選項', function () { slotsIn = was; drawSlotsIn(); update(); });
+  };
+
   function collect() {
     var plans = [];
     $('plans').querySelectorAll('.plan-row').forEach(function (r) {
@@ -1194,7 +1268,8 @@ details .btns { margin-top: 8px; }
       ss: scKept().length ? offList('ss') : undefined,
       ph: vOff.ph ? 0 : undefined,
       ba: document.querySelector('input[name="ba"]:checked').value === '1' ? 1 : undefined,
-      c: scKept().length && scKept().some(function (e) { return !e[4]; }) ? scKept() : undefined
+      c: scKept().length && scKept().some(function (e) { return !e[4]; }) ? scKept() : undefined,
+      ts: slotsIn.length ? slotsIn : undefined
     };
   }
 
@@ -1279,7 +1354,8 @@ details .btns { margin-top: 8px; }
     $('n').classList.toggle('bad', false);
     $('t').classList.toggle('bad', false);
     if (!d.n) missing.push('學員姓名');
-    if (!d.t) missing.push('上課時間');
+    // with times to choose from, the student picks one (2026-12-09)
+    if (!d.t && !d.ts) missing.push('上課時間或時段選項');
     var badDates = d.s && d.e && d.e < d.s;
     $('ed').classList.toggle('bad', !!badDates);
     if (badDates) missing.push('結束日期要在開始日期之後');
@@ -1357,6 +1433,8 @@ details .btns { margin-top: 8px; }
     sched = (Array.isArray(d.c) ? d.c : []).filter(function (e) { return Array.isArray(e) && /^\d{4}-\d{2}-\d{2}$/.test(e[0]); });
     scOut = {};
     drawSched();
+    slotsIn = (Array.isArray(d.ts) ? d.ts : []).filter(okSlot).slice(0, 6);
+    drawSlotsIn();
     update();
     document.querySelectorAll('textarea').forEach(grow);
   }

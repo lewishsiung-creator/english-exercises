@@ -7659,6 +7659,18 @@ a form where Lewis types a student's name and class time and gets that page.
   page (16 until 2026-12-07, which cut 「Lewis’ family trip」 to
   「Lewis’ family tr」); the link always carried the whole text, so links
   already sent show it in full too.
+- **時段選項** (optional, key `ts`, 2026-12-09 — Lewis wanted the choices of
+  `/course/slots/` on the student's page too). 「從時段選項帶入」, under
+  完整上課時間表, reads what 時段選項 remembers on the same device
+  (`course-slots-v1`, at most 6): `[[weekdays], start, length, from or ""]`
+  for every week, `["YYYY-MM-DD", start, length]` for one day. The box lists
+  them numbered; 「不放時段」 takes them off (with undo). With 時段 in the
+  link, 上課時間 is no longer required. The student's page shows, under
+  上課安排, 「可以選的上課時段」: 「選一個方便的時段，回覆號碼給我就可以了。」
+  and each choice with a gold number, the Chinese line (「每週五　下午
+  2:00–3:00（12/18 起）」) and the English of his picture under it; when
+  上課時間 is empty, its box is hidden. course.css went to `?v=19` on every
+  /course/ page.
 - **已完成時數** (optional, key `h`; called 上課時數 until 2026-11-21, when
   Lewis made it the finished course's hours and it moved into the dates box)
   shows under 上課安排 as 「20 小時」 when it is a plain number, as typed

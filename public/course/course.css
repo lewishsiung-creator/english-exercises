@@ -746,3 +746,15 @@ footer.foot a { padding: 0; }
 .cal-past[open] summary::before { content: "－"; }
 .cal-past .cal-month:first-of-type { border-top: 0; }
 
+/* ---------- 可以選的上課時段 (2026-12-09) ----------
+   The numbered choices of 時段選項: a gold number, the time in Chinese, the
+   English his picture uses underneath. */
+.slots { margin-top: 22px; }
+.slots h3 { margin: 0 0 2px; }
+.slots-sum { font-size: 15px; color: var(--ink-soft); margin: 0 0 10px; }
+.slot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.slot-list li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; background: var(--paper); }
+.slot-list .sn { flex: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--gold); color: var(--ink); font: 700 16px var(--font-ui); }
+.slot-list .st { font-size: 16px; font-weight: 600; line-height: 1.45; min-width: 0; }
+.slot-list .st small { display: block; font-size: 13.5px; font-weight: 400; color: var(--ink-faint); }
+@media print { .slot-list .sn { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

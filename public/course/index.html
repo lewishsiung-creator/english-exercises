@@ -74,6 +74,10 @@
          ["YYYY-MM-DD", start minutes, length minutes, mark] for a class
          (mark 「閱讀課」 etc. or ""), with a fifth item for a day off: the
          reason (「第 5 週」) or 1. Brought in from 上課時間表 by /course/make/.
+       ts the class times to choose from (optional, 2026-12-09), brought in
+         from 時段選項 by /course/make/, at most 6, numbered in order:
+         [[weekdays 0–6], start minutes, length minutes, "YYYY-MM-DD" start
+         or ""] for every week, ["YYYY-MM-DD", start, length] for one day.
        w Lewis's note at the top, one string per paragraph (optional;
          **bold** allowed; signed 「— Lewis」 automatically) -->
 <meta name="robots" content="noindex, nofollow">
@@ -109,7 +113,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&text=%E2%80%94%20Lewis&display=swap">
-<link rel="stylesheet" href="course.css?v=18">
+<link rel="stylesheet" href="course.css?v=19">
 <link rel="stylesheet" href="../type.css">
 </head>
 <body>
@@ -170,6 +174,13 @@
       <div class="fact i-time"><div class="k">上課時間</div><div class="v multi" id="time"></div></div>
       <div class="fact i-mode"><div class="k">上課方式</div><div class="v multi" id="mode"></div></div>
       <div class="fact i-start" id="next-f"><div class="k" id="next-k">第一堂課</div><div class="v" id="next"></div></div>
+    </div>
+    <!-- the times to choose from (2026-12-09, Lewis): the same numbered
+         choices as his 時段選項 picture, so the student replies a number -->
+    <div class="slots" id="slots" hidden>
+      <h3>可以選的上課時段</h3>
+      <p class="slots-sum">選一個方便的時段，回覆號碼給我就可以了。</p>
+      <ol class="slot-list" id="slot-list"></ol>
     </div>
     <!-- every class, month by month (2026-12-02): a small calendar for the
          shape of it, and the list for the details -->
@@ -396,6 +407,45 @@ document.querySelectorAll('.copy').forEach(function (b) {
     });
     return out.sort(function (x, y) { return x.iso < y.iso ? -1 : 1; }).slice(0, 120);
   }
+  // ---- 時段選項 (2026-12-09) ----
+  var WD_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function slots(d) {
+    return (Array.isArray(d.ts) ? d.ts : []).map(function (e) {
+      if (!Array.isArray(e)) return null;
+      var a = Number(e[1]), n = Number(e[2]);
+      if (!(a >= 0 && a < 1440) || !(n >= 15 && n <= 300)) return null;
+      var one = typeof e[0] === 'string' ? ymd(e[0]) : null, days = [];
+      if (Array.isArray(e[0])) [0, 1, 2, 3, 4, 5, 6].forEach(function (w) { if (e[0].indexOf(w) >= 0) days.push(w); });
+      if (!one && !days.length) return null;
+      return { one: one, days: days, a: Math.round(a), n: Math.round(n), from: one ? null : ymd(e[3]) };
+    }).filter(Boolean).slice(0, 6);
+  }
+  // 「每週一、三　晚上 7:30–8:30（1/4 起）」 over 「Mondays & Wednesdays 7:30~8:30pm」
+  function slotZh(o) {
+    var t = part(o.a) + ' ' + hm(o.a) + '–' + hm(o.a + o.n);
+    if (o.one) return o.one[1] + '/' + o.one[2] + '（' + '日一二三四五六'.charAt(new Date(o.one[0], o.one[1] - 1, o.one[2]).getDay()) + '）　' + t;
+    return '每週' + o.days.map(function (w) { return '日一二三四五六'.charAt(w); }).join('、') + '　' + t + (o.from ? '（' + o.from[1] + '/' + o.from[2] + ' 起）' : '');
+  }
+  function slotEn(o) {
+    var b = o.a + o.n, ap = function (m) { return Math.floor(m / 60) % 24 < 12 ? 'am' : 'pm'; };
+    var t = ap(o.a) === ap(b) ? hm(o.a) + '~' + hm(b) + ap(b) : hm(o.a) + ap(o.a) + '~' + hm(b) + ap(b);
+    if (o.one) return WD_EN[new Date(o.one[0], o.one[1] - 1, o.one[2]).getDay()] + ' (' + o.one[1] + '/' + o.one[2] + ') ' + t;
+    var a = o.days.map(function (w) { return WD_EN[w] + 's'; });
+    return (a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + ' & ' + a[a.length - 1]) + ' ' + t +
+      (o.from ? ' (from ' + o.from[1] + '/' + o.from[2] + ')' : '');
+  }
+  function drawSlots(d) {
+    var list = slots(d), ol = document.getElementById('slot-list');
+    ol.textContent = '';
+    list.forEach(function (o, i) {
+      var li = el('li'), t = el('span', 'st', slotZh(o));
+      li.appendChild(el('b', 'sn', String(i + 1)));
+      t.appendChild(el('small', null, slotEn(o)));
+      li.appendChild(t); ol.appendChild(li);
+    });
+    document.getElementById('slots').hidden = !list.length;
+    return list.length;
+  }
   function drawSched(d) {
     var list = sched(d), box = document.getElementById('sched-months');
     box.textContent = '';
@@ -562,6 +612,9 @@ document.querySelectorAll('.copy').forEach(function (b) {
     document.getElementById('about').hidden = !info.length && !all.length;
 
     set('time', str(d.t));
+    // with times to choose from, 上課時間 may be left for the student to pick
+    var nSlots = drawSlots(d);
+    document.querySelector('.fact.i-time').hidden = !str(d.t) && nSlots > 0;
     set('mode', 'ZOOM 線上會議');   // always ZOOM (Lewis, 2026-11-21); an old link's `m` is ignored
     // ns: the first class (new) or the next course's first day (returning)
     // (a returning student sees it in 學習成果 instead, once)
