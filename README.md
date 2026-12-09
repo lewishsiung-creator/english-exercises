@@ -8,7 +8,8 @@ review lesson for a ten-to-twelve-year-old at `/confidence-talk/`, a
 bilingual business worksheet at `/business-clarity/`, a fifteen-chapter
 basic grammar course for adults at `/grammar/`, 國際商業期刊導讀 — a growing
 series of business-journal readings — at `/business-journal/`, a business-English reading
-lesson at `/happy-sexy-millionaire/`, a four-book discussion guide at
+lesson at `/happy-sexy-millionaire/`, an *Atomic Habits* lesson at
+`/atomic-habits/`, a four-book discussion guide at
 `/aaron/book-club/`, reading-aloud practice
 built on a bilingual speech and its election Q&A at `/campaign-speech/`,
 TOEIC grammar
@@ -1249,6 +1250,29 @@ against *rise*.
 
 The last step links across to [the book discussion guide](#book-discussion-guide--adult-four-books),
 which takes the same book somewhere this lesson does not go.
+
+## Systems Over Goals — adult, Atomic Habits, 自學 and 教學
+
+A business-English lesson for working adults on James Clear's *Atomic
+Habits*, built on Lewis's own fifteen-slide deck *Architecting Performance*.
+Eight steps follow the slides in order: systems over goals, the habit loop,
+the Four Laws, designing for easy wins, identity, decisions and resilience,
+the executive mandate, and a two-minute talk.
+
+The book is not reproduced. The deck's wording is kept close (one spelling
+corrected: Abbotsford); the passages, exercises and every Chinese line are
+written for this lesson.
+
+### Design notes
+
+Renderer copied from [Happy Sexy Millionaire](#happy-sexy-millionaire--adult-teacher-led-reading),
+with the two modes of [Hank's notebook](#hanks-notebook--grade-10-one-to-one-自學-and-教學-kept-over-time):
+the plain link is 自學 with the Chinese showing; opening `/atomic-habits/#teach`
+once marks a device as the teacher's, hides the Chinese behind 中 and adds a
+自學／教學 switch and the 👩‍🏫 panel. New blocks: a 1% compound chart with a
+day slider, the habit loop, a Four Laws table that flips between building and
+breaking, point lists, case boxes, and the hats / haircuts / tattoos
+decision plot. Nothing is scored or saved; the page is `noindex`.
 
 ## Book Discussion Guide — adult, four books
 
