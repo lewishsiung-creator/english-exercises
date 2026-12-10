@@ -7671,6 +7671,13 @@ a form where Lewis types a student's name and class time and gets that page.
   2:00–3:00（12/18 起）」) and the English of his picture under it; when
   上課時間 is empty, its box is hidden. course.css went to `?v=19` on every
   /course/ page.
+  On 2026-12-10 (「時段選項也要可以選擇是否出現」) 學員頁要顯示的內容 got a
+  「時段選項」 group: the title, the reply sentence, each time (by its place,
+  1–6) and the English under each, one chip each. What is off travels as
+  `th` (`["h","s","e","2"]`); the times left are numbered 1, 2… again on the
+  student's page, and the generator's list numbers them the same way and
+  greys the ones taken off. With every time off and no 上課時間, the link
+  is not ready. 「重新從時段選項帶入」 and 「不放時段」 forget the chips.
 - **已完成時數** (optional, key `h`; called 上課時數 until 2026-11-21, when
   Lewis made it the finished course's hours and it moved into the dates box)
   shows under 上課安排 as 「20 小時」 when it is a plain number, as typed

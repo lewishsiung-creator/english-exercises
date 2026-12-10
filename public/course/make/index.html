@@ -164,6 +164,8 @@ form.mode-new .only-renew, form.mode-renew .only-new { display: none !important;
 .sc + .sc { margin-top: 12px; }
 .ts-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
 .ts-list li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.ts-list li.off { color: var(--faint, #9a9a9a); font-weight: 500; }
+.ts-list li.off b { background: transparent; border: 1.5px dashed currentColor; color: inherit; }
 .ts-list b { flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--gold); color: var(--ink); font-size: 14px; }
 input:focus, textarea:focus { outline: 2px solid var(--navy); outline-offset: -1px; border-color: transparent; }
 .bad { border-color: #b0202a !important; background: #fdf3f2; }
@@ -841,6 +843,15 @@ details .btns { margin-top: 8px; }
   var vOff = {};       // key → true when that line is taken off
   function isCo() { return document.querySelector('input[name="ba"]:checked').value === '1'; }
   var VIS = [
+    // 時段選項 (2026-12-10, Lewis: 「時段選項也要可以選擇是否出現」): the
+    // title, the sentence, each time and the English, one chip each; a
+    // time taken off is left out and the rest are numbered 1, 2… again
+    ['時段選項', [['ts:h', '標題「可以選的上課時段」'], ['ts:s', '選一個方便的時段，回覆號碼給我'],
+      ['ts:1', function () { return slotChip(0); }], ['ts:2', function () { return slotChip(1); }],
+      ['ts:3', function () { return slotChip(2); }], ['ts:4', function () { return slotChip(3); }],
+      ['ts:5', function () { return slotChip(4); }], ['ts:6', function () { return slotChip(5); }],
+      ['ts:e', '每個時段下面的英文']],
+      function () { return slotsIn.length > 0; }],
     ['完整上課時間表', [['ss:t', '標題「完整上課時間表」'], ['ss:n', '共幾堂課'], ['ss:s', '哪天開始'], ['ss:p', '已上完幾堂'], ['ss:o', '停課幾天']],
       function () { return scKept().length > 0; }],
     ['學費說明', [['wf', '網站公告學費'], ['oh', function () { return '「' + (size > 1 ? size + ' 人' : '1-on-1 ') + '課程選項」標題'; }],
@@ -857,6 +868,7 @@ details .btns { margin-top: 8px; }
     if (k === 'hd:p3') return isCo();
     if (k === 'hd:n2') return size > 1;
     if (/^(nx:|nc$)/.test(k)) return !vOff.nv;
+    if (/^ts:[1-6]$/.test(k)) return +k.slice(3) <= slotsIn.length;
     return true;
   }
   function visOn(k) { return /^nx:/.test(k) ? nxNow().indexOf(+k.slice(3)) >= 0 : !vOff[k]; }
@@ -1177,6 +1189,10 @@ details .btns { margin-top: 8px; }
   // [[weekdays], start, length, "YYYY-MM-DD" or ""] for every week,
   // ["YYYY-MM-DD", start, length] for one day
   var slotsIn = [];
+  function slotChip(i) { return slotsIn[i] ? (i + 1) + '. ' + slotText(slotsIn[i]) : ''; }
+  // the times the student will see, after the ones taken off
+  function slotsShown() { return slotsIn.filter(function (e, i) { return !vOff['ts:' + (i + 1)]; }); }
+  function slotsKeysOff() { Object.keys(vOff).forEach(function (k) { if (/^ts:/.test(k)) delete vOff[k]; }); }
   function okSlot(e) {
     return Array.isArray(e) && e[1] >= 0 && e[1] < 1440 && e[2] >= 15 && e[2] <= 300 &&
       (Array.isArray(e[0]) ? e[0].length > 0 : /^\d{4}-\d{2}-\d{2}$/.test(e[0]));
@@ -1202,18 +1218,23 @@ details .btns { margin-top: 8px; }
   }
   function drawSlotsIn() {
     var ol = $('ts-list'); ol.textContent = '';
+    var shown = 0;
     slotsIn.forEach(function (e, i) {
       var li = document.createElement('li'), b = document.createElement('b'), t = document.createElement('span');
-      b.textContent = i + 1; t.textContent = slotText(e);
+      var off = !!vOff['ts:' + (i + 1)];
+      // numbered as the student will see them; a time taken off is greyed
+      b.textContent = off ? '–' : ++shown; t.textContent = slotText(e) + (off ? '（不顯示）' : '');
+      li.className = off ? 'off' : '';
       li.appendChild(b); li.appendChild(t); ol.appendChild(li);
     });
     ol.hidden = !slotsIn.length;
     $('ts-clear').hidden = !slotsIn.length;
     $('ts-load').textContent = slotsIn.length ? '重新從時段選項帶入' : '從時段選項帶入';
     $('ts-sum').className = 'sc-sum';
-    $('ts-sum').textContent = slotsIn.length
-      ? '學員頁「上課安排」會列出這 ' + slotsIn.length + ' 個時段，請學員回覆號碼。' + ($('t').value.trim() ? '' : '上課時間沒填也可以。')
-      : '先在時段選項排好時段，再按這裡。';
+    $('ts-sum').textContent = !slotsIn.length ? '先在時段選項排好時段，再按這裡。'
+      : !shown ? '時段都設成不顯示了，學員頁不會出現時段。到下面「學員頁要顯示的內容」可以打開。'
+      : '學員頁「上課安排」會列出這 ' + shown + ' 個時段，請學員回覆號碼。' + ($('t').value.trim() ? '' : '上課時間沒填也可以。') +
+        '要拿掉哪一個，到下面「學員頁要顯示的內容」。';
   }
   $('ts-load').onclick = function () {
     var got = fromSlots();
@@ -1222,11 +1243,12 @@ details .btns { margin-top: 8px; }
       $('ts-sum').textContent = '時段選項裡還沒有時段。請先到時段選項排好，再回來按一次。';
       return;
     }
-    slotsIn = got; drawSlotsIn(); update();
+    slotsKeysOff(); slotsIn = got; drawSlotsIn(); update();
   };
   $('ts-clear').onclick = function () {
-    var was = slotsIn; slotsIn = []; drawSlotsIn(); update();
-    courseUndo('已拿掉時段選項', function () { slotsIn = was; drawSlotsIn(); update(); });
+    var was = slotsIn, wasOff = JSON.parse(JSON.stringify(vOff));
+    slotsKeysOff(); slotsIn = []; drawSlotsIn(); update();
+    courseUndo('已拿掉時段選項', function () { slotsIn = was; vOff = wasOff; drawSlotsIn(); update(); });
   };
 
   function collect() {
@@ -1269,7 +1291,8 @@ details .btns { margin-top: 8px; }
       ph: vOff.ph ? 0 : undefined,
       ba: document.querySelector('input[name="ba"]:checked').value === '1' ? 1 : undefined,
       c: scKept().length && scKept().some(function (e) { return !e[4]; }) ? scKept() : undefined,
-      ts: slotsIn.length ? slotsIn : undefined
+      ts: slotsIn.length ? slotsIn : undefined,
+      th: slotsIn.length ? offList('ts') : undefined
     };
   }
 
@@ -1347,6 +1370,7 @@ details .btns { margin-top: 8px; }
     drawPlanChips();
     drawFocus();
     drawRec();
+    drawSlotsIn();
     drawVis();
     if (!msgEdited) { $('msg').value = writeMsg(); grow($('msg')); }
     var d = collect();
@@ -1355,7 +1379,7 @@ details .btns { margin-top: 8px; }
     $('t').classList.toggle('bad', false);
     if (!d.n) missing.push('學員姓名');
     // with times to choose from, the student picks one (2026-12-09)
-    if (!d.t && !d.ts) missing.push('上課時間或時段選項');
+    if (!d.t && !slotsShown().length) missing.push('上課時間或時段選項');
     var badDates = d.s && d.e && d.e < d.s;
     $('ed').classList.toggle('bad', !!badDates);
     if (badDates) missing.push('結束日期要在開始日期之後');
@@ -1425,6 +1449,7 @@ details .btns { margin-top: 8px; }
     ['wf', 'oh', 'ak', 'nv', 'nc', 'ph'].forEach(function (k) { if (d[k] === 0) vOff[k] = true; });
     (Array.isArray(d.ss) ? d.ss : []).forEach(function (k) { if (/^[tnspo]$/.test(k)) vOff['ss:' + k] = true; });
     (Array.isArray(d.hd) ? d.hd : []).forEach(function (k) { if (/^(p[1-4]|l[12]|n[1-4])$/.test(k)) vOff['hd:' + k] = true; });
+    (Array.isArray(d.th) ? d.th : []).forEach(function (k) { if (/^[hse1-6]$/.test(k)) vOff['ts:' + k] = true; });
     document.querySelector('input[name="ba"][value="' + (d.ba === 1 ? 1 : 0) + '"]').checked = true;
     nxPick = Array.isArray(d.nx) ? d.nx.map(Number).filter(function (n) { return n >= 1 && n <= 3; }) : null;
     $('rr').value = d.rr || '';

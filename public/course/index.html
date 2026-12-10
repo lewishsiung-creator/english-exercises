@@ -78,6 +78,10 @@
          from 時段選項 by /course/make/, at most 6, numbered in order:
          [[weekdays 0–6], start minutes, length minutes, "YYYY-MM-DD" start
          or ""] for every week, ["YYYY-MM-DD", start, length] for one day.
+       th what Lewis took off the times to choose from (optional,
+         2026-12-10): h the title · s the reply sentence · e the English
+         · 1–6 a time by its place in ts. The times left are numbered
+         1, 2… again. Missing: everything shows, as before.
        w Lewis's note at the top, one string per paragraph (optional;
          **bold** allowed; signed 「— Lewis」 automatically) -->
 <meta name="robots" content="noindex, nofollow">
@@ -178,8 +182,8 @@
     <!-- the times to choose from (2026-12-09, Lewis): the same numbered
          choices as his 時段選項 picture, so the student replies a number -->
     <div class="slots" id="slots" hidden>
-      <h3>可以選的上課時段</h3>
-      <p class="slots-sum">選一個方便的時段，回覆號碼給我就可以了。</p>
+      <h3 id="slots-h">可以選的上課時段</h3>
+      <p class="slots-sum" id="slots-sum">選一個方便的時段，回覆號碼給我就可以了。</p>
       <ol class="slot-list" id="slot-list"></ol>
     </div>
     <!-- every class, month by month (2026-12-02): a small calendar for the
@@ -435,14 +439,19 @@ document.querySelectorAll('.copy').forEach(function (b) {
       (o.from ? ' (from ' + o.from[1] + '/' + o.from[2] + ')' : '');
   }
   function drawSlots(d) {
-    var list = slots(d), ol = document.getElementById('slot-list');
+    // what Lewis took off (th, 2026-12-10); the times left are renumbered
+    var th = Array.isArray(d.th) ? d.th.map(String) : [];
+    var list = slots(d).filter(function (o, i) { return th.indexOf(String(i + 1)) < 0; });
+    var ol = document.getElementById('slot-list');
     ol.textContent = '';
     list.forEach(function (o, i) {
       var li = el('li'), t = el('span', 'st', slotZh(o));
       li.appendChild(el('b', 'sn', String(i + 1)));
-      t.appendChild(el('small', null, slotEn(o)));
+      if (th.indexOf('e') < 0) t.appendChild(el('small', null, slotEn(o)));
       li.appendChild(t); ol.appendChild(li);
     });
+    document.getElementById('slots-h').hidden = th.indexOf('h') >= 0;
+    document.getElementById('slots-sum').hidden = th.indexOf('s') >= 0;
     document.getElementById('slots').hidden = !list.length;
     return list.length;
   }
