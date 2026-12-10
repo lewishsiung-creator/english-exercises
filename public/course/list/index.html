@@ -17,7 +17,7 @@
 <title>學員清單｜Lewis Biz English</title>
 <meta name="theme-color" content="#2f3c7e">
 <link rel="icon" href="../../logo.png">
-<link rel="stylesheet" href="../course.css?v=19">
+<link rel="stylesheet" href="../course.css?v=20">
 <link rel="stylesheet" href="../../type.css">
 <style>
 body { background: var(--paper); }
@@ -100,7 +100,7 @@ body { background: var(--paper); }
   <div id="list"></div>
 </div>
 
-<script src="../tools.js"></script>
+<script src="../tools.js?v=2"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -137,10 +137,14 @@ body { background: var(--paper); }
   if (fresh) { forgetPass(); history.replaceState(null, '', location.pathname); }
   function load() {
     var pass = getPass();
-    if (!pass) {
-      pass = (prompt(fresh ? '請設定新的密碼（至少 6 個字）。如果密碼已經設定過，請輸入那組密碼。' : '請輸入短連結密碼（和表單用的是同一組）。') || '').trim();
-      if (!pass) return message('需要密碼才能看到學員清單。', false, true);
-    }
+    if (pass) return go(pass);
+    // asked inside the page, typed as dots (2026-12-10; was prompt())
+    message('需要密碼才能看到學員清單。', false, true);
+    coursePass(fresh ? '請設定新的密碼' : '請輸入短連結密碼',
+      fresh ? '至少 6 個字。如果密碼已經設定過，請輸入那組密碼。' : '和產生器用的是同一組。',
+      function (p) { if (p) go(p); });
+  }
+  function go(pass) {
     message('載入中…');
     fetch('/api/c', { headers: { 'x-course-pass': pass } }).then(function (r) {
       return r.json().catch(function () { return { error: 'down' }; }).then(function (j) { return { ok: r.ok, j: j }; });

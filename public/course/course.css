@@ -758,3 +758,32 @@ footer.foot a { padding: 0; }
 .slot-list .st { font-size: 16px; font-weight: 600; line-height: 1.45; min-width: 0; }
 .slot-list .st small { display: block; font-size: 13.5px; font-weight: 400; color: var(--ink-faint); }
 @media print { .slot-list .sn { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* UI pass (2026-12-10, Lewis: 「擔任專業的網站工程師…看一下有哪些細節需要優化」) */
+/* no single character left alone on the last line (「不另行補／課」);
+   newer browsers only (iPhone from iOS 26), the rest wrap as before */
+body { text-wrap: pretty; }
+/* a time to choose from never breaks inside 「10:00–11:00」 or 「（1/4 起）」 */
+.slot-list .nw { white-space: nowrap; }
+/* 學習成果: one card alone, or the last of an odd number, takes the row */
+.stats .stat.wide { grid-column: 1 / -1; }
+/* the phone's sideways tool links: the edge that hides more links fades */
+@media (max-width: 560px) {
+  .top .tnav.more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+  .top .tnav.more-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 44px), transparent); }
+  .top .tnav.more-l.more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent); }
+}
+/* the passcode, asked inside the page and typed as dots (was the
+   browser's own prompt(), which shows what is typed) */
+.pass-bg { position: fixed; inset: 0; z-index: 80; background: rgba(29,32,51,.45); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.pass-card { width: 100%; max-width: 380px; background: #fff; border-radius: 18px; padding: 22px 20px 18px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.5); font-family: var(--font-zh); }
+.pass-card h2 { margin: 0 0 6px; font-size: 18px; color: var(--ink); }
+.pass-card p { margin: 0 0 14px; font-size: 14px; line-height: 1.6; color: var(--ink-soft, #555a70); }
+.pass-row { position: relative; }
+.pass-row input { width: 100%; box-sizing: border-box; font: 500 17px var(--font-ui, inherit); padding: 12px 64px 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; }
+.pass-row input:focus { outline: 2px solid var(--navy); outline-offset: -1px; border-color: transparent; }
+.pass-row button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); appearance: none; border: 0; background: none; color: var(--ink-faint); font: 600 14px var(--font-zh); padding: 8px 10px; cursor: pointer; }
+.pass-btns { display: flex; gap: 8px; margin-top: 16px; }
+.pass-btns button { flex: 1 1 0; appearance: none; min-height: 46px; border-radius: var(--pill); border: 1px solid var(--line); background: #fff; color: var(--ink); font: 700 15px var(--font-zh); cursor: pointer; }
+.pass-btns button.ok { background: var(--navy); border-color: var(--navy); color: #fff; }
+.steps .nw { white-space: nowrap; }

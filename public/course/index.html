@@ -117,7 +117,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&text=%E2%80%94%20Lewis&display=swap">
-<link rel="stylesheet" href="course.css?v=19">
+<link rel="stylesheet" href="course.css?v=20">
 <link rel="stylesheet" href="../type.css">
 </head>
 <body>
@@ -273,7 +273,7 @@
     <h2>下一步</h2>
     <ol class="steps" id="nx-steps">
       <li id="nx-1">用 <span class="en">LINE</span> 告訴我您選擇的<strong>課程方案</strong>，例如「20 小時課程」。</li>
-      <li id="nx-2">我會和您確認<strong id="nx-time">上課時間</strong>。</li>
+      <li id="nx-2"><span id="nx-2a">我會和您確認<strong id="nx-time">上課時間</strong>。</span><span id="nx-2b" hidden>從上方的上課時段選一個，回覆我<strong class="nw">時段號碼</strong>。</span></li>
       <li id="nx-3">依照<span id="nx-where">上方</span>「付款方式」完成轉帳，並告知<strong>帳號末五碼</strong>。</li>
     </ol>
     <p class="nx-dl" id="nx-dl" hidden></p>
@@ -445,7 +445,11 @@ document.querySelectorAll('.copy').forEach(function (b) {
     var ol = document.getElementById('slot-list');
     ol.textContent = '';
     list.forEach(function (o, i) {
-      var li = el('li'), t = el('span', 'st', slotZh(o));
+      // the time and 「（1/4 起）」 each stay on one line (2026-12-10)
+      var z = slotZh(o), cut = z.indexOf('　'), rest = z.slice(cut + 1), m = rest.match(/^(.*?)(（[^（]*起）)?$/);
+      var li = el('li'), t = el('span', 'st', z.slice(0, cut + 1));
+      t.appendChild(el('span', 'nw', m[1]));
+      if (m[2]) t.appendChild(el('span', 'nw', m[2]));
       li.appendChild(el('b', 'sn', String(i + 1)));
       if (th.indexOf('e') < 0) t.appendChild(el('small', null, slotEn(o)));
       li.appendChild(t); ol.appendChild(li);
@@ -624,6 +628,9 @@ document.querySelectorAll('.copy').forEach(function (b) {
     // with times to choose from, 上課時間 may be left for the student to pick
     var nSlots = drawSlots(d);
     document.querySelector('.fact.i-time').hidden = !str(d.t) && nSlots > 0;
+    // 下一步's step 2 asks for the number when there are times to choose
+    document.getElementById('nx-2a').hidden = nSlots > 0;
+    document.getElementById('nx-2b').hidden = !nSlots;
     set('mode', 'ZOOM 線上會議');   // always ZOOM (Lewis, 2026-11-21); an old link's `m` is ignored
     // ns: the first class (new) or the next course's first day (returning)
     // (a returning student sees it in 學習成果 instead, once)
@@ -653,6 +660,11 @@ document.querySelectorAll('.copy').forEach(function (b) {
     set('st-n', ns);
     document.getElementById('st-next').hidden = !(renew && ns);
     document.getElementById('s-done').hidden = !(ymd(s) || ymd(e) || h || (renew && ns));
+    // one card alone, or the last of an odd number, takes the whole row
+    var stats = [].filter.call(document.querySelectorAll('.stats .stat'), function (x) {
+      x.classList.remove('wide'); return !x.hidden;
+    });
+    if (stats.length % 2) stats[stats.length - 1].classList.add('wide');
 
     // Order: a new student reads what to do right after the fees, then how
     // to pay; a returning student, who knows the way, ends on 下一步.

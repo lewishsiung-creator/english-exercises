@@ -34,7 +34,7 @@
 <title>課程說明頁產生器｜Lewis Biz English</title>
 <meta name="theme-color" content="#2f3c7e">
 <link rel="icon" href="../../logo.png">
-<link rel="stylesheet" href="../course.css?v=19">
+<link rel="stylesheet" href="../course.css?v=20">
 <link rel="stylesheet" href="../../type.css">
 <style>
 body { background: var(--paper); }
@@ -117,6 +117,22 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .chips .grp { margin: 10px 0 6px; font-size: 12.5px; font-weight: 700; color: var(--ink-faint); letter-spacing: .04em; }
 .chips .grp:first-child { margin-top: 0; }
 .chips .row { display: flex; flex-wrap: wrap; gap: 6px; }
+/* 學員相關資訊 and 學習目標: a heading a group that opens it (2026-12-10) */
+.chips button.grp.fold {
+  appearance: none; display: flex; align-items: center; gap: 8px; width: 100%;
+  margin: 0; padding: 10px 2px; min-height: 42px; text-align: left; cursor: pointer;
+  background: none; border: 0; border-top: 1px solid var(--line);
+  font: 700 14px var(--font-zh); color: var(--ink-soft); letter-spacing: 0;
+}
+.chips button.grp.fold:first-child { border-top: 0; }
+.chips button.grp.fold .n { font-weight: 600; font-size: 13px; color: var(--navy); }
+.chips button.grp.fold::after {
+  content: ""; margin-left: auto; margin-right: 6px; width: 7px; height: 7px; flex: none;
+  border-right: 2px solid var(--ink-faint); border-bottom: 2px solid var(--ink-faint);
+  transform: translateY(-2px) rotate(45deg); transition: transform .15s;
+}
+.chips button.grp.fold[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+.chips button.grp.fold + .row { padding-bottom: 10px; }
 .chip {
   appearance: none; cursor: pointer;
   display: inline-flex; align-items: center; gap: 5px;
@@ -151,6 +167,15 @@ form.mode-new .only-renew, form.mode-renew .only-new { display: none !important;
 .dates .group { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); }
 .dates .group .hint { font-weight: 400; color: var(--ink-faint); margin-left: 6px; font-size: 13px; }
 .dates .two label { margin-top: 8px; font-weight: 600; color: var(--ink-soft); }
+details.dates { padding-bottom: 12px; }
+details.dates[open] { padding-bottom: 8px; }
+details.dates > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; flex-wrap: wrap; min-height: 24px; }
+details.dates > summary::-webkit-details-marker { display: none; }
+details.dates > summary::before { content: "＋"; width: 18px; flex: none; color: var(--ink-faint); font-weight: 700; }
+details.dates[open] > summary::before { content: "－"; }
+details.dates[open] > summary { margin-bottom: 4px; }
+.dates .two + label { margin-top: 12px; }
+.old-link { margin-top: 14px; }
 .clear-dates { background: none; border: 0; padding: 8px 2px 0; color: var(--ink-faint); font-size: 13px; cursor: pointer; }
 /* 完整上課時間表: brought in from 上課時間表 */
 .sc { margin-top: 16px; padding: 12px 14px 12px; border-radius: 14px; background: var(--paper); }
@@ -164,6 +189,7 @@ form.mode-new .only-renew, form.mode-renew .only-new { display: none !important;
 .sc + .sc { margin-top: 12px; }
 .ts-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
 .ts-list li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.ts-list .nw { white-space: nowrap; }
 .ts-list li.off { color: var(--faint, #9a9a9a); font-weight: 500; }
 .ts-list li.off b { background: transparent; border: 1.5px dashed currentColor; color: inherit; }
 .ts-list b { flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--gold); color: var(--ink); font-size: 14px; }
@@ -196,6 +222,10 @@ input:focus, textarea:focus { outline: 2px solid var(--navy); outline-offset: -1
 .btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
 .btn.primary:hover { background: var(--navy-deep); }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+/* two buttons that belong together share one row (2026-12-10); one left
+   alone takes the row */
+.btns.pair { flex-wrap: nowrap; }
+.btns.pair .btn { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; }
 
 /* Computer and iPad sideways: the link and the preview stay beside the
    form, filling the window's height. */
@@ -340,7 +370,7 @@ details .btns { margin-top: 8px; }
       <p><strong>正在編輯短連結</strong> <code id="ed-code"></code></p>
       <p class="seen" id="ed-seen" hidden></p>
       <label class="chk"><input type="checkbox" id="keep" checked><span>複製時更新這個連結（學員打開原本的連結，就會看到新內容）</span></label>
-      <p class="status">要給另一位學員做新的連結，請取消勾選，或到下面「編輯舊連結」按「清空表單」。</p>
+      <p class="status">要給另一位學員做新的連結，請取消勾選，或到第 1 步的「編輯舊連結」按「清空表單」。</p>
     </section>
     <section>
       <h2>這份連結給誰</h2>
@@ -348,6 +378,17 @@ details .btns { margin-top: 8px; }
         <label><input type="radio" name="k" value="new" checked><span><b>新學員</b><small>課程怎麼安排、學費怎麼算</small></span></label>
         <label><input type="radio" name="k" value="renew"><span><b>舊學員續課</b><small>回顧已完成的課程，鼓勵繼續上</small></span></label>
       </div>
+      <!-- up here since 2026-12-10 (was at the very bottom): changing an
+           old link starts with it -->
+      <details class="old-link">
+        <summary>編輯舊連結</summary>
+        <label for="old" style="margin-top:10px">貼上之前產生的連結</label>
+        <input id="old" type="url" inputmode="url" placeholder="https://…/c/… 或 https://…/course/#d=…" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <div class="btns pair">
+          <button type="button" class="btn" id="load">載入到表單</button>
+          <button type="button" class="btn" id="clear">清空表單</button>
+        </div>
+      </details>
     </section>
 
     <section>
@@ -388,22 +429,24 @@ details .btns { margin-top: 8px; }
 
       <!-- for a new student too since 2026-12-04 (Lewis): filled in, the
            dates and hours show on the page as 學習成果; left empty, nothing -->
-      <div class="dates">
-        <p class="group">已完成的課程<span class="hint">選填・填了才會在學員頁顯示「學習成果」</span></p>
+      <!-- folded for a new student unless filled in (2026-12-10); open for
+           a returning one, whose page is about it -->
+      <details class="dates" id="done-box">
+        <summary class="group">已完成的課程<span class="hint">選填・填了才會在學員頁顯示「學習成果」</span></summary>
         <div class="two">
           <div><label for="sd">開始日期</label><input id="sd" type="date"></div>
           <div><label for="ed">結束日期</label><input id="ed" type="date"></div>
         </div>
         <label for="hr">已完成時數<span class="hint">選填，例如 20</span></label>
         <input id="hr" inputmode="decimal" placeholder="例如：20" enterkeyhint="next">
-      </div>
+      </details>
       <label for="nd"><span id="nd-label">第一堂課日期</span><span class="hint">選填</span></label>
       <input id="nd" type="date">
       <button type="button" class="clear-dates" id="cleardates">清除日期</button>
 
       <div class="sc">
         <p class="group">完整上課時間表<span class="hint">選填・學員打開連結會看到每一堂課</span></p>
-        <div class="btns">
+        <div class="btns pair">
           <button type="button" class="btn" id="sc-load">從上課時間表帶入</button>
           <button type="button" class="btn" id="sc-clear" hidden>不放時間表</button>
         </div>
@@ -416,7 +459,7 @@ details .btns { margin-top: 8px; }
            page too, so the student can reply a number -->
       <div class="sc">
         <p class="group">時段選項<span class="hint">選填・讓學員從幾個時段選一個</span></p>
-        <div class="btns">
+        <div class="btns pair">
           <button type="button" class="btn" id="ts-load">從時段選項帶入</button>
           <button type="button" class="btn" id="ts-clear" hidden>不放時段</button>
         </div>
@@ -430,7 +473,7 @@ details .btns { margin-top: 8px; }
       <h2>給學員的話</h2>
       <label for="w">放在頁面最上方<span class="hint">選填。空一行分段，**粗體**</span></label>
       <textarea id="w" rows="6" placeholder="例如：&#10;Hi Vicky,&#10;&#10;From 2026/03/07 to 2026/11/10, we’ve completed **20 hours of class** together!"></textarea>
-      <div class="btns">
+      <div class="btns pair">
         <button type="button" class="btn only-new" data-note="welcome">歡迎範本（英文）</button>
         <button type="button" class="btn only-new" data-note="welcomeZh">歡迎範本（中文）</button>
         <button type="button" class="btn only-renew" data-note="recap">進度回顧範本</button>
@@ -485,17 +528,6 @@ details .btns { margin-top: 8px; }
       </details>
     </section>
 
-    <section>
-      <details>
-        <summary>編輯舊連結</summary>
-        <label for="old" style="margin-top:10px">貼上之前產生的連結</label>
-        <input id="old" type="url" inputmode="url" placeholder="https://…/c/… 或 https://…/course/#d=…" autocapitalize="off" autocorrect="off" spellcheck="false">
-        <div class="btns">
-          <button type="button" class="btn" id="load">載入到表單</button>
-          <button type="button" class="btn" id="clear">清空表單</button>
-        </div>
-      </details>
-    </section>
   </form>
 
   <div class="out">
@@ -538,7 +570,7 @@ details .btns { margin-top: 8px; }
 
 </div>
 
-<script src="../tools.js"></script>
+<script src="../tools.js?v=2"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -665,16 +697,30 @@ details .btns { margin-top: 8px; }
       var i = find(cur, g);
       return i < 0 ? [] : cur[i].slice(g.label.length + 1).split(SEP).map(function (x) { return x.trim(); }).filter(Boolean);
     }
+    // Each group folds (2026-12-10: the lists ran three phone screens).
+    // A folded group still shows what is picked in it, so a tap takes it
+    // out; its heading opens the rest.
     function sync() {
       var cur = lines(box.value);
       groups.forEach(function (g) {
-        var on = picked(cur, g);
-        g.chips.forEach(function (b) { b.setAttribute('aria-pressed', on.indexOf(b.textContent) >= 0 ? 'true' : 'false'); });
+        var on = picked(cur, g), open = g.head.getAttribute('aria-expanded') === 'true';
+        g.chips.forEach(function (b) {
+          var p = on.indexOf(b.textContent) >= 0;
+          b.setAttribute('aria-pressed', p ? 'true' : 'false');
+          b.hidden = !open && !p;
+        });
+        g.row.hidden = !open && !on.length;
+        g.count.textContent = on.length ? '已選 ' + on.length : '';
       });
     }
     groups.forEach(function (g) {
-      var head = document.createElement('div'); head.className = 'grp'; head.textContent = g.name + (g.one ? '（選一個）' : g.label ? '（可多選）' : '');
-      var row = document.createElement('div'); row.className = 'row';
+      var head = document.createElement('button'); head.type = 'button'; head.className = 'grp fold';
+      head.setAttribute('aria-expanded', 'false');
+      head.appendChild(document.createTextNode(g.name + (g.one ? '（選一個）' : g.label ? '（可多選）' : '')));
+      g.count = document.createElement('span'); g.count.className = 'n'; head.appendChild(g.count);
+      head.onclick = function () { head.setAttribute('aria-expanded', head.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); sync(); };
+      g.head = head;
+      var row = document.createElement('div'); row.className = 'row'; g.row = row;
       g.chips = [];
       g.items.forEach(function (t) {
         var b = document.createElement('button');
@@ -704,6 +750,7 @@ details .btns { margin-top: 8px; }
       wrap.appendChild(head); wrap.appendChild(row);
     });
     box.addEventListener('input', sync);
+    sync();
     pickers.push(sync);
   }
   picker('i', 'info-chips', INFO);
@@ -801,6 +848,10 @@ details .btns { margin-top: 8px; }
     var r = document.querySelector('input[name="k"]:checked');
     return r ? r.value : 'new';
   }
+  // 已完成的課程: open for a returning student, or whenever something is in it
+  function doneOpen() {
+    $('done-box').open = mode() === 'renew' || !!($('sd').value || $('ed').value || $('hr').value.trim());
+  }
   function showMode() {
     var renew = mode() === 'renew';
     $('f').classList.toggle('mode-renew', renew);
@@ -828,7 +879,7 @@ details .btns { margin-top: 8px; }
     grow($('x'));
   }
   document.querySelectorAll('input[name="k"]').forEach(function (r) {
-    r.addEventListener('change', function () { showMode(); loyal(mode() === 'renew'); update(); });
+    r.addEventListener('change', function () { showMode(); doneOpen(); loyal(mode() === 'renew'); update(); });
   });
 
   // ---- 學員頁要顯示的內容 (UX pass, 2026-12-03): every show/hide switch
@@ -1141,7 +1192,7 @@ details .btns { margin-top: 8px; }
     }
     box.hidden = months.length < 2;
     $('sc-clear').hidden = !sched.length;
-    $('sc-load').textContent = sched.length ? '重新從上課時間表帶入' : '從上課時間表帶入';
+    $('sc-load').textContent = sched.length ? '重新帶入' : '從上課時間表帶入';
     var kept = scKept(), cls = kept.filter(function (e) { return !e[4]; }), offs = kept.length - cls.length;
     var p = $('sc-sum');
     p.className = 'sc-sum';
@@ -1223,13 +1274,16 @@ details .btns { margin-top: 8px; }
       var li = document.createElement('li'), b = document.createElement('b'), t = document.createElement('span');
       var off = !!vOff['ts:' + (i + 1)];
       // numbered as the student will see them; a time taken off is greyed
-      b.textContent = off ? '–' : ++shown; t.textContent = slotText(e) + (off ? '（不顯示）' : '');
+      b.textContent = off ? '–' : ++shown;
+      var z = slotText(e), cut = z.indexOf('　'), m = z.slice(cut + 1).match(/^(.*?)(（[^（]*起）)?$/);
+      t.textContent = z.slice(0, cut + 1);
+      [m[1], m[2], off ? '（不顯示）' : ''].forEach(function (x) { if (x) { var w = document.createElement('span'); w.className = 'nw'; w.textContent = x; t.appendChild(w); } });
       li.className = off ? 'off' : '';
       li.appendChild(b); li.appendChild(t); ol.appendChild(li);
     });
     ol.hidden = !slotsIn.length;
     $('ts-clear').hidden = !slotsIn.length;
-    $('ts-load').textContent = slotsIn.length ? '重新從時段選項帶入' : '從時段選項帶入';
+    $('ts-load').textContent = slotsIn.length ? '重新帶入' : '從時段選項帶入';
     $('ts-sum').className = 'sc-sum';
     $('ts-sum').textContent = !slotsIn.length ? '先在時段選項排好時段，再按這裡。'
       : !shown ? '時段都設成不顯示了，學員頁不會出現時段。到下面「學員頁要顯示的內容」可以打開。'
@@ -1338,14 +1392,14 @@ details .btns { margin-top: 8px; }
     else $('ed-seen').hidden = true;
   }
   // → Promise of { url, code } — or { url: long link, fallback } when the API isn't there
+  var passNow = '';
   function makeShort() {
     var h = curH, code = editing && $('keep').checked ? editing.code : null;
     if (last && last.h === h && (!code || last.code === code)) return Promise.resolve({ url: shortUrl(last.code), code: last.code });
-    var pass = getPass();
-    if (!pass) {
-      pass = (prompt('請輸入短連結密碼。\n第一次使用時，你輸入的就會成為密碼（至少 6 個字），之後這台裝置會記住。') || '').trim();
-      if (!pass) return Promise.reject('cancel');
-    }
+    // asked by copyLink inside the page when this device has none (2026-12-10)
+    var pass = getPass() || passNow;
+    passNow = '';
+    if (!pass) return Promise.reject('cancel');
     return fetch(location.origin + '/api/c', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-course-pass': pass },
@@ -1460,6 +1514,7 @@ details .btns { margin-top: 8px; }
     drawSched();
     slotsIn = (Array.isArray(d.ts) ? d.ts : []).filter(okSlot).slice(0, 6);
     drawSlotsIn();
+    doneOpen();
     update();
     document.querySelectorAll('textarea').forEach(grow);
   }
@@ -1538,6 +1593,15 @@ details .btns { margin-top: 8px; }
   // ClipboardItem holding a promise; elsewhere writeText after the fetch works.
   function copyLink(b, wrap) {
     if (!longUrl) return;
+    // no passcode on this device yet: ask first, then copy from 確定's own
+    // tap, which iPhone needs for the clipboard
+    if (SHORT && !getPass() && !passNow && !(last && last.h === curH)) {
+      coursePass('請輸入短連結密碼', '第一次使用時，你輸入的就會成為密碼（至少 6 個字），之後這台裝置會記住。', function (p) {
+        if (!p) return;
+        passNow = p; copyLink(b, wrap);
+      });
+      return;
+    }
     var label = b.textContent;
     var job = SHORT ? makeShort() : Promise.resolve({ url: longUrl });
     var text = job.then(function (r) { return wrap ? wrap(r.url) : r.url; });

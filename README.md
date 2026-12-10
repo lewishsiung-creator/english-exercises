@@ -7677,7 +7677,24 @@ a form where Lewis types a student's name and class time and gets that page.
   `th` (`["h","s","e","2"]`); the times left are numbered 1, 2… again on the
   student's page, and the generator's list numbers them the same way and
   greys the ones taken off. With every time off and no 上課時間, the link
-  is not ready. 「重新從時段選項帶入」 and 「不放時段」 forget the chips.
+  is not ready. 「重新帶入」 and 「不放時段」 forget the chips.
+- **UI pass, 2026-12-10** (Lewis asked for a web engineer's look, UI
+  first). Student page: with 時段 to choose from, 下一步's step 2 reads
+  「從上方的上課時段選一個，回覆我時段號碼。」; a time and 「（1/4 起）」 never
+  break inside (`.nw`); `text-wrap: pretty` on the body keeps a single
+  character off the last line (newer browsers only, iOS 26 on); 學習成果's
+  lone card (or the last of an odd number) takes the row (`.stat.wide`,
+  set in JS — `:only-child` counted hidden cards). Generator: the
+  學員相關資訊 and 學習目標 groups fold behind their headings (a folded group
+  still shows its picked chips, and the heading says 已選 N) — the lists
+  ran three phone screens; paired buttons share a row (`.btns.pair`,
+  「重新帶入」 once loaded); 已完成的課程 is a `<details>` (open for
+  舊學員續課 or when filled); 編輯舊連結 moved up into step 1. Every /course/
+  tool: the phone's sideways tool links fade at the edge that hides more
+  (`more-l`/`more-r` from tools.js); the passcode is asked in an in-page
+  box with dots and 顯示 (`coursePass` in tools.js), not `prompt()` — the
+  generator asks before the copy and copies from 確定's own tap, which
+  iPhone needs for the clipboard. course.css `?v=20`, tools.js `?v=2`.
 - **已完成時數** (optional, key `h`; called 上課時數 until 2026-11-21, when
   Lewis made it the finished course's hours and it moved into the dates box)
   shows under 上課安排 as 「20 小時」 when it is a plain number, as typed
