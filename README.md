@@ -5250,7 +5250,7 @@ carefully. The session was recorded and the captions are automatic, so the
 block holds only the lines that were clearly transcribed. Where the captions
 were plainly garbled — SAP as "SEP", SOP as "SLP", Claude Code as "Cloud
 Code" — nothing was reconstructed from memory, and the rule is written into the
-header comment of [`public/nikky/content.js`](public/nikky/content.js). The ten
+header comment of [`public/nikky/notebook.js`](public/nikky/notebook.js). The ten
 sentences that survived that filter are real ones, which is the whole value of
 the block.
 
@@ -5315,6 +5315,31 @@ session 3 runs A–F: the reflection, what changed in her English, the language,
 what stands out, practice, speaking. Sessions 1 and 2 have no parts and need
 none — the block is additive, and a session without one renders exactly as
 before.
+
+Session 4 (4 December 2026) is the first report back from the new job, three
+weeks in: a familiar company, unfamiliar work — quality management on the
+warehouse floor and the audits that check it — plus a customer-service team
+going through turnover and a redivision of duties. It runs A–F like session 3
+and turns on the image she reached for herself, *a bridge between the warehouse
+team and the auditors*, with a `note` pushing back on it: a bridge that only
+carries one way is a funnel, and the harder half of the job is carrying the
+floor's answer back up in language an auditor accepts.
+
+**Its source is a ChatGPT page, not a handout** — a summary Lewis had ChatGPT
+build from the Zoom transcripts of two lessons, which pairs each spoken sentence
+with a natural version. That makes session 4's `fix` block six genuine
+corrections, all of them from the recording: *there are a lot of information*,
+*can you summary*, *communicate bridge between these two*, a blueprint *of*
+rather than *for*, *I can feel that* for *I can tell*, and a sentence that
+restarted itself three times. None of them is a register upgrade.
+
+**The same page covers session 3 as well, and that added a second `fix` block
+there** — four sentences from the 13 November recording, beside the three that
+came from the handout. Two more sentences the source offers are deliberately
+left out: both are lines she *read aloud* from her own script, the source itself
+says both were already natural, and both are already on the page verbatim in
+Part A. A session can carry two `fix` blocks with different sources; it cannot
+carry a ✕ against a sentence that was right.
 
 ### It was sealed for a day, and the filename still shows it
 

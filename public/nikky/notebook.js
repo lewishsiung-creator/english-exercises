@@ -79,6 +79,17 @@
    Ken's rule about an AI rewrite: a block is only worth having if every line in
    it means what the mark says it means.
 
+   Session 3 gained a SECOND `fix` block later, from the recording of the same
+   lesson rather than from the handout: four sentences she said while thinking
+   out loud. The source also offered two sentences she read aloud from her own
+   script, and those are deliberately left out — the source itself says both
+   were already natural, and both are already on the page verbatim in Part A.
+
+   Session 4's `fix` block is six sentences from the recording, all of them
+   genuine: a countable/uncountable error, a noun used as a verb, a verb
+   collocation, a missing subject, and two sentences that restarted themselves
+   while she searched for the words. Nothing in it is a register upgrade.
+
    THE COMPANY IS NOT NAMED
    ------------------------
    Session 3's source names her employer in its title, its questions and
@@ -1427,6 +1438,40 @@ const NOTEBOOK = {
         },
 
         {
+          t: 'fix',
+          en: 'Four sentences from the recording',
+          zh: '錄音裡的四句話',
+          hintEn: 'These are from the conversation itself, not from the handout — what you actually said while you were thinking out loud. Tap one to see the version to use when the thinking is already done.',
+          hintZh: '這四句來自課堂的對話本身，不是講義——是你一邊思考、一邊說出來的句子。點一下，看看「想清楚之後」該用的說法。',
+          items: [
+            {
+              wrong: 'In my mind, it’s very — there are lots of things. So it’s hard for me to organize it.',
+              right: 'I had a lot on my mind, so it was hard to organize my thoughts.',
+              whyEn: '“I have a lot on my mind” is the fixed phrase for a head that is too full, and “organize my thoughts” names what you were trying to do. “Organize it” leaves the listener looking for the thing — files? a folder? — when what you meant was the thinking.',
+              whyZh: 'I have a lot on my mind 是「腦袋裡塞了太多事」的固定說法，而 organize my thoughts 說出了你當時真正在做的事。organize it 會讓聽的人去找那個「它」——檔案？資料夾？——但你指的其實是「想法」。',
+            },
+            {
+              wrong: 'So it looks, yeah, really like a flashback in a movie.',
+              right: 'It felt like a flashback in a movie.',
+              whyEn: 'The image was yours and it was a good one — keep it. But a memory is something you feel, not something you look at, so “it felt like” is the verb. “It looks like” would describe how it appeared to somebody else.',
+              whyZh: '這個比喻是你自己想到的，而且很好——請留著。只是回憶是「感覺到的」，不是「看到的」，所以動詞要用 it felt like。it looks like 會變成在描述「別人看起來覺得怎樣」。',
+            },
+            {
+              wrong: 'Even though the title is the same, it’s the same as manager, but the package, the job grade is totally different.',
+              right: 'I’ll still have the same title, but my job grade will be higher, and my responsibilities will be broader.',
+              whyEn: 'The content was right; the sentence just repeated itself while you searched for the words. Say the same part once, then say what changed — and say which way it changed. “Totally different” tells me there is a difference but not that it is an improvement, which is the whole point.',
+              whyZh: '內容是對的，只是你在找字的時候，句子重複了自己。相同的部分說一次，然後說「改變的是什麼」——而且要說清楚是往哪個方向改變。totally different 只告訴我「不一樣」，沒告訴我「變好了」，而那才是重點。',
+            },
+            {
+              wrong: 'That’s why all the process is very smooth and very quickly confirmed. Get everything is done in within 2 weeks.',
+              right: 'The whole process went smoothly, and everything was finalized within two weeks.',
+              whyEn: 'Three things. “The whole process”, not “all the process”. A process “goes smoothly” — the adverb does the work, so you do not need “is very smooth”. And “in within” is two prepositions where one will do: within two weeks.',
+              whyZh: '三件事。要說 the whole process，不是 all the process。流程是 goes smoothly——用副詞就夠了，不需要 is very smooth。而 in within 是把兩個介系詞疊在一起，只要一個就好：within two weeks。',
+            },
+          ],
+        },
+
+        {
           t: 'part',
           n: 'C',
           en: 'The language, card by card',
@@ -1836,5 +1881,471 @@ const NOTEBOOK = {
         },
       ],
     },
+    {
+      id: 's4',
+      n: 4,
+      date: '2026-12-04',
+      dateEn: '4 December 2026',
+      dateZh: '2026 年 12 月 4 日',
+      en: 'The bridge between the floor and the audit',
+      zh: '現場與稽核之間的那座橋',
+
+      focus: [
+        { en: 'A familiar place, unfamiliar work', zh: '熟悉的地方，不熟悉的工作' },
+        { en: 'Quality and compliance', zh: '品質與合規' },
+        { en: 'Rebuilding a team', zh: '團隊重組' },
+        { en: 'From blueprint to practice', zh: '從藍圖到落地' },
+      ],
+
+      blocks: [
+        {
+          t: 'lead',
+          en: 'Three weeks into the new role, and the shape of it is already clear: the place is familiar, the work is not. You are between the people on the warehouse floor and the people who audit them, and neither side describes the same situation the same way.',
+          zh: '新職位上了三個星期，形狀已經清楚了：地方是熟悉的，工作不是。你站在倉儲現場的同仁和稽核人員之間，而這兩邊，描述同一件事的方式並不相同。',
+        },
+
+        {
+          t: 'link',
+          href: '#s3',
+          en: 'What you wrote three weeks ago',
+          zh: '三個星期前你寫下的東西',
+          noteEn: 'Session 3 ended with a plan: go back to an industry you know, take a role in quality compliance, and keep a beginner’s mindset while using the judgment you already have. This session is the first report on how that is going — so it is worth reading the last two paragraphs of your reflection beside it.',
+          noteZh: '第三堂課結束時留下了一個計畫：回到一個你熟悉的產業、接下一個品質合規的職位，並且在運用既有判斷力的同時，保持初學者的心態。這一堂課是這個計畫的第一份進度報告——所以值得把你那篇反思的最後兩段，拿來對照著讀。',
+        },
+
+        {
+          t: 'summary',
+          en: 'Returning to a company you know takes one problem off the table and puts a different one on it. You do not have to learn who decides what, or where anything is kept. But you do have to learn a job nobody there has seen you do, in front of people who remember you doing a different one — and that is a harder position than being new, not an easier one.',
+          zh: '回到一間你熟悉的公司，拿走了一個問題，卻放上了另一個。你不必再學誰決定什麼、東西放在哪裡。但你得在一群記得你做另一份工作的人面前，學一份他們沒看過你做的工作——而那個位置，比「全新的人」更難，不是更簡單。',
+        },
+
+        {
+          t: 'part',
+          n: 'A',
+          en: 'What we talked about',
+          zh: '這次談了什麼',
+        },
+
+        {
+          t: 'note',
+          en: 'A familiar company, unfamiliar work',
+          zh: '熟悉的公司，不熟悉的工作',
+          bodyEn: 'Two kinds of learning are running at once. One is re-entry: the company, the products, the business you already half-know. The other is new ground — quality management on the warehouse floor, and the audits that check it. You described your own role as a bridge between the floor and the auditors, and you put the steps in the right order: first understand how each side sees the same thing, then help them talk about it. Not translate, and not take sides. Understand first.',
+          bodyZh: '有兩種學習同時在進行。一種是「重新進入」：公司、產品、你已經半熟悉的業務。另一種是全新的領域——倉儲現場的品質管理，以及檢查它的稽核。你把自己的角色形容成現場和稽核之間的一座橋，而你把步驟排對了：先理解雙方怎麼看同一件事，再協助他們對話。不是去翻譯，也不是去選邊。先理解。',
+        },
+
+        {
+          t: 'note',
+          en: 'The blueprint, and then the conversations',
+          zh: '先有藍圖，再有一場一場的談話',
+          bodyEn: 'The customer-service team is going through turnover and a redivision of duties. You used AI the way it is actually useful: you poured in scattered information, used it to work out what the real problem was, and came out with a blueprint for the reorganisation. Then you started the part no tool can do for you — talking to each person about how it gets put into practice. The blueprint is the easy half. The sequence matters, though: a plan you can draw is a plan you can explain, and a plan you cannot explain never goes live.',
+          bodyZh: '客服團隊正在經歷人員異動和重新分工。你用 AI 的方式，正是它真正有用的方式：把零散的資訊丟進去，靠它釐清真正的問題是什麼，然後產出一份重組的藍圖。接著你開始做那件沒有任何工具能替你做的事——和每一個人談，這件事要怎麼落地。藍圖是比較容易的那一半。不過順序很重要：畫得出來的計畫，才解釋得出來；解釋不出來的計畫，永遠不會上線。',
+        },
+
+        {
+          t: 'quote',
+          en: 'I can act as a bridge between the warehouse team and the auditors.',
+          zh: '我可以成為倉儲團隊和稽核人員之間的一座橋。',
+          by: 'Nikky, on the new role 談新職位時所說',
+        },
+
+        {
+          t: 'note',
+          en: 'The old experience is not in the way',
+          zh: '舊的經驗不是阻礙',
+          bodyEn: 'Communication, collaboration, problem-solving, adaptability — in session 1 these were four separate things you were working on. Here they compound: you can hear what the floor means, you can hear what the auditor means, and you can get the two into one room because you have done both kinds of job. We also tried something in class: one set of material, produced in two versions — one for the quality team, one for the people on the floor. That was a demonstration, not a decision; whether it is worth doing for real is your call once you know how each side reads.',
+          bodyZh: '溝通、協作、解決問題、適應力——在第一堂課裡，這是你分別在處理的四件事。到了這裡，它們互相加乘：你聽得懂現場在說什麼，也聽得懂稽核在說什麼，而你能把兩邊放進同一個房間，因為這兩種工作你都做過。課堂上我們也試了一件事：同一份教材，做成兩個版本——一個給品質團隊，一個給現場的同仁。那是示範，不是決定；真的要不要這樣做，等你更清楚兩邊各自怎麼讀之後，由你判斷。',
+        },
+
+        {
+          t: 'part',
+          n: 'B',
+          en: 'Six sentences from the recording',
+          zh: '錄音裡的六句話',
+        },
+
+        {
+          t: 'fix',
+          en: 'What you said, and the version to keep',
+          zh: '你說的話，以及值得留下的版本',
+          hintEn: 'All six are sentences you said while you were working the idea out, which is exactly when English gets loose. Tap one to see the tidy version — read the correction aloud twice, because speed is the only thing that fixes a spoken habit.',
+          hintZh: '這六句都是你在「把想法想出來」的過程中說的，而那正是英文最容易鬆掉的時刻。點一下看整理過的版本——訂正請唸出聲兩次，因為口語習慣只能靠流暢度改掉。',
+          items: [
+            {
+              wrong: 'What I can feel is I treat my job, I can feel that it’s a new mindset of myself.',
+              right: 'I can tell I’m approaching my work with a different mindset now.',
+              whyEn: '“I can feel that…” is for physical sensation or strong emotion; for noticing something about yourself, English says “I can tell”. And a mindset is something you approach work with, not something you have “of yourself”.',
+              whyZh: 'I can feel that… 用在身體的感受或強烈的情緒上；要說「我察覺到自己有某種變化」，英文會說 I can tell。另外，mindset 是你「帶著它去面對工作」，不是 of myself 那樣擁有的東西。',
+            },
+            {
+              wrong: 'There are a lot of information.',
+              right: 'There’s a lot of information to take in.',
+              whyEn: '“Information” is uncountable in English, so it takes “is”, never “are” — a lot of information, much information, a piece of information. And “to take in” adds what you actually meant: not that it exists, but that it has to go into your head.',
+              whyZh: 'information 在英文裡是不可數名詞，所以要配 is，絕不用 are——a lot of information、much information、a piece of information。而 to take in 補上了你真正想說的：不是「資訊存在」，而是「這些都得進到你的腦袋裡」。',
+            },
+            {
+              wrong: 'I look back, I look back, the previous I stayed here, when I seen things in that way, and now I see, look at the same thing in this way.',
+              right: 'When I look back on my first time at the company, I realize I see the same things differently now.',
+              whyEn: 'The thought is a good one and it survived three restarts. Two fixes make it land: “look back on” something, and “my first time at the company” for the earlier period. Then say the comparison once — I see the same things differently now — instead of building it twice.',
+              whyZh: '這個想法很好，而且撐過了三次重新開始。兩個修正就能讓它落地：look back on something，以及用 my first time at the company 來指前一段時期。然後把比較說一次——I see the same things differently now——而不要搭兩遍。',
+            },
+            {
+              wrong: 'Communicate bridge between these two, between two of these.',
+              right: 'I can act as a bridge between the warehouse team and the auditors.',
+              whyEn: '“Bridge” is the noun you wanted, and the verb that goes with it is “act as” or “serve as” — not “communicate”. Then name the two sides. “These two” is clear to you because you can see them; the listener cannot.',
+              whyZh: 'bridge 是你要的那個名詞，而搭配它的動詞是 act as 或 serve as，不是 communicate。接著要把兩邊指名出來。these two 對你來說很清楚，因為你看得見它們；聽的人看不見。',
+            },
+            {
+              wrong: 'Can you summary, can you summary, this two week, for my…',
+              right: 'Could you summarize the past two weeks for me?',
+              whyEn: '“Summary” is the noun, “summarize” is the verb — the one you need after “Could you”. And it is “the past two weeks”, plural, because there are two of them.',
+              whyZh: 'summary 是名詞，summarize 是動詞——在 Could you 後面要用的是動詞。另外要說 the past two weeks，用複數，因為有兩個星期。',
+            },
+            {
+              wrong: 'So, right now, I have a blueprint, I have a plan of… make the blueprint go live.',
+              right: 'I now have a blueprint for the reorganization, and I’m starting to put it into practice.',
+              whyEn: '“A blueprint for something”, not “of”. “Go live” was a good instinct — it is real business English — but it belongs to systems and services: the new system goes live on Monday. A plan you put into practice, or roll out.',
+              whyZh: '要說 a blueprint for something，不是 of。go live 的直覺很好——那是真正的商業英文——但它屬於系統和服務：the new system goes live on Monday。計畫則是 put into practice，或是 roll out。',
+            },
+          ],
+        },
+
+        {
+          t: 'part',
+          n: 'C',
+          en: 'The language, card by card',
+          zh: '語言，一張一張看',
+        },
+
+        {
+          t: 'phrases',
+          en: 'Quality, compliance and the audit',
+          zh: '品質、合規與稽核',
+          items: [
+            {
+              en: 'quality compliance',
+              zh: '品質合規',
+              eg: 'My new role covers quality compliance as well as team management.',
+              egZh: '我的新職位除了團隊管理，還涵蓋品質合規。',
+            },
+            {
+              en: 'on the warehouse floor',
+              zh: '在倉儲現場',
+              eg: 'The procedure looks simple on paper, but it is harder on the warehouse floor.',
+              egZh: '這個程序寫在紙上看起來很簡單，但在倉儲現場要難得多。',
+            },
+            {
+              en: 'an internal audit',
+              zh: '內部稽核',
+              eg: 'We have an internal audit in March, so I need the records in order before then.',
+              egZh: '我們三月有一次內部稽核，所以在那之前我需要把紀錄整理好。',
+            },
+            {
+              en: 'act as a bridge between A and B',
+              zh: '成為 A 與 B 之間的橋樑',
+              eg: 'Part of my job is to act as a bridge between the floor and the auditors.',
+              egZh: '我工作的一部分，是成為現場和稽核人員之間的橋樑。',
+            },
+            {
+              en: 'see the same thing differently',
+              zh: '看同一件事的方式不同',
+              eg: 'The two teams are not disagreeing — they simply see the same thing differently.',
+              egZh: '這兩個團隊並不是意見不同，他們只是看同一件事的方式不一樣。',
+            },
+            {
+              en: 'a lot to take in',
+              zh: '需要吸收的東西很多',
+              eg: 'There was a lot to take in during my first two weeks.',
+              egZh: '前兩個星期有非常多東西要吸收。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'A plan, and getting it to happen',
+          zh: '一份計畫，以及讓它成真',
+          items: [
+            {
+              en: 'a blueprint for something',
+              zh: '某件事的藍圖',
+              eg: 'I now have a blueprint for the reorganization.',
+              egZh: '我現在有了一份重組的藍圖。',
+            },
+            {
+              en: 'put a plan into practice',
+              zh: '把計畫落實執行',
+              eg: 'Drawing the plan took two days; putting it into practice will take two months.',
+              egZh: '畫出這份計畫花了兩天；把它落實執行會花上兩個月。',
+            },
+            {
+              en: 'roll something out',
+              zh: '逐步推行某件事',
+              eg: 'We will roll the new process out one team at a time.',
+              egZh: '我們會一個團隊、一個團隊地推行這個新流程。',
+            },
+            {
+              en: 'reassign duties',
+              zh: '重新分配職務',
+              eg: 'Before I reassign duties, I want to hear what each person wants to take on.',
+              egZh: '在重新分配職務之前，我想先聽聽每個人想承擔什麼。',
+            },
+            {
+              en: 'staff turnover',
+              zh: '人員異動／流動',
+              eg: 'High staff turnover is the reason the knowledge was never written down.',
+              egZh: '人員流動率高，正是這些知識從來沒有被寫下來的原因。',
+            },
+            {
+              en: 'walk someone through something',
+              zh: '帶某人逐步走過某件事',
+              eg: 'I walked each team member through the part of the plan that affects them.',
+              egZh: '我帶每一位團隊成員逐步看過計畫中和他們有關的那一部分。',
+            },
+            {
+              en: 'get buy-in from someone',
+              zh: '取得某人的認同與支持',
+              eg: 'A blueprint is worth nothing until you get buy-in from the people doing the work.',
+              egZh: '在取得實際做事的人的認同之前，一份藍圖沒有任何價值。',
+            },
+            {
+              en: 'approach something with a different mindset',
+              zh: '用不同的心態面對某件事',
+              eg: 'I can tell I am approaching my work with a different mindset now.',
+              egZh: '我可以察覺到，自己現在是用不同的心態在面對工作。',
+            },
+          ],
+        },
+
+        {
+          t: 'part',
+          n: 'D',
+          en: 'The one thing to push further',
+          zh: '還可以再推進的一件事',
+        },
+
+        {
+          t: 'note',
+          en: 'A bridge has to carry weight in both directions',
+          zh: '一座橋，兩個方向都要承重',
+          bodyEn: 'Calling yourself a bridge is the right idea, and it has a trap in it. A bridge that only carries one way is a funnel: the audit requirements go down to the floor, and nothing comes back up. The part of the job that is harder — and the part only you can do, because you have worked both sides — is carrying the floor’s answer back to the auditors in language they accept. Not “they said it is not practical”, but which step costs how long, and what would satisfy the same requirement. That sentence is worth preparing before you need it.',
+          bodyZh: '把自己比喻成一座橋，想法是對的，但裡面有一個陷阱。只往一個方向承重的橋，其實是一個漏斗：稽核的要求往下送到現場，而上面什麼都沒回來。這份工作比較難的那一部分——也是只有你能做的那一部分，因為兩邊你都做過——是把現場的回答，用稽核能接受的語言帶回去。不是「他們說這不切實際」，而是哪一個步驟要花多少時間、以及什麼做法能滿足同一項要求。那句話，值得在需要它之前先準備好。',
+        },
+
+        {
+          t: 'note',
+          en: 'Say “different”, then say which way',
+          zh: '說「不一樣」，接著說「哪裡不一樣」',
+          bodyEn: 'Twice in this session a sentence stopped at the word “different”. The job grade is totally different. I see the same thing in this way. Both times the information the listener needed was the direction: higher, broader, more carefully, less anxiously. In an appraisal or an interview, “different” on its own sounds like something you are choosing not to say. One extra word fixes it, and it is usually a comparative.',
+          bodyZh: '這一堂課裡，有兩次句子停在「不一樣」這個字上。職等完全不一樣。我現在用這種方式看同一件事。兩次，聽的人真正需要的資訊都是「方向」：更高、更廣、更謹慎、更不焦慮。在考核或面試裡，只說 different，聽起來像是你選擇不說出口。多一個字就能補起來，而那個字通常是一個比較級。',
+        },
+
+        {
+          t: 'part',
+          n: 'E',
+          en: 'Practice',
+          zh: '練習',
+        },
+
+        {
+          t: 'match',
+          en: 'Match the phrase',
+          zh: '配對片語',
+          hintEn: 'Click the Chinese on the left, then its English partner on the right.',
+          hintZh: '先點左邊的中文，再點右邊對應的英文。',
+          pairs: [
+            { a: '成為兩者之間的橋樑', b: 'act as a bridge between' },
+            { a: '在倉儲現場', b: 'on the warehouse floor' },
+            { a: '把計畫落實執行', b: 'put a plan into practice' },
+            { a: '取得某人的認同', b: 'get buy-in from someone' },
+            { a: '重新分配職務', b: 'reassign duties' },
+            { a: '需要吸收的東西很多', b: 'a lot to take in' },
+            { a: '帶某人逐步走過', b: 'walk someone through' },
+            { a: '人員異動', b: 'staff turnover' },
+          ],
+        },
+
+        {
+          t: 'gap',
+          en: 'Finish the sentence',
+          zh: '完成句子',
+          items: [
+            {
+              text: 'There ___ a lot of information to take in during my first month.',
+              textZh: '我的第一個月有非常多資訊要吸收。',
+              options: ['was', 'were', 'have'],
+              answer: 0,
+              why: {
+                en: '“Information” is uncountable, so it behaves like a single thing: there is a lot of information, there was a lot of information. “Were” would need a countable plural — there were a lot of documents.',
+                zh: 'information 是不可數名詞，所以它的行為像單數：there is a lot of information、there was a lot of information。要用 were，後面得是可數的複數——there were a lot of documents。',
+              },
+            },
+            {
+              text: 'My job is to ___ a bridge between the warehouse team and the auditors.',
+              textZh: '我的工作是成為倉儲團隊和稽核人員之間的一座橋。',
+              options: ['act as', 'communicate', 'make'],
+              answer: 0,
+              why: {
+                en: '“Act as” or “serve as” is the verb that goes with a role: act as a bridge, act as a translator, serve as a point of contact. “Make a bridge” is literal construction.',
+                zh: 'act as 或 serve as 是搭配「角色」的動詞：act as a bridge、act as a translator、serve as a point of contact。make a bridge 則是字面上「造一座橋」。',
+              },
+            },
+            {
+              text: 'I now have a blueprint ___ the reorganization.',
+              textZh: '我現在有了一份重組的藍圖。',
+              options: ['for', 'of', 'to'],
+              answer: 0,
+              why: {
+                en: 'A blueprint is for the thing it will produce — a blueprint for a building, for a reorganisation. “A blueprint of” would mean a drawing that depicts something that already exists.',
+                zh: 'blueprint 是「為了它將要產生的東西」而存在——a blueprint for a building、for a reorganisation。a blueprint of 會變成「描繪某個已經存在的東西的圖」。',
+              },
+            },
+            {
+              text: 'Could you ___ the past two weeks for me?',
+              textZh: '可以幫我總結過去這兩個星期嗎？',
+              options: ['summarize', 'summary', 'summarizing'],
+              answer: 0,
+              why: {
+                en: 'After “Could you” comes the base form of a verb, and the verb here is “summarize”. “Summary” is the noun — you could ask for a summary of the past two weeks instead.',
+                zh: 'Could you 後面接動詞原形，而這裡的動詞是 summarize。summary 是名詞——你也可以改成 ask for a summary of the past two weeks。',
+              },
+            },
+            {
+              text: 'I can ___ I am approaching my work with a different mindset now.',
+              textZh: '我可以察覺到，自己現在是用不同的心態在面對工作。',
+              options: ['tell', 'feel', 'look'],
+              answer: 0,
+              why: {
+                en: '“I can tell” is for noticing or recognising something, including about yourself. “I can feel” is for sensation and strong emotion — I can feel the cold, I can feel the tension in the room.',
+                zh: 'I can tell 用在「察覺、看得出來」，包括察覺自己。I can feel 用在身體的感覺和強烈的情緒——I can feel the cold、I can feel the tension in the room。',
+              },
+            },
+            {
+              text: 'The two teams are not disagreeing; they simply ___ the same thing differently.',
+              textZh: '這兩個團隊並不是意見不同，他們只是看同一件事的方式不一樣。',
+              options: ['see', 'look', 'watch'],
+              answer: 0,
+              why: {
+                en: '“See” is for how something registers with you — how you understand it. “Look at” is the physical act of directing your eyes, and “watch” is following something over time.',
+                zh: 'see 指的是「某件事在你心裡是怎麼成形的」——也就是你怎麼理解它。look at 是把眼睛轉過去的動作，watch 則是持續地看著某件事發展。',
+              },
+            },
+          ],
+        },
+
+        {
+          t: 'poll',
+          en: 'Where do you stand?',
+          zh: '你的立場是什麼？',
+          hintEn: 'There is no right answer — take a side and say why.',
+          hintZh: '沒有標準答案：選一邊，並說明理由。',
+          items: [
+            { en: 'Returning to a company you used to work for is harder than joining a new one.', zh: '回到一間你以前待過的公司，比加入一間新公司更難。' },
+            { en: 'In a quality role, your job is to enforce the standard, not to negotiate it.', zh: '在品質的職位上，你的工作是執行標準，而不是去協商它。' },
+            { en: 'A reorganisation should be explained to the team only once the plan is final.', zh: '團隊重組應該等計畫定案之後，才向團隊說明。' },
+            { en: 'The person who understands both sides should not be the one who decides.', zh: '同時理解雙方的那個人，不應該是做決定的那個人。' },
+          ],
+        },
+
+        {
+          t: 'part',
+          n: 'F',
+          en: 'Speaking',
+          zh: '口說',
+        },
+
+        {
+          t: 'discuss',
+          en: 'Speaking practice',
+          zh: '口說練習',
+          items: [
+            {
+              en: 'The new role in one minute — if someone at the company asked what you actually do now, what would you say? Cover both halves: the team and the quality work.',
+              zh: '一分鐘說完新職位——如果公司裡有人問你現在實際做什麼，你會怎麼說？兩邊都要講到：團隊，以及品質的工作。',
+              starters: [
+                { en: 'My role covers two things: … and …', zh: '我的職位涵蓋兩件事：……和……' },
+                { en: 'On the quality side, I’m responsible for…', zh: '在品質這一塊，我負責……' },
+                { en: 'The part people don’t expect is…', zh: '大家沒想到的那一部分是……' },
+              ],
+            },
+            {
+              en: 'The two sides — describe one real situation where the floor and the auditors saw the same thing differently. What did each side actually mean?',
+              zh: '兩邊的視角——描述一個現場和稽核看同一件事卻看法不同的真實情況。兩邊各自真正的意思是什麼？',
+              starters: [
+                { en: 'From the floor’s point of view, …', zh: '從現場的角度來看，……' },
+                { en: 'What the auditor was really asking for was…', zh: '稽核真正要的其實是……' },
+                { en: 'They were not disagreeing about …, they were disagreeing about …', zh: '他們爭的不是……，而是……' },
+              ],
+            },
+            {
+              en: 'Carrying the answer back — how would you tell an auditor that a requirement is not workable as written, without saying “the team says it is not practical”?',
+              zh: '把答案帶回去——你會怎麼告訴稽核，某項要求照字面做不下去，而又不說「團隊說這不切實際」？',
+              starters: [
+                { en: 'As written, that step would take…', zh: '照目前的寫法，那個步驟會花……' },
+                { en: 'We can meet the same requirement by…', zh: '我們可以用……的方式滿足同一項要求。' },
+                { en: 'What I’d like to propose instead is…', zh: '我想提出的替代做法是……' },
+              ],
+            },
+            {
+              en: 'Explaining the blueprint — pick one part of the reorganisation and explain it to the person it affects most. What will change for them, and what will not?',
+              zh: '說明藍圖——選出重組計畫的一個部分，向最受影響的那個人說明。對他們來說，什麼會改變、什麼不會？',
+              starters: [
+                { en: 'What changes for you is…, and what stays the same is…', zh: '對你來說會改變的是……，不會變的是……' },
+                { en: 'The reason we are doing it this way is…', zh: '我們這樣做的原因是……' },
+                { en: 'I’d like to hear what you think before I finalise it.', zh: '在我把它定案之前，我想先聽聽你的想法。' },
+              ],
+            },
+            {
+              en: 'The mindset you noticed — you said you are approaching the work with a different mindset now. Different in which direction, and what does it look like on a bad day?',
+              zh: '你察覺到的那個心態——你說自己現在用不同的心態面對工作。是往哪個方向不同？在狀況不好的那一天，它看起來是什麼樣子？',
+              starters: [
+                { en: 'A year ago I would have…, and now I…', zh: '一年前我會……，而現在我……' },
+                { en: 'The clearest sign of it is…', zh: '最明顯的徵兆是……' },
+                { en: 'On a difficult day, the old habit that comes back is…', zh: '在不順利的那一天，會回來的舊習慣是……' },
+              ],
+            },
+            {
+              en: 'Using AI with judgment — you used it to turn scattered information into a blueprint. Which part of that work should stay yours, and why?',
+              zh: '有判斷地使用 AI——你用它把零散的資訊變成一份藍圖。這份工作裡，哪一部分應該仍然是你自己的？為什麼？',
+              starters: [
+                { en: 'It is useful for…, but not for…', zh: '它很適合用來……，但不適合……' },
+                { en: 'The part I would never hand over is…', zh: '我絕不會交出去的那一部分是……' },
+                { en: 'What it cannot know is…', zh: '它不可能知道的是……' },
+              ],
+            },
+          ],
+        },
+
+        {
+          t: 'task',
+          en: 'Homework: sixty to ninety seconds',
+          zh: '作業：六十到九十秒',
+          instructionEn: 'Record yourself answering question two or question three above, out loud, in sixty to ninety seconds. Use at least three phrases from the tick-list, and make sure every “different” in your answer is followed by which way. Send the recording on LINE.',
+          instructionZh: '錄下自己回答上面第二題或第三題的聲音，說六十到九十秒。至少用到清單上的三個片語，並且確認你答案裡每一個「不一樣」後面，都有說清楚是哪裡不一樣。錄好用 LINE 傳給我。',
+          prompts: [
+            { en: 'Question two is description. Question three is persuasion — harder, and more useful.', zh: '第二題是描述。第三題是說服——比較難，也比較有用。' },
+            { en: 'Say it once to get it out, then once more for speed. Send the second one.', zh: '先說一次把它講出來，再說一次求流暢。傳第二次的那個版本。' },
+          ],
+          checklist: [
+            { en: 'act as a bridge between', zh: '成為……之間的橋樑' },
+            { en: 'on the warehouse floor', zh: '在倉儲現場' },
+            { en: 'see the same thing differently', zh: '看同一件事的方式不同' },
+            { en: 'a lot to take in', zh: '需要吸收的東西很多' },
+            { en: 'put a plan into practice', zh: '把計畫落實執行' },
+            { en: 'get buy-in from someone', zh: '取得某人的認同' },
+            { en: 'walk someone through something', zh: '帶某人逐步走過某件事' },
+            { en: 'approach something with a different mindset', zh: '用不同的心態面對某件事' },
+          ],
+          frames: [
+            { en: 'From their point of view, ___.', zh: '從他們的角度來看，＿＿。' },
+            { en: 'What they were really asking for was ___.', zh: '他們真正要的其實是＿＿。' },
+            { en: 'We can meet the same requirement by ___.', zh: '我們可以用＿＿的方式滿足同一項要求。' },
+            { en: 'What changes for you is ___, and what stays the same is ___.', zh: '對你來說會改變的是＿＿，不會變的是＿＿。' },
+            { en: 'It’s different in that ___.', zh: '不一樣的地方在於＿＿。' },
+          ],
+        },
+      ],
+    },
+
   ],
 };
