@@ -49,11 +49,11 @@
       "runtimeArgs": [
         "-m",
         "http.server",
-        "8632",
+        "8675",
         "--directory",
         "/Users/lewisyhlin/Decks/vicky-modern-art"
       ],
-      "port": 8632
+      "port": 8675
     },
     {
       "name": "aaron-deck",
@@ -210,6 +210,71 @@
         "8765"
       ],
       "port": 8765
+    },
+    {
+      "name": "vicky-style-sample",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8640",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/private/tmp/claude-501/-Users-lewisyhlin-MyProjects/f4818ddb-72fa-466d-bf52-27b433d688b3/scratchpad/style-sample"
+      ],
+      "port": 8640
+    },
+    {
+      "name": "learning-corner",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8344",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "learning-corner/public"
+      ],
+      "port": 8344
+    },
+    {
+      "name": "magazine-reading",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8343",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "magazine-reading"
+      ],
+      "port": 8343
+    },
+    {
+      "name": "uncharted-storybook",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8346",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "uncharted-storybook"
+      ],
+      "port": 8346
+    },
+    {
+      "name": "ai-usage",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "ai-usage/server.js",
+        "8767"
+      ],
+      "port": 8767
     }
   ]
 }

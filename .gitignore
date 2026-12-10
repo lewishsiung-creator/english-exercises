@@ -56,3 +56,13 @@ anny-slides/
 # site of their own, its own repo. Moved out of public/ at Lewis's request so
 # they do not sit beside his students' pages.
 /learning-corner/
+
+# 英文雜誌精讀: copyrighted magazine text, published only as a private artifact
+magazine-reading/
+
+# A family storybook retelling a video game's story: private artifact only, never commit
+uncharted-storybook/
+
+# AI 用量: local usage page; reads private logs and keeps snapshots.json, never commit
+ai-usage/
+atomic-habits-notes/
