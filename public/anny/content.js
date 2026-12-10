@@ -61,11 +61,25 @@
 
    `fix` is the one block the other pages here do not have, and it is the reason
    a per-student notebook is worth keeping: it holds her own sentences,
-   corrected. Session 1 does not use it — the source for that lesson was a
-   cleaned summary of the discussion, with the speech-recognition noise already
-   stripped out, so there is no reliable record of what she actually said. Put
-   her real sentences in as they come up; do not reconstruct them from memory,
-   or the most trustworthy part of the page becomes the least.
+   corrected. Sessions 1 to 3 do not use it — the sources for those lessons were
+   cleaned summaries of the discussion, with the speech-recognition noise already
+   stripped out, so there was no reliable record of what she actually said.
+   Sessions 4 and 5 are the first that do: both lessons were recorded, so the
+   sentences are hers, in the order she said them, repetitions and false starts
+   left in. Put her real sentences in as they come up; do not reconstruct them
+   from memory, or the most trustworthy part of the page becomes the least.
+
+   Two rules that come with `fix`, both of which sessions 4 and 5 follow:
+
+   A correction that is not a mistake does not belong in `fix`. When her sentence
+   was correct and the alternative is only a different register or a different
+   kind of question, it goes in `contrast` with coldEn/warmEn renamed. Marking
+   good English as an error is the fastest way to make someone stop speaking.
+
+   This notebook never names her company or its products — grep the file and
+   there is not one instance, across every session. One sentence in session 4
+   had a product name in it; it was replaced with "our product" and the swap is
+   stated on the page, in the closing note, rather than only here.
 
    SAMPLE BANNER
    -------------
@@ -1426,6 +1440,714 @@ const NOTEBOOK = {
           zh: '關於這個示範',
           bodyEn: 'The one-minute model above is written for practice and every figure in it is invented — the 18%, the 60%, the four cases a week, the 50th case. Do not reuse them. The exercise is to swap in your own real numbers, which is also the only way the credibility half of this lesson does anything for you. The four Cs are a common business-communication framing rather than one author’s model; the examples, the language and the exercises on this page were written for this lesson.',
           bodyZh: '上面那份示範是為了練習而寫的，裡面每一個數字都是虛構的——18%、六成、每週四台、第 50 台，都是。請不要沿用。這個練習的重點是換成你自己的真實數字，而這也是這堂課「可信」那一半唯一能對你產生作用的方式。四個 C 是商業溝通常見的歸納方式，不是某一位作者的專屬模型；本頁的例子、語言與練習，都是為這堂課而寫。',
+        },
+      ],
+    },
+    {
+      id: 's4',
+      n: 4,
+      date: '2026-11-20',
+      dateEn: '20 November 2026',
+      dateZh: '2026 年 11 月 20 日',
+      en: 'After everyone goes home',
+      zh: '大家各自回去之後',
+
+      lens: { en: 'The weeks after the event', zh: '活動結束之後的那幾週' },
+
+      focus: [
+        { en: 'Saying what “good” looks like', zh: '把「做得好」說具體' },
+        { en: 'Designing the before and the after', zh: '設計行前與行後' },
+        { en: 'Asking for the criteria', zh: '把標準問出來' },
+      ],
+
+      blocks: [
+        {
+          t: 'lead',
+          en: 'The last three sessions were about how you sound inside a room. This one starts outside it — the event ends, everyone flies home, and three months later nothing has changed.',
+          zh: '前三堂談的是你在一個房間裡聽起來如何。這一堂從房間外面開始——活動結束了，大家各自飛回去，三個月後什麼也沒有改變。',
+        },
+
+        {
+          t: 'summary',
+          en: 'An overseas observation visit is easy to measure badly. How many surgeons came, did the agenda run on time, did everyone get to the airport. All of that can go perfectly while the only thing that mattered — whether anybody used what they saw — never happens. You said it yourself: usually only the marketing team attends, and there is rarely any follow-up. That is not a scheduling problem. It is a design problem, and the design has three parts: what you decide before you go, what you ask people to do when they get back, and how you would know whether it worked. English does three specific jobs in that design, and all three came up in this lesson.',
+          zh: '海外觀摩這種活動，很容易用錯的方式衡量：來了幾位醫師、議程有沒有準時、大家有沒有順利到機場。這些全部都可以辦得完美，而唯一重要的那件事——有沒有人真的把看到的東西用起來——卻從來沒有發生。這是你自己說的：通常只有行銷團隊會參加，而且幾乎沒有後續。這不是排程的問題，是設計的問題，而這個設計有三個部分：出發前決定什麼、回來後請大家做什麼、以及你要怎麼知道它有沒有奏效。英文在這個設計裡做三件具體的事，而這三件這堂課都談到了。',
+        },
+
+        {
+          t: 'note',
+          en: 'Same equipment, different results — and the word that made it click',
+          zh: '同樣的設備，不同的結果——以及那個讓它一下子清楚起來的字',
+          bodyEn: 'You described watching a team overseas work with the same equipment you have here, and still getting through the day differently. The useful move was refusing to leave it at "they are better". You broke it into things a person can see: whether the flow is the same every time, whether the team anticipates the next step instead of waiting to be told. Those are observable, which means they are copyable, and "they are better" is neither. Then you brought in taste — the idea that until you have seen a more mature version of something, you cannot really define what good means. That is why the trip is worth taking at all, and it is also the argument for sending the people who will have to raise the standard afterwards, not the people who are easiest to spare.',
+          bodyZh: '你描述了在海外看一個團隊用著和這裡一樣的設備，一天卻跑得不一樣。真正有用的一步，是你不讓它停在「他們比較強」。你把它拆成人看得見的東西：流程是不是每次都一樣、團隊會不會預判下一步，而不是等人交代。這些是看得見的，所以是學得起來的；「他們比較強」兩者都不是。接著你帶出了 taste 這個字——在你看過一個更成熟的版本之前，其實沒辦法真的定義什麼叫做好。這就是這趟值得去的理由，也是為什麼該送的是之後必須把標準拉起來的人，而不是最容易抽得出身的人。',
+        },
+
+        {
+          t: 'fix',
+          en: 'Your own sentences, repaired',
+          zh: '你自己的句子，修過一遍',
+          hintEn: 'These are exactly as you said them in the lesson. Each one has something to repair. Find it yourself first, then tap the sentence to check.',
+          hintZh: '這幾句和你課堂上說的一模一樣，每一句都有一個可以修的地方。先自己找找看，再點一下句子對答案。',
+          items: [
+            {
+              wrong: 'We don’t know that before. We already launched this product more than 3 years.',
+              right: 'We didn’t know that at the time, even though we’d launched the product more than three years earlier.',
+              whyEn: 'Two repairs, and the second one is the useful one. You are describing a finished situation, so it is "didn’t know", not "don’t know". And "more than 3 years" leaves out the anchor — three years before what? English wants "three years earlier", counted back from the moment you are talking about. "We’d launched" (we had launched) then says it happened before that moment, which is exactly your point: the product was already old and you still did not know.',
+              whyZh: '兩處要修，而第二處才是真正有用的。你描述的是一個已經結束的狀況，所以是 didn’t know，不是 don’t know。另外，more than 3 years 少了一個基準點——三年，是從什麼時候算起？英文要的是 three years earlier，從你正在講的那個時間點往回算。前面用 we’d launched（we had launched）就表示它發生在那個時間點之前，而這正是你要說的：產品早就上市了，我們卻還不知道。',
+            },
+            {
+              wrong: 'We, we, this time we invite the three of our customer to join the, to join our meeting.',
+              right: 'This time, we invited three of our customers to attend the meeting.',
+              whyEn: 'It already happened, so "invited". Then "the three of our customer" is two slips in one phrase: no "the" when you mean three out of a larger group, and "customers" because there are three of them — "three of our customers". Last, a meeting is something you attend; "join" works for a team or a call you are entering partway through.',
+              whyZh: '事情已經發生了，所以是 invited。接著 the three of our customer 一個片語裡有兩個問題：如果你指的是「從一群客戶裡挑三位」，前面不加 the；而且有三位，所以是 customers——three of our customers。最後，會議用 attend；join 比較適合「加入一個團隊」或「中途加入一通電話」。',
+            },
+            {
+              wrong: 'Most of these kinds of meetings, only the marketing team joins. […] But almost every meeting, after this kind of meeting, no one can follow up.',
+              right: 'Usually, only the marketing team attends these meetings, and there’s rarely any follow-up afterward.',
+              whyEn: '"No one can follow up" says they are unable to — that nobody has the ability. You meant that nobody does. The repaired version says it with "there’s rarely any follow-up", which also does something you wanted in that room: it describes the gap without putting it on a named person. Note "follow-up" as a noun takes a hyphen; "follow up" as a verb does not.',
+              whyZh: 'No one can follow up 的意思是「沒有人有能力跟進」。你要說的是「沒有人去跟進」。修過的版本用 there’s rarely any follow-up，而且它還做到一件你在那個場合本來就想做的事：把缺口講出來，又沒有指著某個人。順帶一提，follow-up 當名詞要加連字號，follow up 當動詞則不加。',
+            },
+            {
+              wrong: 'If we want to let more and more customers to understand our product value, I think we need to create a more case solution.',
+              right: 'If we want more customers to see the value of our product, I think we need to give them more opportunities to observe real cases.',
+              whyEn: 'Three things. "Let" never takes "to" after it — but here you do not want "let" at all: "want more customers to see" is shorter and does not sound like you are granting permission. "More and more" describes a trend over time, not a bigger number; for a bigger number it is just "more". And "a more case solution" is the phrase you were reaching for in the moment — say the thing itself: more opportunities to observe real cases.',
+              whyZh: '三件事。let 後面不接 to——不過這裡你其實不需要 let：want more customers to see 更短，也不會聽起來像在「准許」客戶。more and more 描述的是一段時間的趨勢，不是數量變多；數量變多就用 more。至於 a more case solution，那是你當下在找詞的結果——把那件事直接說出來就好：more opportunities to observe real cases。',
+            },
+            {
+              wrong: 'What is the criteria?',
+              right: 'What are the criteria?',
+              whyEn: 'Criteria is already plural — one of them is a criterion. So "what are". Worth keeping both versions: the two-word repair for when you just need the question, and the longer "What criteria should we use to select surgeons for the overseas observation programme?" for when you want the room to actually stop and answer it. That question was the most useful thing you said all lesson, and it is worth saying in full.',
+              whyZh: 'criteria 本身就是複數，單數是 criterion，所以是 what are。兩個版本都值得留著：短的那個修正適合你只是要把問題丟出來；長的那個——What criteria should we use to select surgeons for the overseas observation programme?——適合你希望全場真的停下來回答。那個問題是你整堂課講得最有用的一句，值得把它講完整。',
+            },
+          ],
+        },
+
+        {
+          t: 'contrast',
+          en: 'Not a mistake — a different weight',
+          zh: '這不是錯，是份量不同',
+          hintEn: 'Your sentence was clear and correct in the room. The second version does something different: it puts a proposal on the table rather than an observation.',
+          hintZh: '你那句話在現場是清楚的，也沒有錯。第二個版本做的是另一件事：它把一個方案放到桌上，而不只是一個觀察。',
+          coldEn: 'What you said',
+          coldZh: '你當時說的',
+          warmEn: 'As a proposal',
+          warmZh: '當成一個提案',
+          items: [
+            {
+              caseEn: 'Suggesting surgeons join',
+              caseZh: '提議讓醫師一起參與',
+              cold: {
+                en: 'Maybe three or four surgeons can join this kind of a meeting.',
+                zh: '也許三、四位醫師可以參加這種會議。',
+              },
+              warm: {
+                en: 'We could invite three or four surgeons to this kind of meeting.',
+                zh: '我們可以邀請三、四位醫師來參加這種會議。',
+              },
+              whyEn: 'Two differences. "We could invite" names who does it — you — so the idea arrives with an owner; "surgeons can join" leaves it floating and someone has to pick it up. And "maybe" at the front is a hedge you did not need, because the number already is the hedge. One small thing on the way past: it is "this kind of meeting", not "this kind of a meeting".',
+              whyZh: '兩個差別。We could invite 說出了誰去做——你——所以這個想法一落地就有人負責；surgeons can join 則是懸在那裡，要有人去接。另外，開頭的 maybe 是一個你不需要的保留詞，因為「三、四位」這個數字本身就已經夠保留了。順帶一提：是 this kind of meeting，不是 this kind of a meeting。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'Describing a difference precisely',
+          zh: '把差別說精確',
+          items: [
+            {
+              en: 'What does “good” actually look like here?',
+              zh: '在這裡，「做得好」具體長什麼樣子？',
+              eg: 'Before we send anyone, let’s agree: what does “good” actually look like here?',
+              egZh: '在我們派人過去之前，先談好一件事：在這裡，「做得好」具體長什麼樣子？',
+            },
+            {
+              en: 'the flow is consistent',
+              zh: '流程每次都一樣',
+              eg: 'What struck me was that the flow is consistent — every case ran the same way.',
+              egZh: '讓我印象深刻的是他們的流程每次都一樣——每一台刀都照同樣的方式跑。',
+            },
+            {
+              en: 'anticipate the next step',
+              zh: '預判下一步',
+              eg: 'Their team anticipates the next step instead of waiting to be told.',
+              egZh: '他們的團隊會預判下一步，而不是等人交代。',
+            },
+            {
+              en: 'side by side',
+              zh: '兩邊擺在一起比',
+              eg: 'Put the two workflows side by side and the gap is obvious.',
+              egZh: '把兩邊的流程擺在一起，差距就很明顯了。',
+            },
+            {
+              en: 'That’s the part I want us to copy.',
+              zh: '那一段是我希望我們學起來的。',
+              eg: 'The equipment is the same. That’s the part I want us to copy.',
+              egZh: '設備是一樣的。那一段才是我希望我們學起來的。',
+            },
+            {
+              en: 'It’s not the equipment — it’s how they use it.',
+              zh: '問題不在設備，在他們怎麼用。',
+              eg: 'It’s not the equipment — it’s how they use it, and that we can learn.',
+              egZh: '問題不在設備，在他們怎麼用，而那是我們學得起來的。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'Proposing, and asking for the criteria',
+          zh: '提出方案，以及把標準問出來',
+          items: [
+            {
+              en: 'What criteria should we use?',
+              zh: '我們應該用什麼標準？',
+              eg: 'What criteria should we use to decide who goes?',
+              egZh: '我們應該用什麼標準來決定誰去？',
+            },
+            {
+              en: 'We could invite …',
+              zh: '我們可以邀請⋯⋯',
+              eg: 'We could invite three or four surgeons who already run high volume.',
+              egZh: '我們可以邀請三、四位本來量就比較大的醫師。',
+            },
+            {
+              en: 'I’d suggest we …',
+              zh: '我會建議我們⋯⋯',
+              eg: 'I’d suggest we agree on the follow-up before anyone books a flight.',
+              egZh: '我會建議我們在有人訂機票之前，先把後續講好。',
+            },
+            {
+              en: 'before we go / once we’re back',
+              zh: '出發前／回來之後',
+              eg: 'Two decisions before we go, and one session once we’re back.',
+              egZh: '出發前決定兩件事，回來之後開一場會。',
+            },
+            {
+              en: 'Who owns the follow-up?',
+              zh: '後續由誰負責？',
+              eg: 'It all sounds right. Who owns the follow-up?',
+              egZh: '聽起來都對。那後續由誰負責？',
+            },
+            {
+              en: 'there’s rarely any follow-up',
+              zh: '幾乎沒有後續',
+              eg: 'These meetings run well, but there’s rarely any follow-up.',
+              egZh: '這些會議都辦得不錯，但幾乎沒有後續。',
+            },
+            {
+              en: 'hear it from a surgeon, not from us',
+              zh: '讓醫師來說，而不是我們來說',
+              eg: 'It lands differently when they hear it from a surgeon, not from us.',
+              egZh: '同樣的話由醫師來說，效果是不一樣的。',
+            },
+          ],
+        },
+
+        {
+          t: 'match',
+          en: 'Which half goes with which',
+          zh: '配對：哪一半接哪一半',
+          hintEn: 'Tap a phrase on the left, then its partner on the right.',
+          hintZh: '先點左邊的字，再點右邊跟它配對的那個。',
+          pairs: [
+            { a: 'What criteria should', b: 'we use?' },
+            { a: 'the flow is', b: 'consistent' },
+            { a: 'anticipate', b: 'the next step' },
+            { a: 'Who owns', b: 'the follow-up?' },
+            { a: 'side by', b: 'side' },
+            { a: 'three of our', b: 'customers' },
+            { a: 'attend', b: 'the meeting' },
+          ],
+        },
+
+        {
+          t: 'gap',
+          en: 'Choose the phrase that fits',
+          zh: '選出適合的片語',
+          items: [
+            {
+              text: 'This time, we ___ three of our customers to attend the meeting.',
+              textZh: '這一次，我們邀請了三位客戶來參加這場會議。',
+              options: ['invited', 'invite', 'joining'],
+              answer: 0,
+              why: {
+                en: 'The meeting has happened. When you report something finished, the whole sentence moves into the past — and this is the single habit worth fixing first, because it shows up every time you describe your own work.',
+                zh: '會議已經開過了。當你報告一件已經結束的事，整句都要換成過去式——這是最該先改掉的一個習慣，因為你每次描述自己做過的事，它都會出現。',
+              },
+            },
+            {
+              text: 'Usually only the marketing team attends, and there’s rarely any ___ afterward.',
+              textZh: '通常只有行銷團隊會參加，而且之後幾乎沒有後續。',
+              options: ['follow-up', 'follow up', 'following'],
+              answer: 0,
+              why: {
+                en: 'Here it is a thing, not an action, so it is the noun — with a hyphen. You follow up (verb, no hyphen) in order to produce some follow-up (noun, hyphen).',
+                zh: '這裡講的是「一件東西」而不是「一個動作」，所以用名詞，而且要加連字號。你 follow up（動詞，不加連字號），為的是產生一些 follow-up（名詞，加連字號）。',
+              },
+            },
+            {
+              text: 'What ___ the criteria for choosing who goes?',
+              textZh: '決定誰去的標準是什麼？',
+              options: ['are', 'is', 'be'],
+              answer: 0,
+              why: {
+                en: 'Criteria is plural; a single one is a criterion. The same pattern catches people out with data, phenomena and media — all plurals that look singular.',
+                zh: 'criteria 是複數，單數是 criterion。同一個陷阱也出現在 data、phenomena、media——都是看起來像單數的複數。',
+              },
+            },
+            {
+              text: 'If we want more customers to ___ the value of our product, we need to show them real cases.',
+              textZh: '如果我們希望更多客戶看見產品的價值，就要讓他們看到真實的案例。',
+              options: ['see', 'to see', 'seeing'],
+              answer: 0,
+              why: {
+                en: '"Want someone to do something" — the to belongs to the person, not repeated on the verb. And notice you no longer need "let", which quietly suggested the customer needed your permission.',
+                zh: 'want someone to do something——to 是接在人後面，不是動詞再重複一次。另外注意，這樣就不需要 let 了，而 let 聽起來會像是客戶需要你的允許。',
+              },
+            },
+          ],
+        },
+
+        {
+          t: 'discuss',
+          en: 'Talk these through',
+          zh: '這幾題一起談',
+          items: [
+            {
+              en: 'You said the trip is worth it because of taste. If that is true, who should be on the plane — and who usually is?',
+              zh: '你說這趟值得去，是因為 taste。如果真是這樣，該上飛機的是誰——而實際上通常是誰？',
+              starters: [
+                { en: 'The people who will have to raise the standard afterwards.', zh: '之後必須把標準拉起來的那些人。' },
+                { en: 'Usually it’s whoever is easiest to spare that week.', zh: '通常是那一週最抽得出身的人。' },
+                { en: 'If they can’t change anything when they’re back, it’s tourism.', zh: '如果他們回來什麼都改不了，那就是觀光。' },
+              ],
+            },
+            {
+              en: 'What is the one thing you would need to see three months later to say the visit worked?',
+              zh: '三個月後你需要看到哪一件事，才能說這趟觀摩有用？',
+              starters: [
+                { en: 'One hospital doing it the new way without us there.', zh: '有一家醫院在我們不在場的情況下用新方法做。' },
+                { en: 'A surgeon telling another surgeon, not us telling them.', zh: '是醫師講給醫師聽，而不是我們講給他們聽。' },
+                { en: 'Honestly, right now we wouldn’t know either way.', zh: '老實說，現在不管有沒有用，我們都不會知道。' },
+              ],
+            },
+            {
+              en: 'You said it lands differently coming from a surgeon. So what is left for your team to do in that room?',
+              zh: '你說同樣的話由醫師來說效果不同。那在那個場合裡，你的團隊還剩下什麼事要做？',
+              starters: [
+                { en: 'Choose the case and prepare the surgeon.', zh: '挑案例，以及幫醫師做好準備。' },
+                { en: 'Ask the question nobody else will ask.', zh: '問那個沒有人會問的問題。' },
+                { en: 'Make sure something is agreed before everyone leaves.', zh: '確保大家離開之前有談定什麼。' },
+              ],
+            },
+            {
+              en: 'Asking “what are the criteria?” in a meeting can sound like a challenge. How do you ask it in English so it sounds like help?',
+              zh: '在會議上問「標準是什麼？」聽起來可能像在質疑。英文要怎麼問，才會聽起來像在幫忙？',
+              starters: [
+                { en: 'Put it as “so that we can…” rather than “why did you…”.', zh: '用「這樣我們才能⋯⋯」，而不是「你為什麼⋯⋯」。' },
+                { en: 'Offer the first criterion yourself, then ask for the rest.', zh: '自己先提出第一個標準，再問還有哪些。' },
+                { en: 'In Chinese the tone carries it; in English the words have to.', zh: '中文靠語氣就撐得住，英文得靠字本身。' },
+              ],
+            },
+          ],
+        },
+
+        {
+          t: 'task',
+          en: 'Three minutes: design the next one',
+          zh: '三分鐘：設計下一次',
+          instructionEn: 'Take the next overseas visit or external event you already know is coming. Fill in the four frames below in notes, not full sentences. Then talk me through it for three minutes in English, as if I were the colleague who has to approve it. I will ask you for the criteria at least once, so have an answer ready. Record it on your phone, take one piece of feedback, and run it again.',
+          instructionZh: '挑一個你已經知道會發生的海外觀摩或外部活動。用筆記把下面四個框填起來，不要寫成完整句子。然後用英文跟我講三分鐘，把我當成那個要簽核的同事。我至少會問你一次標準，所以先準備好答案。用手機錄下來，接受一項回饋，再講一次。',
+          prompts: [
+            { en: 'An overseas visit that is already on the calendar.', zh: '一個行事曆上已經排定的海外觀摩。' },
+            { en: 'A congress or society meeting your team will attend.', zh: '一場你的團隊會參加的學會活動。' },
+            { en: 'An internal workshop that produced nothing last time.', zh: '一場上次辦完沒有留下什麼的內部工作坊。' },
+          ],
+          checklist: [
+            { en: 'What criteria should we use?', zh: '我們應該用什麼標準？' },
+            { en: 'We could invite…', zh: '我們可以邀請⋯⋯' },
+            { en: 'before we go / once we’re back', zh: '出發前／回來之後' },
+            { en: 'Who owns the follow-up?', zh: '後續由誰負責？' },
+            { en: 'the flow is consistent', zh: '流程每次都一樣' },
+            { en: 'That’s the part I want us to copy.', zh: '那一段是我希望我們學起來的。' },
+          ],
+          frames: [
+            { en: 'Who goes, and the criterion that decided it: ___', zh: '誰去，以及決定的標準是：＿＿' },
+            { en: 'What we agree to look for before we go: ___', zh: '出發前講好要去看什麼：＿＿' },
+            { en: 'What happens in the first week back, and who runs it: ___', zh: '回來第一週要做什麼，誰來主持：＿＿' },
+            { en: 'What I would need to see in three months to call it worthwhile: ___', zh: '三個月後我要看到什麼，才算值得：＿＿' },
+          ],
+        },
+
+        {
+          t: 'note',
+          en: 'Before our next lesson',
+          zh: '下次上課之前',
+          bodyEn: 'Two things, sent to me two days before we meet. First, write the criteria question out in full, in the exact words you would use with your own leadership — not the short version. Second, take one sentence you said in this lesson that you are not sure about, write it down as you said it, and send it to me. That is how this page grows: the sentences in the repaired list above are yours, and the next set should be too.',
+          bodyZh: '兩件事，請在上課前兩天傳給我。第一，把那個「標準」的問題完整寫出來，用你真的會對你的主管說的字，不要寫短版。第二，挑一句你這堂課說過、但自己不太確定的句子，照你說的樣子寫下來傳給我。這一頁就是這樣長出來的：上面那份修過的句子是你的，下一批也應該是。',
+        },
+
+        /* 來源寫在頁面上，不是只寫在這個檔案裡。修過的那些句子是她自己說的，
+           讀的人有權知道它們從哪裡來、以及哪裡被動過。 */
+        {
+          t: 'note',
+          en: 'Where these sentences come from',
+          zh: '這些句子的來源',
+          bodyEn: 'The sentences in the repaired list are taken from the recording of this lesson, in the order you said them, and they are not tidied up first — the repetitions and the false starts are part of what makes them worth working on. One word has been changed: a product name was replaced with “our product”, because this notebook does not name your company or its products anywhere. Everything else is as spoken.',
+          bodyZh: '上面那份修過的句子取自這堂課的錄音，照你說出來的順序排列，而且沒有先整理過——那些重複和講到一半改口的地方，正是它們值得練的原因。只有一個字被換掉：一句話裡的產品名稱換成了 our product，因為這本筆記從頭到尾不會出現你公司或產品的名字。其餘都和你當時說的一樣。',
+        },
+      ],
+    },
+    {
+      id: 's5',
+      n: 5,
+      date: '2026-12-05',
+      dateEn: '5 December 2026',
+      dateZh: '2026 年 12 月 5 日',
+      en: 'Hosting the room, and the hard parts',
+      zh: '主持會議，以及難講的那幾段',
+
+      lens: { en: 'Two days, and the sentence you cannot avoid', zh: '兩天的會議，和那句躲不掉的話' },
+
+      focus: [
+        { en: 'Past tense when you report', zh: '報告做過的事，用過去式' },
+        { en: 'Saying no without losing the customer', zh: '說不，但不失去客戶' },
+        { en: 'What “ready” actually means', zh: '「準備好」到底是什麼意思' },
+      ],
+
+      blocks: [
+        {
+          t: 'lead',
+          en: 'You hosted two days, ran a workshop on the conversations nobody wants to have, and then talked about a job you have not decided to take. All three need the same thing from your English: it has to be exact about time.',
+          zh: '你主持了兩天的會議，帶了一場專門練「沒有人想講的那些對話」的工作坊，然後談到一個你還沒決定要不要接的職位。這三件事對你的英文要求是同一件：時間要講準。',
+        },
+
+        {
+          t: 'summary',
+          en: 'Hosting a two-day commercial meeting is three jobs at once. You review what the year actually produced, you align everyone on where next year goes, and you make the new people feel like they belong — which is what the ice-breaker was for, not decoration. Then the workshop took the opposite approach: instead of talking about skills, it put real problems on the table and made people say the difficult sentence out loud. A hospital expects something from a research collaboration that you cannot promise. A system goes down and the customer needs an answer today. The shape of a good answer in English is always the same three moves — understand what they are worried about, state the limit plainly, offer the next step you can actually take — and patient safety is the reason the limit exists, not an excuse for it.',
+          zh: '主持一場兩天的商業會議，是同時做三件事：回顧這一年真正產出了什麼、讓所有人對明年的方向對齊，以及讓新人覺得自己是這裡的一份子——破冰活動是為了這個，不是為了熱鬧。接著工作坊走的是相反的路：不談技巧，而是把真實的難題放上桌，逼大家把那句難講的話說出口。醫院對研究合作有一個你無法承諾的期待；設備出狀況，而客戶今天就要一個答案。英文裡一個好回答的形狀永遠是同樣三步——先理解他們在急什麼、把限制講清楚、提出你真的做得到的下一步——而病人安全是那個限制存在的理由，不是拿來擋人的藉口。',
+        },
+
+        {
+          t: 'fix',
+          en: 'Your own sentences, repaired',
+          zh: '你自己的句子，修過一遍',
+          hintEn: 'These are exactly as you said them. Four of the five have the same thing wrong with them — see if you can spot the pattern before you tap.',
+          hintZh: '這幾句和你說的一模一樣。五句裡有四句錯的是同一件事——點開之前，先看看你找不找得到那個規律。',
+          items: [
+            {
+              wrong: 'I need to guide the today’s commercial meeting to refresh our this year all our contribution.',
+              right: 'I needed to lead the commercial meeting and review what we’d accomplished over the year.',
+              whyEn: 'You are telling me about last week, so "needed". Then three word choices. A meeting is something you lead or chair; "guide" is for showing a person the way. "Refresh" is for a memory or a screen, not for achievements — you wanted "review". And "our this year all our contribution" has three possessives competing; English puts the whole idea in one phrase: "what we’d accomplished over the year".',
+              whyZh: '你在講的是上週的事，所以用 needed。接著是三個用詞。會議用 lead 或 chair；guide 是帶著某個人走。refresh 用在記憶或畫面，不用在成果——你要的是 review。至於 our this year all our contribution，一個片語裡有三個所有格在搶位置；英文會把整個意思收成一句：what we’d accomplished over the year。',
+            },
+            {
+              wrong: 'So that’s why I host a two-day commercial meeting, invite the capital team, marketing team.',
+              right: 'That’s why I hosted a two-day commercial meeting and invited the capital and marketing teams.',
+              whyEn: 'The same thing twice in one sentence — hosted, invited. This is the habit to fix before any other, because it shows up every single time you describe your own work, and in English the tense is the only signal that it is finished. Also, when two teams share a word, they share the "the" too: "the capital and marketing teams", not "the capital team, marketing team".',
+              whyZh: '同一個問題在一句話裡出現兩次——hosted、invited。這是其他都先放一邊、最該先改的習慣，因為你每次描述自己做過的事它都會出現，而英文裡唯一能表示「已經做完」的訊號就是時態。另外，兩個團隊共用一個字時，the 也共用：the capital and marketing teams，不是 the capital team, marketing team。',
+            },
+            {
+              wrong: 'Sometimes we really cannot promise our surgery every weekend.',
+              right: 'We can’t always guarantee that we’ll be able to support surgeries on weekends.',
+              whyEn: 'Two repairs and one upgrade. The surgeries are not yours — the surgeon performs them, your team supports them, so "support surgeries". And "sometimes we cannot" puts the spotlight on the times you fail; "we can’t always" says the same fact from the other end and is the standard way to soften a refusal in English. That is exactly what the sentence was reaching for.',
+              whyZh: '兩處要修，一處升級。手術不是你們的——開刀的是醫師，你的團隊是支援，所以是 support surgeries。另外，sometimes we cannot 把焦點打在「做不到的那幾次」；we can’t always 講的是同一個事實，但從另一端說起，這是英文裡婉轉拒絕的標準說法，而那正是這句話本來想做的事。',
+            },
+            {
+              wrong: 'And lay out my team member easier to understand on the same page and have a discussion and share discussion with their surgeon on the same page.',
+              right: 'Having everything on one page makes it easier for my team to understand the key points and discuss them with their surgeons.',
+              whyEn: 'The frame you need is "make it easier for someone to do something" — your version has "easier to understand" with nobody doing the understanding. And watch "on the same page": in English that is an idiom meaning that people agree with each other. You meant it literally, so it is "on one page". Both appear in your sentence, which is how you can hear that two different ideas got folded into one phrase.',
+              whyZh: '你要的句型是 make it easier for someone to do something——你的版本裡 easier to understand 沒有「誰在理解」。另外要小心 on the same page：在英文裡那是一個慣用語，意思是「大家有共識」。你指的是字面上的「同一頁」，所以要用 on one page。你那句話裡兩個意思都有，這正好可以聽出來：兩個不同的想法被折進了同一個片語。',
+            },
+            {
+              wrong: 'Yeah, no one is a perfect already. Uh already. Prepare for the next position. Yeah.',
+              right: 'No one is ever completely ready for their next role.',
+              whyEn: 'Perfect is an adjective, so no "a". But the bigger thing is that "perfect" is not the word you wanted — nobody is asking you to be perfect, they are asking whether you are ready, and those are different standards. "Ever" is also doing the work "already" was trying to do: no one, at any point, not yet and not later either. It is a good sentence once it is straightened out, and worth having ready.',
+              whyZh: 'perfect 是形容詞，所以前面不加 a。但更重要的是，perfect 不是你要的那個字——沒有人要求你完美，他們問的是你準備好了沒有，這是兩種不同的標準。另外，ever 做的正是 already 想做的事：沒有任何人，在任何時候，現在不會，以後也不會。這句話理順之後其實很好，值得先準備好。',
+            },
+          ],
+        },
+
+        {
+          t: 'contrast',
+          en: 'Not a mistake — a different invitation',
+          zh: '這不是錯，是邀請的方式不同',
+          hintEn: 'Your workshop question was correct English and it worked. The second version is worth having as well, because it asks people for something slightly different.',
+          hintZh: '你在工作坊問的那個問題，英文沒有錯，而且有效。第二個版本也值得留著，因為它向大家要的東西稍微不一樣。',
+          coldEn: 'What you asked',
+          coldZh: '你當時問的',
+          warmEn: 'Another way in',
+          warmZh: '另一種問法',
+          items: [
+            {
+              caseEn: 'Opening the role-play',
+              caseZh: '帶出角色扮演',
+              cold: {
+                en: 'When you face a challenge, how can you use those three skills?',
+                zh: '當你遇到難題時，你可以怎麼用那三個技巧？',
+              },
+              warm: {
+                en: 'How could you apply those three skills in a challenging situation?',
+                zh: '在一個棘手的情境裡，你會怎麼運用那三個技巧？',
+              },
+              whyEn: '"How can you" asks what is possible, and people answer it correctly. "How could you" asks them to imagine, and people answer it honestly — which is what a workshop is for. "Apply" is also the verb that goes with skills in this kind of discussion; "use" is fine but flatter.',
+              whyZh: 'How can you 問的是「有沒有可能」，大家會給你正確答案。How could you 是請他們想像，大家會給你誠實的答案——而那才是工作坊要的。另外，在這類討論裡，和 skills 搭配的動詞是 apply；use 沒有錯，只是平一些。',
+            },
+          ],
+        },
+
+        {
+          t: 'note',
+          en: 'On the same page, and on one page',
+          zh: 'on the same page 和 on one page',
+          bodyEn: 'This one is worth keeping separate in your head, because you used both meanings in a single sentence. "We’re on the same page" means we agree — it has nothing to do with paper and you would never say "on the same paper". "Everything is on one page" is literal: one page, one screen, one document. Your point was about the literal page, and it is a good point: a team that is looking at one page can have a conversation about it, and a team holding six attachments cannot.',
+          bodyZh: '這一組值得在腦子裡分開放，因為你在同一句話裡把兩個意思都用上了。We’re on the same page 的意思是「我們有共識」，和紙沒有關係，你也不會說 on the same paper。Everything is on one page 則是字面的：一頁、一個畫面、一份文件。你要說的是字面上的那一頁，而且說得很對：一個團隊看著同一頁，才有辦法針對它討論；手上拿著六個附件的團隊沒辦法。',
+        },
+
+        {
+          t: 'phrases',
+          en: 'Hosting: opening, aligning, bringing people in',
+          zh: '主持：開場、對齊、把人帶進來',
+          items: [
+            {
+              en: 'I hosted a two-day meeting.',
+              zh: '我主持了一場兩天的會議。',
+              eg: 'Last week I hosted a two-day commercial meeting.',
+              egZh: '上週我主持了一場兩天的商業會議。',
+            },
+            {
+              en: 'Let’s review what we accomplished this year.',
+              zh: '我們來回顧今年做成了什麼。',
+              eg: 'Before we look forward, let’s review what we accomplished this year.',
+              egZh: '在往前看之前，我們先回顧今年做成了什麼。',
+            },
+            {
+              en: 'get everyone aligned on …',
+              zh: '讓大家對⋯⋯有共識',
+              eg: 'The point of day two was to get everyone aligned on next year’s priorities.',
+              egZh: '第二天的重點，是讓大家對明年的優先順序有共識。',
+            },
+            {
+              en: 'Let’s start with a quick round of introductions.',
+              zh: '我們先快速自我介紹一輪。',
+              eg: 'We have a few new faces, so let’s start with a quick round of introductions.',
+              egZh: '今天有幾位新同事，我們先快速自我介紹一輪。',
+            },
+            {
+              en: 'Tell us your role and what you’re responsible for.',
+              zh: '說說你的職務，還有你負責什麼。',
+              eg: 'In one minute: tell us your role and what you’re responsible for.',
+              egZh: '一分鐘就好：說說你的職務，還有你負責什麼。',
+            },
+            {
+              en: 'We’re on the same page.',
+              zh: '我們有共識了。',
+              eg: 'Good — it sounds like we’re on the same page about the timeline.',
+              egZh: '很好——聽起來我們對時程已經有共識了。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'When you have to say no',
+          zh: '必須說不的時候',
+          items: [
+            {
+              en: 'I understand why this is urgent for you.',
+              zh: '我明白這件事對你來說為什麼緊急。',
+              eg: 'I understand why this is urgent for you — you have a list on Monday.',
+              egZh: '我明白這件事對你來說為什麼緊急——你週一就有一台刀。',
+            },
+            {
+              en: 'We can’t always guarantee …',
+              zh: '我們沒辦法每次都保證⋯⋯',
+              eg: 'We can’t always guarantee weekend support, and I’d rather tell you that now.',
+              egZh: '我們沒辦法每次都保證週末有支援，這件事我寧可現在就告訴你。',
+            },
+            {
+              en: 'What I can do is …',
+              zh: '我可以做到的是⋯⋯',
+              eg: 'What I can do is get you confirmed cover for the first two cases.',
+              egZh: '我可以做到的是，幫你把前兩台刀的支援確認下來。',
+            },
+            {
+              en: 'Here’s where we are right now.',
+              zh: '目前的狀況是這樣。',
+              eg: 'Here’s where we are right now, and here’s what happens next.',
+              egZh: '目前的狀況是這樣，接下來會這樣進行。',
+            },
+            {
+              en: 'patient safety has to come first',
+              zh: '病人安全必須排在第一',
+              eg: 'I know this is frustrating, but patient safety has to come first.',
+              egZh: '我知道這很讓人著急，但病人安全必須排在第一。',
+            },
+            {
+              en: 'I’ll come back to you by …',
+              zh: '我會在⋯⋯之前回覆你',
+              eg: 'I’ll come back to you by Thursday either way.',
+              egZh: '不管結果如何，我星期四前會回覆你。',
+            },
+            {
+              en: 'No one is ever completely ready.',
+              zh: '沒有人會完全準備好。',
+              eg: 'No one is ever completely ready for the next role — you decide and then you learn it.',
+              egZh: '沒有人會對下一個職位完全準備好——你先決定，然後才學會。',
+            },
+          ],
+        },
+
+        {
+          t: 'match',
+          en: 'Which half goes with which',
+          zh: '配對：哪一半接哪一半',
+          hintEn: 'Tap a phrase on the left, then its partner on the right.',
+          hintZh: '先點左邊的字，再點右邊跟它配對的那個。',
+          pairs: [
+            { a: 'get everyone', b: 'aligned' },
+            { a: 'What I can', b: 'do is…' },
+            { a: 'we can’t always', b: 'guarantee' },
+            { a: 'patient safety has', b: 'to come first' },
+            { a: 'on the same', b: 'page' },
+            { a: 'I hosted', b: 'a two-day meeting' },
+            { a: 'no one is ever', b: 'completely ready' },
+          ],
+        },
+
+        {
+          t: 'gap',
+          en: 'Choose the phrase that fits',
+          zh: '選出適合的片語',
+          items: [
+            {
+              text: 'That’s why I ___ a two-day commercial meeting last week.',
+              textZh: '所以上週我主持了一場兩天的商業會議。',
+              options: ['hosted', 'host', 'am hosting'],
+              answer: 0,
+              why: {
+                en: 'Last week is finished, so the verb has to be. This is the one habit that, once fixed, makes everything you say about your own work sound more senior — because the listener stops having to work out when it happened.',
+                zh: '上週已經結束了，動詞就得跟著結束。這個習慣一旦改掉，你講自己工作的每一句話都會聽起來更有份量——因為聽的人不必再自己推算那是什麼時候的事。',
+              },
+            },
+            {
+              text: 'Having everything on ___ page makes it easier for the team to discuss it.',
+              textZh: '把所有東西放在同一頁上，團隊討論起來比較容易。',
+              options: ['one', 'the same', 'a same'],
+              answer: 0,
+              why: {
+                en: 'You mean one physical page. "On the same page" would mean the team already agrees — which is the result you want, not the thing you are describing.',
+                zh: '你指的是實際的一頁。on the same page 的意思會變成「團隊已經有共識」——那是你想要的結果，不是你正在描述的東西。',
+              },
+            },
+            {
+              text: 'We can’t always ___ that we’ll be able to support surgeries on weekends.',
+              textZh: '我們沒辦法每次都保證週末有辦法支援手術。',
+              options: ['guarantee', 'promise our', 'sure'],
+              answer: 0,
+              why: {
+                en: 'Guarantee is the verb for a commitment about future service. And "can’t always" is the move that keeps the relationship: it tells the truth without making this particular customer the problem.',
+                zh: 'guarantee 是「對未來的服務做出承諾」的動詞。另外，can’t always 是保住關係的那一步：它說了實話，又沒有把眼前這位客戶變成問題本身。',
+              },
+            },
+            {
+              text: 'No one is ___ completely ready for their next role.',
+              textZh: '沒有人會對下一個職位完全準備好。',
+              options: ['ever', 'already', 'yet'],
+              answer: 0,
+              why: {
+                en: '"Ever" reaches across all time, which is what makes the sentence reassuring rather than just an excuse: not now, and not later either, for anybody. "Already" and "yet" both point at one moment.',
+                zh: 'ever 涵蓋的是所有時間，這正是讓這句話變成一種安慰而不是藉口的原因：不只是現在，以後也一樣，對任何人都一樣。already 和 yet 都只指向某一個時間點。',
+              },
+            },
+          ],
+        },
+
+        {
+          t: 'discuss',
+          en: 'Talk these through',
+          zh: '這幾題一起談',
+          items: [
+            {
+              en: 'In the workshop you used real problems instead of made-up ones. What did that cost you, and what did it buy?',
+              zh: '工作坊裡你用的是真實的難題，不是編出來的。這樣做讓你付出了什麼，又換到了什麼？',
+              starters: [
+                { en: 'People were less willing to speak at first.', zh: '一開始大家比較不敢開口。' },
+                { en: 'But nobody could pretend the answer was easy.', zh: '但沒有人能假裝答案很簡單。' },
+                { en: 'They practised the sentence they will actually have to say.', zh: '他們練到的是真的要說出口的那句話。' },
+              ],
+            },
+            {
+              en: 'A customer is angry and you cannot give them what they want. Which comes first in English — the limit, or the understanding?',
+              zh: '客戶很生氣，而你給不了他要的東西。英文裡哪一個先說——限制，還是理解？',
+              starters: [
+                { en: 'Understanding first, or the limit sounds like a brush-off.', zh: '先講理解，不然限制聽起來像在打發人。' },
+                { en: 'But not too long, or it sounds like you are stalling.', zh: '但也不能太長，否則像在拖。' },
+                { en: 'Then the limit, then one thing you can actually do.', zh: '接著講限制，然後講一件你真的做得到的事。' },
+              ],
+            },
+            {
+              en: 'You said the marketing team could turn congress content into something the clinical team can use. What would that actually be — and who decides it is good enough?',
+              zh: '你說行銷團隊可以把學會活動的內容變成臨床團隊用得上的東西。那具體會是什麼——又由誰來判斷夠不夠好？',
+              starters: [
+                { en: 'Something a rep can open in front of a surgeon.', zh: '業務可以當著醫師的面打開的東西。' },
+                { en: 'One page, not a deck and six attachments.', zh: '一頁，而不是一份簡報加六個附件。' },
+                { en: 'The person who has to use it on Monday decides.', zh: '由星期一真的要拿去用的人來決定。' },
+              ],
+            },
+            {
+              en: 'You said no one is ever completely ready. If that is true, what would you be checking for in an interview instead?',
+              zh: '你說沒有人會完全準備好。如果真是這樣，那你在面試裡該檢視的是什麼？',
+              starters: [
+                { en: 'Whether the gap is something I can close in a year.', zh: '那個落差是不是我一年內補得起來。' },
+                { en: 'Whether I want the problems that come with it.', zh: '我想不想要隨之而來的那些問題。' },
+                { en: 'Talking to them is how I find out what I don’t know.', zh: '跟他們談，是我發現自己不知道什麼的方法。' },
+              ],
+            },
+          ],
+        },
+
+        {
+          t: 'task',
+          en: 'Three minutes: the conversation you would rather not have',
+          zh: '三分鐘：那場你寧可不要的對話',
+          instructionEn: 'Pick one of the situations below — a real one, not a tidy one. Plan the three moves in notes, then I will play the customer and I will not be reasonable straight away. Your job is to get through all three moves without promising anything you cannot deliver. Afterwards, tell me in past tense what you just did: "I explained…, I offered…" — that part is the English exercise.',
+          instructionZh: '從下面挑一個情境——挑真實的，不要挑乾淨的。用筆記把三個步驟想好，然後我會扮演客戶，而且不會一開始就講道理。你的任務是把三步走完，而且不承諾任何你做不到的事。結束之後，用過去式告訴我你剛剛做了什麼：「I explained…, I offered…」——那一段才是英文的練習。',
+          prompts: [
+            { en: 'A system is down and the list is on Monday.', zh: '設備出狀況，而星期一就有刀。' },
+            { en: 'A hospital expects more from a research collaboration than you can commit to.', zh: '醫院對研究合作的期待，超過你能承諾的範圍。' },
+            { en: 'A surgeon wants weekend support you cannot guarantee.', zh: '醫師要的週末支援，你沒辦法保證。' },
+          ],
+          checklist: [
+            { en: 'I understand why this is urgent for you.', zh: '我明白這件事對你來說為什麼緊急。' },
+            { en: 'Here’s where we are right now.', zh: '目前的狀況是這樣。' },
+            { en: 'We can’t always guarantee…', zh: '我們沒辦法每次都保證⋯⋯' },
+            { en: 'What I can do is…', zh: '我可以做到的是⋯⋯' },
+            { en: 'patient safety has to come first', zh: '病人安全必須排在第一' },
+            { en: 'I’ll come back to you by…', zh: '我會在⋯⋯之前回覆你' },
+          ],
+          frames: [
+            { en: 'What they are actually worried about: ___', zh: '他們真正在擔心的是：＿＿' },
+            { en: 'The limit, in one plain sentence: ___', zh: '限制，用一句白話講：＿＿' },
+            { en: 'The next step I can genuinely take: ___', zh: '我真的做得到的下一步：＿＿' },
+            { en: 'Afterwards, in past tense: I explained ___ and offered ___', zh: '結束後用過去式：我說明了＿＿，並提出了＿＿' },
+          ],
+        },
+
+        {
+          t: 'note',
+          en: 'Before our next lesson',
+          zh: '下次上課之前',
+          bodyEn: 'Two things. First, write five sentences about something you did last month — any five — and check every verb for tense before you send them. That is the whole exercise; it is the habit from the repaired list above, practised deliberately once. Second, if the interview happens, write down one question you were asked that you did not have good English for, exactly as it was asked. We will build the answer together.',
+          bodyZh: '兩件事。第一，寫五句話描述你上個月做過的某件事——任何五句都可以——送出之前，把每一個動詞的時態都檢查一次。這就是全部的練習；它就是上面那份修過的句子裡那個習慣，刻意練一次。第二，如果真的去面試了，把一個你當下沒有好英文可以回答的問題寫下來，照它被問的樣子寫。我們一起把答案建起來。',
+        },
+
+        {
+          t: 'note',
+          en: 'Where these sentences come from',
+          zh: '這些句子的來源',
+          bodyEn: 'As in the last session, the sentences in the repaired list are taken from the recording of this lesson, in the order you said them, with the repetitions left in. Nothing here says the orthopaedics role has been taken or the congress tool has been built — both were things being thought about out loud, which is what a lesson is for.',
+          bodyZh: '和上一堂一樣，修過的那些句子取自這堂課的錄音，照你說出來的順序排列，重複的地方也留著。這裡沒有任何一句表示那個骨科的職位已經接下來了，或是那個學會活動的工具已經做出來了——那兩件事當時都還在邊想邊說的階段，而那正是上課要做的事。',
         },
       ],
     },
