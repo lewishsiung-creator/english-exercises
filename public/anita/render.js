@@ -209,6 +209,7 @@ const BLOCKS = {
             <p class="card-en">${text(i.en)}${speakBtn(i.en)}</p>
             <div class="card-back">
               <p class="card-zh">${text(i.zh)}</p>
+              ${i.pattern ? `<p class="card-pat">${text(i.pattern)}</p>` : ''}
               <p class="card-eg">${text(i.eg)}${speakBtn(i.eg, 'say say-quiet')}</p>
               ${i.egZh ? `<p class="card-eg-zh">${text(i.egZh)}</p>` : ''}
             </div>

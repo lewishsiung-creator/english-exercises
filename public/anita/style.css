@@ -24,33 +24,50 @@
    be found without opening it. */
 
 :root {
-  --paper: #f7f6f2;
-  --card: #ffffff;
-  --ink: #1c2430;
-  --ink-soft: #566171;
-  --ink-faint: #8b95a3;
+  /* Sampled from the printed handout of December 2026 — not matched by eye.
+     The PDF's own fills and text colours, by how much of the page each one
+     covers: a warm paper, a deep navy that is both the text and the title
+     block, sand rules, and one burnt orange that the handout spends only on
+     what it wants read first.
 
-  --navy: #1d3f6e;
-  --navy-soft: #eaf0f8;
-  --navy-line: #c2d3e7;
+     This page therefore does NOT link editorial.css. It has a palette of its
+     own now, the way /winkle/ and /jill/ do, and takes only the shared type
+     and the shared interface. house.css names no colour, so the bar, the
+     controls and the accent rule all come out in these. */
 
-  --gold: #a1741a;
-  --gold-soft: #fbf1da;
-  --gold-line: #f2c14e;
+  --paper: #faf7f0;   /* the handout's page */
+  --card:  #ffffff;
+  --ink:   #1e2a4a;   /* its text, and its title block */
+  --ink-soft:  #4a5470;
+  --ink-faint: #7a8299;
 
+  /* The interactive face. Navy here is the handout's navy, so a filled
+     control is the same colour as the block at the top of the sheet. */
+  --navy: #1e2a4a;
+  --navy-soft: #f5f0e6;
+  --navy-line: #e2d9c6;
+
+  /* The accent. One colour, used sparingly, exactly as the handout uses it:
+     the section numbers, the dates, the rule beside a quoted translation. */
+  --gold: #c84b1f;
+  --gold-soft: #fbeee4;
+  --gold-line: #efd9c9;
+
+  /* Right answers stay green. No amount of house style should make a correct
+     answer orange on a page that marks answers. */
   --good: #2c7a58;
   --good-soft: #e4f2ea;
   --good-line: #a8d6be;
 
-  --line: #e3e0d8;
-  --rule: #cdc8bc;
+  --line: #e2d9c6;
+  --rule: #d9cfb8;
 
-  --font-en: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, Georgia, "Times New Roman", serif;
-  --font-zh: "PingFang TC", "Heiti TC", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans CNS", sans-serif;
-  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-en: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, serif;
+  --font-zh: "PingFang TC", "Heiti TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
 
-  --bar-h: 54px;
-  --measure: 46rem;
+  --bar-h: 56px;
+  --measure: 40rem;
 }
 
 * { box-sizing: border-box; }
@@ -747,6 +764,17 @@ body.zh-all .session-btn .titles .zh { display: block; }
    erase where the reading had got to. */
 body.zh-all .card-back { display: block; }
 .card-zh { margin: 0; font-family: var(--font-zh); font-size: .84rem; color: var(--ink-soft); }
+/* The pattern line: what the printed handout puts under a phrase — the forms
+   it takes, or the grammar it needs. Set in the interface face, not the
+   serif, because it is notation rather than prose. */
+.card-pat {
+  margin: 5px 0 0;
+  font-family: var(--font-ui);
+  font-size: .76rem;
+  line-height: 1.45;
+  color: var(--ink-faint);
+}
+
 .card-eg { margin: 6px 0 0; font-size: .9rem; font-style: italic; color: var(--ink-soft); }
 .card-eg-zh {
   margin: 3px 0 0;

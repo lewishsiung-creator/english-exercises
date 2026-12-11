@@ -47,7 +47,10 @@
                it could land"; set coldEn/coldZh and warmEn/warmZh for any other
                pairing — an instinct against a reframe, a habit against its
                replacement
-     phrases   phrase cards — English face up, Chinese and an example behind a tap
+     phrases   phrase cards — English face up, Chinese and an example behind a tap.
+               `pattern` is optional and holds what the printed handouts put
+               under a phrase: the forms it takes (`keep + records / files`),
+               or the grammar it needs (`instead of + V-ing`)
      match     click a phrase on the left, then its partner on the right
      gap       a sentence with one blank and three phrases to choose from
      fix       something Anita actually said, with the upgrade behind a tap
@@ -1415,6 +1418,312 @@ const NOTEBOOK = {
             { en: 'take appropriate measures', zh: '採取適當措施' },
             { en: 'develop contingency plans', zh: '制定應變計畫' },
             { en: 'be in a better position to', zh: '處於更有利的位置去……' },
+          ],
+        },
+      ],
+    },
+
+    /* ------------------------------------------------------------------
+       The three meetings of the November–December handout.
+
+       These are not discussions written up afterwards. Each one is a 90-second
+       spoken summary in Anita's own first person, printed to be read aloud,
+       with the phrases that came out of it underneath. So each session is a
+       `passage` and a set of `phrases`, and the English is the handout's word
+       for word — it is her account, and tidying it would make it mine.
+
+       The dates are the meetings' own: 21 November, 28 November, 5 December.
+       ------------------------------------------------------------------ */
+    {
+      id: 's4',
+      n: 4,
+      date: '2026-11-21',
+      dateEn: '21 November 2026',
+      dateZh: '2026 年 11 月 21 日',
+      en: 'How we use AI, and what a shop in Tokyo started me thinking about',
+      zh: '公司如何使用 AI，以及東京門市給我的啟發',
+
+      focus: [
+        { en: 'A shared knowledge centre', zh: '共用知識庫' },
+        { en: 'Being careful with data', zh: '資料的謹慎' },
+        { en: 'Seeing it in person', zh: '親眼看到' },
+      ],
+
+      blocks: [
+        {
+          t: 'lead',
+          en: 'Ninety seconds, said in your own voice: what your company does with AI, where you draw the line on what you upload, and the store in Tokyo that made the CEO’s idea real.',
+          zh: '九十秒，用你自己的話說：公司拿 AI 來做什麼、你自己上傳資料時的界線在哪，以及那家讓執行長的構想變具體的東京門市。',
+        },
+
+        {
+          t: 'passage',
+          en: 'Read it aloud',
+          zh: '朗讀',
+          hintEn: 'Read it at a natural speed — the whole thing runs about ninety seconds. Tap 🔊 for a paragraph, and 中 if you want the Chinese.',
+          hintZh: '用自然的速度唸，整篇大約九十秒。點 🔊 聽那一段，想看中文就點「中」。',
+          paras: [
+            {
+              en: 'I’d like to share two ideas: how we use AI at work, and what I learned from visiting a sporting goods store in Tokyo.',
+              zh: '我想分享兩件事：我們公司怎麼用 AI，以及我去東京逛運動用品店時得到的啟發。',
+            },
+            {
+              en: 'At my company, we have a shared Knowledge Center where we keep procedures, product information, and sales data. Different departments can use it to build their own AI assistants. For example, if a colleague wants to know what technology goes into a running shoe, they can ask the product assistant instead of searching through several documents. I think of it as having an extra assistant available when you need one.',
+              zh: '我們公司有一個共用知識庫，裡面有作業流程、產品資訊和銷售資料。不同部門可以用這些資料建立自己的 AI 助理。比如說，同事想知道一雙跑鞋用了什麼技術，可以直接問產品助理，不必翻好幾份文件。對我來說，就像需要時多了一位助手。',
+            },
+            {
+              en: 'I’m more cautious when I use AI on my own. I want to know what happens to the information I upload, so I avoid sharing anything that could identify someone, like their name or photo.',
+              zh: '但我自己使用 AI 時會比較謹慎。我會想知道上傳的資料會怎麼處理，所以會避免分享姓名、照片等能辨識他人身分的資訊。',
+            },
+            {
+              en: 'In Tokyo, I visited a large sporting goods store. Seeing it in person helped me understand what our CEO had been describing. We already sell products for golf, swimming, and basketball. The visit made me wonder what it would look like to bring those categories together under one roof in Taiwan.',
+              zh: '在東京，我逛了一家大型運動用品店。親眼看到之後，我才真正理解執行長之前描述的構想。我們本來就有高爾夫、游泳和籃球用品。這次參觀讓我開始想，如果在台灣把這些品類放進同一個賣場，會是什麼樣子。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'The phrases underlined in that passage',
+          zh: '這段文字裡畫線的片語',
+          items: [
+            { en: 'I’d like to share…', zh: '我想分享……', pattern: '開場常用句', eg: 'I’d like to share a few updates from last week’s client visit.', egZh: '我想分享上週拜訪客戶的幾項最新進展。' },
+            { en: 'keep / store information', zh: '存放、保存資料', pattern: 'keep + records / files / data', eg: 'We keep all contracts in a shared folder.', egZh: '我們把所有合約都存放在共用資料夾裡。' },
+            { en: 'product information / sales data', zh: '產品資訊／銷售資料', pattern: '常見名詞搭配', eg: 'Please pull the sales data for Q3 before the meeting.', egZh: '開會前請先調出第三季的銷售資料。' },
+            { en: 'build an (AI) assistant / a tool', zh: '建立（AI）助理／工具', pattern: 'build + a system / a database / a dashboard', eg: 'The IT team built a simple tool to track inventory.', egZh: '資訊部門做了一個追蹤庫存的簡單工具。' },
+            { en: 'instead of + V-ing', zh: '而不是……；不必……', pattern: '後面接動名詞', eg: 'Let’s talk on the phone instead of sending more emails.', egZh: '我們直接通電話吧，不要再一直寄 email 了。' },
+            { en: 'search through (documents)', zh: '翻找、逐一搜尋（文件）', pattern: 'search through + files / records / emails', eg: 'I spent an hour searching through old emails for that quote.', egZh: '我花了一小時翻舊 email 找那份報價。' },
+            { en: 'be cautious about / when…', zh: '對……謹慎；……時很小心', pattern: 'be cautious about + N / V-ing', eg: 'We need to be cautious about sharing customer data.', egZh: '分享客戶資料時我們必須謹慎。' },
+            { en: 'identify someone', zh: '辨識某人身分', pattern: 'personally identifiable information（個資）', eg: 'Remove anything that could identify the customer.', egZh: '把任何能辨識客戶身分的資訊都刪掉。' },
+            { en: 'see something in person', zh: '親眼看到、親自到場', pattern: 'meet / visit in person', eg: 'It’s different when you see the store in person.', egZh: '親自到門市看，感受完全不同。' },
+            { en: 'make me wonder…', zh: '讓我開始思考……', pattern: 'make + 人 + think / wonder / realize', eg: 'The feedback made me wonder if our pricing is too high.', egZh: '這些回饋讓我開始思考我們的定價是不是太高。' },
+            { en: 'bring … together under one roof', zh: '把……整合在同一處', pattern: 'under one roof＝同一個地點、同一家公司', eg: 'The new office brings all three teams together under one roof.', egZh: '新辦公室把三個團隊整合在同一個地方。' },
+          ],
+        },
+
+        {
+          t: 'task',
+          en: 'Say it about your own week',
+          zh: '換成你自己這一週',
+          instructionEn: 'Read the passage aloud once at a natural speed. Then put the same three parts together about something from this week instead — two things you want to share, how you handled information, and something you saw that changed your mind. Use at least four of the phrases above.',
+          instructionZh: '先用自然的速度把上面那段唸一次。接著用同樣的三個部分，換成這一週的事再說一次——你想分享的兩件事、你怎麼處理資訊，以及你看到什麼而改變了想法。上面的片語至少用四個。',
+          prompts: [
+            { en: 'Open the way the passage opens: I’d like to share two ideas.', zh: '用跟那段一樣的開場：I’d like to share two ideas。' },
+            { en: 'Say where you draw your own line on what goes into a tool.', zh: '說說你自己對「什麼可以放進工具裡」的界線在哪。' },
+            { en: 'End on a question you are still turning over, not a conclusion.', zh: '結尾停在一個你還在想的問題，而不是結論。' },
+          ],
+          checklist: [
+            { en: 'I’d like to share…', zh: '我想分享……' },
+            { en: 'instead of + V-ing', zh: '而不是……' },
+            { en: 'be cautious about…', zh: '對……謹慎' },
+            { en: 'see something in person', zh: '親眼看到' },
+            { en: 'make me wonder…', zh: '讓我開始思考……' },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: 's5',
+      n: 5,
+      date: '2026-11-28',
+      dateEn: '28 November 2026',
+      dateZh: '2026 年 11 月 28 日',
+      en: 'Interviews, potential, and what a promotion actually starts',
+      zh: '我怎麼看面試表現、人才潛力與升遷',
+
+      focus: [
+        { en: 'Thirty interviews in two days', zh: '兩天三十場面談' },
+        { en: 'Answer first, then the example', zh: '先回答，再舉例' },
+        { en: 'Judging potential', zh: '判斷潛力' },
+        { en: 'A promotion is the beginning', zh: '升遷只是開始' },
+      ],
+
+      blocks: [
+        {
+          t: 'lead',
+          en: 'Thirty people, five openings, two days — and the two things that went wrong in the room again and again. Then what you actually watch when you are judging someone’s potential, and why approving the promotion is the easy part.',
+          zh: '三十個人、五個職缺、兩天——還有面談現場一再出現的兩個問題。接著是你在判斷一個人潛力時真正會看的東西，以及為什麼核准升遷其實是最簡單的那一步。',
+        },
+
+        {
+          t: 'passage',
+          en: 'Read it aloud',
+          zh: '朗讀',
+          hintEn: 'Read it at a natural speed — about ninety seconds. Tap 🔊 for a paragraph, and 中 if you want the Chinese.',
+          hintZh: '用自然的速度唸，大約九十秒。點 🔊 聽那一段，想看中文就點「中」。',
+          paras: [
+            {
+              en: 'After a merger, my HR lead and I interviewed about 30 employees over two days for five job openings. Some had worked at the same company for more than ten years and hadn’t had much recent interview practice. Many told us they cared about having a stable income, getting two days off a week, and staying close to home.',
+              zh: '併購後，我和人資主管為了五個職缺，在兩天內面談了大約三十位員工。有些人在同一家公司做了十幾年，近年沒什麼面試經驗。很多人告訴我們，他們在意的是收入穩定、每週能休兩天，以及能不能留在離家近的地方。',
+            },
+            {
+              en: 'In the interviews, I noticed two common problems. Some candidates gave such short answers that I couldn’t tell what they had actually done. Others spoke for a long time without getting to the point. My advice is to answer the question first, then give one example that shows what you did and what you achieved.',
+              zh: '面談時，我注意到兩個常見問題。有些人答得太短，我聽不出他們實際做過什麼；有些人說了很久卻沒切到重點。我的建議是先回答問題，再舉一個例子，說明你做了什麼、達成了什麼成果。',
+            },
+            {
+              en: 'When I assess someone’s potential, I also pay attention to how they work in meetings and how they organize their ideas in reports or presentations. A personality assessment can give me another perspective, but it’s only one piece of information.',
+              zh: '判斷一個人的潛力時，我也會觀察他在會議中怎麼做事，以及他在報告或簡報裡怎麼組織想法。性格測驗可以提供另一個角度，但只是其中一項參考。',
+            },
+            {
+              en: 'And for me, approving a promotion is just the beginning. The employee needs to know what they still have to learn, and the supervisor needs to give them assignments and guidance to help them grow into the role.',
+              zh: '對我來說，核准升遷只是開始。員工需要知道自己還要學什麼，主管也要給他新的任務和指導，讓他慢慢勝任新角色。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'The phrases underlined in that passage',
+          zh: '這段文字裡畫線的片語',
+          items: [
+            { en: 'after a merger', zh: '併購之後', pattern: 'merger and acquisition（M&A，併購）', eg: 'After the merger, several roles were combined.', egZh: '併購之後，有幾個職位被合併了。' },
+            { en: 'a job opening / fill a position', zh: '職缺／補上職缺', pattern: 'open position, vacancy', eg: 'We have two job openings in the marketing team.', egZh: '行銷團隊目前有兩個職缺。' },
+            { en: 'care about…', zh: '在意、重視……', pattern: 'care about + N / V-ing', eg: 'Most employees care about work-life balance.', egZh: '大多數員工都很重視工作與生活的平衡。' },
+            { en: 'a stable income', zh: '穩定的收入', pattern: 'steady / reliable income', eg: 'For many people, a stable income matters more than a big title.', egZh: '對很多人來說，穩定收入比響亮的頭銜更重要。' },
+            { en: 'get to the point', zh: '切入重點、講重點', pattern: 'come / cut to the point', eg: 'Could you get to the point? We only have ten minutes.', egZh: '可以直接講重點嗎？我們只剩十分鐘。' },
+            { en: 'answer the question first', zh: '先回答問題', pattern: '職場溝通原則：結論先行', eg: 'Answer the question first, then explain the details.', egZh: '先回答問題，再說明細節。' },
+            { en: 'give an example', zh: '舉例說明', pattern: 'for example / for instance', eg: 'Can you give an example of a project you led?', egZh: '可以舉一個你帶領過的專案為例嗎？' },
+            { en: 'assess someone’s potential', zh: '評估某人的潛力', pattern: 'assess + performance / risk / needs', eg: 'We use several methods to assess a candidate’s potential.', egZh: '我們用幾種方法評估候選人的潛力。' },
+            { en: 'pay attention to…', zh: '注意、留意……', pattern: 'pay close attention to', eg: 'Pay attention to how the client reacts to the price.', egZh: '留意客戶對價格的反應。' },
+            { en: 'organize one’s ideas', zh: '組織、整理想法', pattern: 'organize + thoughts / information', eg: 'Take a minute to organize your ideas before you present.', egZh: '簡報前先花一分鐘整理想法。' },
+            { en: 'approve a promotion', zh: '核准升遷', pattern: 'get / be promoted to…', eg: 'My manager approved my promotion last month.', egZh: '我的主管上個月核准了我的升遷。' },
+            { en: 'grow into the role', zh: '逐漸勝任新職位', pattern: 'step into a role（接下職務）', eg: 'It took her about six months to grow into the role.', egZh: '她花了大約半年才逐漸勝任這個職位。' },
+          ],
+        },
+
+        {
+          t: 'discuss',
+          en: 'Questions to talk through',
+          zh: '可以聊的問題',
+          items: [
+            {
+              en: 'Of the thirty, which answer do you still remember — and was it short, long, or neither?',
+              zh: '那三十個人裡，你到現在還記得哪一個回答？它是太短、太長，還是剛好？',
+              starters: [
+                { en: 'The one I remember answered the question first and then ___.', zh: '我記得的那個人先回答了問題，然後＿＿。' },
+                { en: 'What made it stand out was not the result, it was ___.', zh: '讓它突出的不是成果，而是＿＿。' },
+              ],
+            },
+            {
+              en: 'You watch how someone works in meetings. What exactly are you watching for?',
+              zh: '你會觀察一個人在會議裡怎麼做事。你具體在看什麼？',
+              starters: [
+                { en: 'I pay attention to whether they ___ before they ___.', zh: '我會注意他們是不是先＿＿才＿＿。' },
+                { en: 'A personality assessment gives me another perspective, but ___.', zh: '性格測驗提供另一個角度，但是＿＿。' },
+              ],
+            },
+            {
+              en: 'Think of someone you promoted. What did they still have to learn, and who told them?',
+              zh: '想一個你升遷過的人。他當時還需要學什麼？是誰告訴他的？',
+              starters: [
+                { en: 'Approving it was the easy part. What took longer was ___.', zh: '核准是最簡單的部分，花比較久的是＿＿。' },
+                { en: 'The assignment that helped them grow into the role was ___.', zh: '真正讓他勝任這個職位的任務是＿＿。' },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: 's6',
+      n: 6,
+      date: '2026-12-05',
+      dateEn: '5 December 2026',
+      dateZh: '2026 年 12 月 5 日',
+      en: 'A performance conversation, and the bonus question underneath it',
+      zh: '一場績效面談，以及業務獎金的兩難',
+
+      focus: [
+        { en: 'Three hours on performance', zh: '三小時的績效面談' },
+        { en: 'Saying what you expect', zh: '把期待講清楚' },
+        { en: 'When a team gets stuck', zh: '團隊卡關的時候' },
+        { en: 'The bonus question', zh: '獎金的兩難' },
+      ],
+
+      blocks: [
+        {
+          t: 'lead',
+          en: 'Three hours with an area manager, and the problem underneath every part of it turned out to be the same one. Then the question you raised that has no clean answer: how to reward the people who bring the revenue in without making everyone else invisible.',
+          zh: '和一位區域主管談了三個小時，而底下的問題從頭到尾都是同一個。接著是你提出的那個沒有乾淨答案的問題：怎麼肯定帶進營收的人，又不讓其他人變成隱形的。',
+        },
+
+        {
+          t: 'passage',
+          en: 'Read it aloud',
+          zh: '朗讀',
+          hintEn: 'Read it at a natural speed — about ninety seconds. Tap 🔊 for a paragraph, and 中 if you want the Chinese.',
+          hintZh: '用自然的速度唸，大約九十秒。點 🔊 聽那一段，想看中文就點「中」。',
+          paras: [
+            {
+              en: 'I spent about three hours discussing performance with an area manager. One thing I noticed was that she often gave long answers without directly addressing my questions. She also needed help from her supervisor when staff argued or broke store rules.',
+              zh: '我花了大約三個小時和一位區域主管談績效。我注意到，她常常回答了很多，卻沒有直接回應我的問題。員工起爭執或違反門市規定時，她也需要上級主管協助。',
+            },
+            {
+              en: 'To me, the main issue was communication. If she doesn’t explain what she expects, her team may have to redo the work, which slows everyone down. I also think a manager needs to help the team move forward when they get stuck. If another department turns down a request, for example, I’d want her to do more than pass on the rejection. I’d want her to help the team look for another option. We discussed having her return to a single-store role to build those skills, but we hadn’t made a decision.',
+              zh: '我認為主要問題在溝通。如果她沒把期待講清楚，團隊就可能得重做，拖慢整體進度。我也認為，團隊卡關時，主管要幫大家想下一步。比如說，如果其他部門拒絕了一項請求，我希望她不只是把消息轉達下去，也能帶團隊找找看還有沒有其他做法。我們討論過讓她先回到單店管理，累積這些能力，但當時還沒有定案。',
+            },
+            {
+              en: 'I also raised a question about sales bonuses. When salespeople bring in more revenue, it makes sense that they expect a bigger bonus. If we change the policy and they get less, they may see it as a pay cut. I think we need to recognize their results while making the support from other teams more visible.',
+              zh: '我也提出業務獎金的問題。業務帶進更多營收，自然會期待更多獎金。但如果改了制度，他們拿到的獎金變少，可能會覺得等於被減薪。我認為，我們既要肯定業務的成果，也要讓大家看見其他團隊提供的支援。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'The phrases underlined in that passage',
+          zh: '這段文字裡畫線的片語',
+          items: [
+            { en: 'discuss performance', zh: '討論績效', pattern: 'performance review（績效考核）', eg: 'We’ll discuss your performance at the end of the quarter.', egZh: '季末我們會討論你的績效。' },
+            { en: 'address a question / an issue', zh: '回應問題／處理議題', pattern: 'directly address（正面回應）', eg: 'The report doesn’t address the customer’s main concern.', egZh: '這份報告沒有回應客戶最主要的疑慮。' },
+            { en: 'break the rules', zh: '違反規定', pattern: 'follow the rules（遵守規定）', eg: 'Staff who break the rules will receive a warning.', egZh: '違反規定的員工會收到警告。' },
+            { en: 'the main issue is…', zh: '主要問題在於……', pattern: 'the key / real issue', eg: 'The main issue is that we don’t have enough staff.', egZh: '主要問題在於我們人手不足。' },
+            { en: 'redo the work', zh: '重做', pattern: 'redo + a report / a design', eg: 'We had to redo the slides because the numbers were wrong.', egZh: '數字錯了，我們只好重做簡報。' },
+            { en: 'slow … down', zh: '拖慢……的進度', pattern: 'speed … up（加快）', eg: 'Too many approval steps slow the whole process down.', egZh: '審核步驟太多，拖慢了整個流程。' },
+            { en: 'get stuck / move forward', zh: '卡關／往前推進', pattern: 'be stuck on + 問題', eg: 'If you get stuck, let me know and we’ll figure out how to move forward.', egZh: '如果卡住了就跟我說，我們一起想辦法往下推。' },
+            { en: 'turn down a request', zh: '拒絕請求', pattern: 'turn down + an offer / an invitation', eg: 'Finance turned down our request for a bigger budget.', egZh: '財務部拒絕了我們增加預算的請求。' },
+            { en: 'pass on (news / a message)', zh: '轉達（消息）', pattern: 'pass on … to someone', eg: 'Could you pass on the message to the rest of the team?', egZh: '可以幫我把這個訊息轉達給團隊其他人嗎？' },
+            { en: 'look for another option', zh: '另找做法', pattern: 'explore options / an alternative', eg: 'If the vendor can’t deliver, we’ll look for another option.', egZh: '如果廠商無法交貨，我們就另找辦法。' },
+            { en: 'make a decision', zh: '做決定', pattern: 'reach a decision（達成決定）', eg: 'We need to make a decision by Friday.', egZh: '我們必須在週五前做出決定。' },
+            { en: 'raise a question / a concern', zh: '提出問題／疑慮', pattern: 'raise + an issue / a point', eg: 'She raised a concern about the new schedule.', egZh: '她對新的排班提出了疑慮。' },
+            { en: 'bring in revenue', zh: '帶進營收', pattern: 'generate revenue / increase sales', eg: 'The new product line brought in more revenue than expected.', egZh: '新產品線帶進的營收比預期多。' },
+            { en: 'a pay cut', zh: '減薪', pattern: 'a pay raise（加薪）', eg: 'Nobody wants to accept a pay cut.', egZh: '沒有人想接受減薪。' },
+            { en: 'recognize someone’s results', zh: '肯定某人的成果', pattern: 'recognize + effort / contribution', eg: 'It’s important to recognize the team’s results publicly.', egZh: '公開肯定團隊的成果很重要。' },
+          ],
+        },
+
+        {
+          t: 'poll',
+          en: 'The bonus question, three ways',
+          zh: '獎金這題，三種說法',
+          hintEn: 'No right answer — this is the one you said had not been decided. Pick one and say why in English.',
+          hintZh: '沒有標準答案——這正是你說還沒定案的那一題。選一個，然後用英文說為什麼。',
+          items: [
+            { en: 'If the policy changes and they earn less, it is a pay cut, whatever we call it.', zh: '如果制度改了、他們拿得比較少，那不管我們怎麼稱呼，它就是減薪。' },
+            { en: 'The support from other teams should be paid, not just made visible.', zh: '其他團隊的支援應該要有報酬，而不只是「被看見」。' },
+            { en: 'A manager who cannot say what she expects will cost more than any bonus policy.', zh: '一個說不清楚自己期待的主管，付出的代價會比任何獎金制度都高。' },
+          ],
+        },
+
+        {
+          t: 'task',
+          en: 'Homework: the three summaries, out loud',
+          zh: '作業：三篇摘要，唸出來',
+          instructionEn: 'Record yourself reading all three passages — 21 November, 28 November and 5 December — one take each, at a natural speed. Then pick the five phrases across the three that you would actually use this month, and write one new sentence for each about your own work. Send both on LINE.',
+          instructionZh: '把三篇摘要——11/21、11/28、12/05——各錄一次，用自然的速度，一次錄完。接著從三篇裡挑五個你這個月真的用得到的片語，各造一個跟你自己工作有關的新句子。錄音和句子都用 LINE 傳給我。',
+          prompts: [
+            { en: 'Ninety seconds is the target for each one. If you are well under, you are rushing.', zh: '每一篇的目標是九十秒。如果明顯短很多，就是唸太快了。' },
+            { en: 'Pick the five you would need in a meeting, not the five that sound most impressive.', zh: '挑你開會時用得到的五個，而不是聽起來最厲害的五個。' },
+            { en: 'Keep the first person. These are your meetings, not a textbook’s.', zh: '保留第一人稱。這些是你的會議，不是課本的例子。' },
+          ],
+          checklist: [
+            { en: 'the main issue is…', zh: '主要問題在於……' },
+            { en: 'get stuck / move forward', zh: '卡關／往前推進' },
+            { en: 'turn down a request', zh: '拒絕請求' },
+            { en: 'raise a concern', zh: '提出疑慮' },
+            { en: 'recognize someone’s results', zh: '肯定某人的成果' },
           ],
         },
       ],

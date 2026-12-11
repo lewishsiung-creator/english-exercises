@@ -4871,6 +4871,32 @@ was that the generated voice lacks intonation, which is true, so the 🔊 line
 says what the audio is good for — pronunciation — and points intonation back at
 the lesson.
 
+### The handout palette, and sessions 4 to 6
+
+Three meetings — 21 November, 28 November, 5 December — came in as one printed
+review handout: a 90-second spoken summary of each in Anita's own first person,
+with the phrases underlined in it tabled underneath. They are sessions 4, 5 and
+6, one per meeting, and each is a `passage` and a set of `phrases`, because
+that is what the sheet is. The English is the handout's word for word: it is
+her account of her own meetings, and tidying it would make it mine.
+
+`phrases` gained an optional **`pattern`** line for what the printed tables put
+under a phrase — the forms it takes (`keep + records / files / data`) or the
+grammar it needs (`instead of + V-ing`). It is set in the interface face rather
+than the serif, because it is notation and not prose.
+
+**The page took the handout's colours**, sampled from the PDF rather than
+matched by eye: the fills and text colours it actually uses, ranked by how much
+of the page each one covers. Warm paper `#faf7f0`, a deep navy `#1e2a4a` that
+is both the text and the title block, sand rules `#e2d9c6`, and one burnt
+orange `#c84b1f` the sheet spends only on what it wants read first.
+
+That means `/anita/` **no longer links `editorial.css`**. It has a palette of
+its own now, the way `/winkle/` and `/jill/` do, and takes the shared type and
+the shared interface only — `house.css` names no colour, so the bar, the
+controls and the section marker all come out in these. The green for a correct
+answer stays green.
+
 ### Section navigation, December 2026
 
 The readability pass fixed the paragraphs; the next thing she said was that one
