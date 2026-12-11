@@ -23,7 +23,14 @@
    heading of a folded session has to carry enough — number, date, title — to
    be found without opening it. */
 
+/* The speaker drawn on every 🔊 button. It lives here rather than inline so the
+   shape is written once: a cone and one wave, at 24 units, painted solid so it
+   works as an alpha mask. The "#" in a colour has to be percent-encoded inside
+   a data URI — a bare one is read as the start of a URL fragment and the whole
+   icon silently disappears. */
 :root {
+  --icon-say: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.8 9.3h3.3l4.7-3.9v13.2l-4.7-3.9H3.8z'/%3E%3Cpath d='M15.2 9.2a4.2 4.2 0 0 1 0 5.6' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E");
+
   --paper: #f7f6f2;
   --card: #ffffff;
   --ink: #1c2430;
@@ -429,12 +436,18 @@ main { max-width: var(--measure); padding-bottom: 6rem; }
   color: var(--ink-faint);
   margin-bottom: 3px;
 }
+/* The Chinese date is the same date again, so it should not arrive at the same
+   volume as the English one. It also must not inherit the eyebrow's tracking:
+   letter-spacing set for small caps pulls a CJK line apart, because the glyphs
+   are already on their own even body. Softer colour, almost no tracking. */
 .session-btn .date em {
   font-family: var(--font-zh);
   font-style: normal;
   text-transform: none;
   letter-spacing: .02em;
   margin-left: .6em;
+  color: var(--ink-faint);
+  opacity: .85;
 }
 
 .session-btn .titles .en {
@@ -486,7 +499,10 @@ body.zh-all .session-btn .titles .zh { display: block; }
   color: var(--navy);
 }
 .focus li .en, .focus li .zh { display: inline; }
-.focus li .zh { font-size: .95em; color: var(--navy); margin-left: .5em; opacity: .8; }
+/* Both languages at nearly the same weight made each chip a single long
+   lump and the row of them hard to scan. The English leads and the Chinese
+   follows it back a step — same rule as everywhere else on the page. */
+.focus li .zh { font-size: .95em; color: var(--navy); margin-left: .55em; opacity: .55; }
 
 .lead {
   margin: 0 0 24px;
@@ -580,20 +596,60 @@ body.zh-all .session-btn .titles .zh { display: block; }
 
 /* ---------------- speak buttons ---------------- */
 
+/* The 🔊 glyph is not drawn. It used to be, inside a little bordered box, and
+   at this size the emoji came out as a grey smudge — a speck of lint rather
+   than a control, repeated sixty-five times in one session. Emoji carry their
+   own colour, so no amount of CSS could make it agree with the ink around it.
+
+   So the glyph is masked out (`font-size: 0`) and a speaker is drawn instead,
+   on `::before`, as an SVG mask filled with `currentColor`. It now takes the
+   colour of whatever line it sits on — dark on a heading, soft on a gloss —
+   and it is a crisp shape at 15px instead of a muddy one.
+
+   The mask is on the pseudo-element, never on the button: CSS masking is not
+   meant to clip hit-testing, but putting it on the button would be betting the
+   tap target on that. The button keeps its own box, and so does the invisible
+   24px hit area added further down.
+
+   The border is gone with the emoji. A bordered box made sense when the thing
+   inside it was unreadable; a legible icon does not need to be fenced. What
+   replaces it is a round halo on hover, which costs no layout. */
+
 .say {
-  font-size: .78em;
-  line-height: 1;
+  display: inline-block;
+  width: 15px;
+  height: 15px;
   margin-left: 7px;
-  padding: 3px 5px;
+  vertical-align: -.16em;
+  font-size: 0;
+  line-height: 0;
+  padding: 0;
   background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  border: 0;
+  border-radius: 50%;
   cursor: pointer;
-  opacity: .55;
-  transition: opacity .12s, border-color .12s;
+  transition: background-color .12s;
 }
-.say:hover { opacity: 1; border-color: var(--navy-line); }
-.say-quiet { border-color: transparent; }
+
+.say::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  opacity: .45;
+  transition: opacity .12s;
+  -webkit-mask: var(--icon-say) center / contain no-repeat;
+  mask: var(--icon-say) center / contain no-repeat;
+}
+
+.say:hover::before { opacity: 1; }
+.say:hover { background: var(--navy-soft); box-shadow: 0 0 0 5px var(--navy-soft); }
+
+/* `.say-quiet` used to mean "same button, no border". With the border gone it
+   means "same button, further back" — it sits on text that is already an
+   aside, so it should not be the first thing the eye finds there. */
+.say-quiet::before { opacity: .3; }
 
 /* ---------------- section labels ---------------- */
 
@@ -821,7 +877,17 @@ body.zh-all .card-back { display: block; }
 
 /* matching */
 
-.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* Not two equal columns. The left column is Chinese and the right is English,
+   and six Chinese characters are far shorter than the phrase they translate —
+   split the width evenly and the Chinese pills come out as wide empty slabs
+   with the words stranded at one end. 0.78fr against 1fr fits each column to
+   what it actually holds, and the pills stay full-width inside it so the tap
+   target is unchanged. */
+.match-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1fr);
+  gap: 10px;
+}
 .match .col { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
 .match .chip { width: 100%; }
 .match .col-b .chip { color: var(--ink-soft); }
@@ -857,9 +923,15 @@ body.zh-all .card-back { display: block; }
 }
 .gap-text { font-size: 1rem; }
 
+/* 9rem of rule was enough to hold the longest answer with room to spare, and
+   that is what made it wrong on screen: a blank twice the width of the word it
+   expects reads as a dotted leader in a table of contents, and it shoved short
+   sentences into wraps they did not need. 5.6rem holds "summarizing" and still
+   looks like a slot. The printed sheet keeps the long one further down — there
+   the blank is filled in by hand, and a hand needs the room. */
 .slot {
   display: inline-block;
-  min-width: 9rem;
+  min-width: 5.6rem;
   border-bottom: 2px solid var(--navy-line);
   text-align: center;
   color: var(--navy);
@@ -1037,10 +1109,28 @@ body.zh-all .card-back { display: block; }
 }
 .count { font-weight: 400; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; }
 
-.checklist ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+/* Eight phrases of eight different lengths, flowed as wrapping pills, left a
+   different ragged hole at the end of every row. The same eight in a grid line
+   up in columns and the holes go. `auto-fill` rather than a fixed two, so a
+   phone gets one column and a wide screen three without a breakpoint. */
+.checklist ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 8px;
+}
+.checklist li { display: flex; }
+.checklist .tick { width: 100%; }
+/* The box sits with the first line, not in the middle of the pill. Centred was
+   right while every phrase was one line; in a grid the long ones run to three,
+   and a checkbox floating level with the second line of its own label looks
+   like it belongs to neither. The nudge puts it on the first line's optical
+   centre rather than its cap line. */
 .tick {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   text-align: left;
   font-family: var(--font-en);
@@ -1054,6 +1144,7 @@ body.zh-all .card-back { display: block; }
 }
 .tick .box {
   width: 14px; height: 14px;
+  margin-top: .22em;
   border: 1.5px solid var(--rule);
   border-radius: 4px;
   flex: none;
@@ -1285,17 +1376,21 @@ body.zh-all .card-back { display: block; }
 .part-head {
   display: flex;
   align-items: baseline;
-  gap: 14px;
+  gap: 11px;
   margin: 46px 0 22px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
 }
 .part-head:first-child { margin-top: 8px; }
 
+/* The letter belongs to the title beside it. At 2.1em of reserved column plus
+   a 14px gap it floated a long way off on its own, reading as something left
+   over from the rule above rather than as the title's marker. Closer, and a
+   shade more present, so it is legible at 12px without shouting. */
 .part-n {
   flex: none;
   margin: 0;
-  min-width: 2.1em;
+  min-width: 1.5em;
   font-family: var(--font-ui);
   font-size: 12px;
   font-weight: 700;

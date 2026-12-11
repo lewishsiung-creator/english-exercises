@@ -5341,6 +5341,47 @@ says both were already natural, and both are already on the page verbatim in
 Part A. A session can carry two `fix` blocks with different sources; it cannot
 carry a ✕ against a sentence that was right.
 
+### The design pass, December 2026
+
+Four sessions in, the page carries **334 speak buttons**, and they were the
+worst thing on it: a 🔊 emoji at 11px inside a bordered box, which renders as a
+grey smudge and cannot be recoloured, because emoji bring their own palette.
+They are now drawn instead — an SVG speaker as a CSS mask on `::before`, filled
+with `currentColor`, so each one takes the ink of the line it sits on. The glyph
+is masked out with `font-size: 0`, the mask goes on the pseudo-element and never
+on the button (CSS masking is not supposed to clip hit-testing, but the tap
+target should not be riding on that), and the invisible 24px hit area is
+untouched. The border went with the emoji: a box made sense around something
+illegible, not around an icon.
+
+That change made `Tap 🔊 to hear a phrase` on the cover a pointer at a glyph the
+page no longer shows, so the two places the content named the emoji now say
+*the small speaker* / 小喇叭 instead.
+
+Five smaller corrections went in with it, all in
+[`public/nikky/style.css`](public/nikky/style.css) and each commented in place:
+
+- **The gap-fill blank** was 9rem — nearly twice the width of the word it
+  expects, which reads as a leader rule and pushed short sentences into wraps
+  they did not need. 5.6rem on screen; the print rule keeps 9rem, because there
+  it is filled in by hand.
+- **The target-phrase checklist** flowed as wrapping pills and left a different
+  ragged hole on every row. It is a grid now, `auto-fill` so the column count
+  follows the width, and the checkbox sits on the first line of its label rather
+  than halfway down a three-line one.
+- **The matching grid** was two equal columns, so the Chinese pills came out as
+  wide empty slabs. `0.78fr` against `1fr` fits each column to what it holds.
+- **The Chinese date** in a session heading inherited the eyebrow's `.14em`
+  tracking, which pulls a CJK line apart, and arrived in the same gold as the
+  English date. Softer, and almost no tracking — the same date should not be
+  said twice at the same volume.
+- **The part letter** sat 2.1em plus a 14px gap away from its own title and read
+  as something left over from the rule above. Closer, so it belongs to the
+  heading beside it.
+
+Nothing in `house.css`, `editorial.css` or `type.css` was touched — those are
+shared with every other notebook, and this was a pass on Nikky's page only.
+
 ### It was sealed for a day, and the filename still shows it
 
 On 13 November the notebook was put behind a passcode — `tools/seal.mjs`,

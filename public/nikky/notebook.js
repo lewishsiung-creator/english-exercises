@@ -123,8 +123,8 @@ const NOTEBOOK = {
         zh: '點任何一句英文就會出現中文。上方的「中文」按鈕可以一次全部打開。',
       },
       {
-        en: 'Tap 🔊 to hear a phrase or sentence read aloud, as many times as you like.',
-        zh: '點 🔊 可以聽片語或句子的發音，想聽幾次都可以。',
+        en: 'Tap the small speaker beside a line to hear it read aloud, as many times as you like.',
+        zh: '點一下句子旁邊的小喇叭，就可以聽發音，想聽幾次都可以。',
       },
       {
         en: 'Nothing is saved and nothing is scored. Reloading the page clears it for a fresh run.',
@@ -1223,8 +1223,8 @@ const NOTEBOOK = {
           t: 'note',
           en: 'My Three-Month Journey · August – November 2026',
           zh: '我的三個月 · 2026 年 8 月至 11 月',
-          bodyEn: 'What follows is your own reflection, in the revised version — your ideas and your voice, with the English made more natural and more professional. Every paragraph has a 🔊, because this is the text to read aloud: at B2 the point is no longer understanding it but being able to say it at speed, in an interview, without the page in front of you.',
-          bodyZh: '以下是你自己的反思，修改後的版本——想法和語氣都是你的，只是把英文調整得更自然、更專業。每一段都有 🔊，因為這是用來唸出聲的文本：到了 B2，重點已經不是看不看得懂，而是能不能在面試時流暢地說出來，而且手邊沒有這張紙。',
+          bodyEn: 'What follows is your own reflection, in the revised version — your ideas and your voice, with the English made more natural and more professional. Every paragraph has a speaker beside it, because this is the text to read aloud: at B2 the point is no longer understanding it but being able to say it at speed, in an interview, without the page in front of you.',
+          bodyZh: '以下是你自己的反思，修改後的版本——想法和語氣都是你的，只是把英文調整得更自然、更專業。每一段旁邊都有小喇叭，因為這是用來唸出聲的文本：到了 B2，重點已經不是看不看得懂，而是能不能在面試時流暢地說出來，而且手邊沒有這張紙。',
         },
 
         {
