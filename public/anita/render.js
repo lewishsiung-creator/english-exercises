@@ -564,6 +564,9 @@ function setFold(section, open) {
      links and the print hook are all covered by this one line. Deferred a
      frame, which also keeps it clear of the consts declared further down. */
   requestAnimationFrame(markHere);
+  /* The contents list shows the sections of the open sessions, so it is
+     redrawn by the same hook. */
+  if (typeof syncSectionNav === 'function') syncSectionNav();
 }
 
 /* Two ways to open a session, and they mean different things.
@@ -863,6 +866,69 @@ $('#showAll').addEventListener('click', () => {
 // A reload is the reset: nothing is stored except the device settings.
 $('#reset').addEventListener('click', () => location.reload());
 
+// ---------------------------------------------------------------- sections
+
+/* One open session is several screens of reading, and the contents list only
+   knew about whole sessions. Each session now lists its own sections under it.
+
+   The list is BUILT FROM THE PAGE, not written by hand: every block that
+   carries a heading becomes an entry, whatever its type. A session added to
+   content.js next month grows its own sections with no edit here, which is
+   the only version of this that stays true.
+
+   Sections of the OPEN sessions only. A notebook with a term in it would
+   otherwise put fifty links in a list meant for finding one, and the sessions
+   you are not reading are exactly the ones whose insides you do not need. */
+
+const HEADINGS = 'h4.label, .note > h4, .cross .cross-en';
+
+function sectionsOf(session) {
+  return $$(HEADINGS, session).map((h) => {
+    const isLink = h.classList.contains('cross-en');
+    const en = isLink ? h : $('.en', h);
+    const zh = isLink ? $('.cross-zh', h.closest('.cross')) : $('.zh', h);
+    return {
+      block: isLink ? h.closest('.cross') : h.parentElement,
+      en: (en ? en.textContent : h.textContent).trim(),
+      zh: zh ? zh.textContent.trim() : '',
+    };
+  }).filter((x) => x.en);
+}
+
+function addSectionNav() {
+  $$('.session').forEach((session) => {
+    const row = $('.toc a[data-target="' + session.id + '"]');
+    if (!row) return;
+
+    const items = sectionsOf(session);
+    if (!items.length) return;
+
+    items.forEach((it, i) => {
+      it.id = session.id + '-' + (i + 1);
+      it.block.id = it.id;
+    });
+
+    row.parentElement.appendChild(el(
+      '<ul class="sub">' + items.map((it) =>
+        '<li><a href="#' + it.id + '" data-target="' + it.id + '">' +
+        '<span class="t"><span class="en">' + text(it.en) + '</span>' +
+        (it.zh ? '<span class="zh">' + text(it.zh) + '</span>' : '') +
+        '</span></a></li>').join('') + '</ul>'));
+  });
+  syncSectionNav();
+}
+
+/* Show the sections of whichever sessions are open. Folding one away hides
+   its list rather than removing it, so reopening costs nothing. */
+function syncSectionNav() {
+  $$('.session').forEach((session) => {
+    const row = $('.toc a[data-target="' + session.id + '"]');
+    if (row) row.parentElement.classList.toggle('open', !session.classList.contains('folded'));
+  });
+}
+
+addSectionNav();
+
 // ---------------------------------------------------------------- chrome
 
 const links = new Map($$('.toc a').map((a) => [a.dataset.target, a]));
@@ -883,7 +949,8 @@ $('#nav').addEventListener('click', (e) => {
    IntersectionObserver: an open session is several screens tall while the
    folded ones are a heading each, so at any moment several straddle a sensible
    trigger band and the observer reports whichever fired last. */
-const marks = [$('#top'), ...$$('.session')];
+const marks = [$('#top'), ...$$('.session, .session-body [id]')]
+  .filter((m) => m && links.has(m.id));
 
 /* Keep the marked link inside the contents list WITHOUT ever scrolling the
    page. The obvious `a.scrollIntoView({ block: 'nearest' })` is the bug that
@@ -919,7 +986,15 @@ const navToggleLabel = $('#navToggleLabel');
 function markHere() {
   const line = 90;
   let here = marks[0];
-  marks.forEach((m) => { if (m.getBoundingClientRect().top <= line) here = m; });
+  marks.forEach((m) => {
+    /* A folded session's sections are display:none, and a hidden element
+       reports a rect of all zeros — which passes `top <= line` and, being
+       last in document order, wins. That marked a section of August while
+       October was on screen. An element with no client rects is not on the
+       page, so it cannot be where the reader is. */
+    if (!m.getClientRects().length) return;
+    if (m.getBoundingClientRect().top <= line) here = m;
+  });
   links.forEach((a) => a.classList.remove('here'));
   const a = links.get(here.id);
   if (a) { a.classList.add('here'); keepLinkVisible(a); }
@@ -932,9 +1007,10 @@ function markHere() {
 
   /* The toggle is mobile-only, so it can carry the session number for free:
      where you are, right next to the way to move. */
-  const n = here.classList && here.classList.contains('session')
-    ? $('.session-btn .n', here)
-    : null;
+  /* `here` may now be a section inside a session, so look upward for the
+     number rather than only at the mark itself. */
+  const inSession = here.closest ? here.closest('.session') : null;
+  const n = inSession ? $('.session-btn .n', inSession) : null;
   navToggleLabel.textContent = n ? n.textContent.trim() : 'Sessions 課程';
 
   toTop.hidden = scrollY < innerHeight * 1.5;

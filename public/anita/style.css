@@ -298,6 +298,56 @@ body.zh-all .zh-chip { display: none; }
   }
 }
 
+/* ---------------- a session's own sections ----------------
+
+   The list under a session heading, one entry per block that has a heading.
+   It is indented under its session and set a size down, so the eye still
+   reads the sessions first and the sections as their contents.
+
+   Only the open sessions show theirs: the rule is on the list, so folding a
+   session away costs one class and no rebuilding. */
+
+.toc .sub {
+  list-style: none;
+  margin: 2px 0 10px;
+  padding: 0 0 0 1.55rem;
+  display: none;
+}
+.toc li.open > .sub { display: block; }
+
+.toc .sub a {
+  display: block;
+  padding: 6px 10px 6px 12px;
+  border-left: 1px solid var(--line);
+  border-radius: 0 7px 7px 0;
+}
+.toc .sub a:hover { border-left-color: var(--ink-faint); }
+
+.toc .sub .t .en {
+  display: block;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.toc .sub .t .zh {
+  display: block;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--ink-faint);
+}
+
+/* The marker for the section being read is the rule itself, in the accent —
+   the sessions already use a bar on the left, and two bars of different
+   weights read as one hierarchy rather than as two competing marks. */
+.toc .sub a.here { background: transparent; border-left: 2px solid var(--gold); }
+.toc .sub a.here .t .en { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 899px) {
+  .toc .sub a { padding-top: 8px; padding-bottom: 8px; }
+  .toc .sub .t .en { font-size: 13px; }
+  .toc .sub .t .zh { font-size: 11px; }
+}
+
 /* ---------------- cover ---------------- */
 
 main { max-width: var(--measure); padding-bottom: 6rem; }

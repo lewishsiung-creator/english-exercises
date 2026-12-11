@@ -4871,6 +4871,31 @@ was that the generated voice lacks intonation, which is true, so the 🔊 line
 says what the audio is good for — pronunciation — and points intonation back at
 the lesson.
 
+### Section navigation, December 2026
+
+The readability pass fixed the paragraphs; the next thing she said was that one
+session is too long to scroll. So the contents list now goes a level deeper:
+under each open session it lists that session's own sections, and the bar marks
+the section being read, not only the session.
+
+The list is **built from the page, not written by hand**. Every block that
+carries a heading — `h4.label` on an activity, the `h4` on a note, the title of
+a `link` — becomes an entry, and the block gets an id (`s3-7`) to jump to. A
+session added to `content.js` next month grows its own sections with no edit to
+the renderer, which is the only version of this that stays true.
+
+Only the open sessions show their sections. A notebook with a term in it would
+otherwise put fifty links in a list meant for finding one, and the sessions you
+are not reading are the ones whose insides you least need.
+
+One bug came with it, and it is worth knowing about for any page that measures
+scroll position. The spy picks the last mark whose top is above the trigger
+line — and **a hidden element reports a rect of all zeros**, which passes that
+test. With folded sessions' sections in the list, the page marked a section of
+August while October was on screen. An element with no client rects is not on
+the page, so it cannot be where the reader is: `if (!m.getClientRects().length)
+return;`.
+
 ### Readability, December 2026
 
 Anita said the page was hard to read — too much text on screen at once. Nothing
