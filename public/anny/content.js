@@ -2151,5 +2151,425 @@ const NOTEBOOK = {
         },
       ],
     },
+    {
+      id: 's6',
+      n: 6,
+      date: '2026-12-11',
+      dateEn: '11 December 2026',
+      dateZh: '2026 年 12 月 11 日',
+      en: 'Say the principle, not just the number',
+      zh: '講原則，不要只講數字',
+
+      lens: { en: 'A year closing and a year being set', zh: '一年收尾，下一年定下來' },
+
+      focus: [
+        { en: 'The principle behind the number', zh: '數字背後的原則' },
+        { en: 'Who can actually decide', zh: '誰才拍得了板' },
+        { en: 'From what you did to what changed', zh: '從做了什麼，到改變了什麼' },
+      ],
+
+      blocks: [
+        {
+          t: 'lead',
+          en: 'Four conversations in one lesson — next year’s quotas, the hospitals with volume but no uptake, the resources you want, and the year you have just finished. Every one of them goes wrong the same way: the number gets said and the reason for it does not.',
+          zh: '一堂課裡四段對話——明年的配額、那些有量卻沒有採用率的醫院、妳想爭取的資源，以及剛結束的這一年。它們出錯的方式是同一種：數字說了，數字背後的理由沒說。',
+        },
+
+        {
+          t: 'summary',
+          en: 'A quota is a number and a principle. You have the principle — targets set against where each account is starting from, with room for managers to move things inside their own patch — but a number announced without it sounds arbitrary, and people argue with arbitrary. The same shape runs through the rest of the lesson. A hospital with high patient volume and low uptake is not a sales problem until you know what that hospital values and who in it can actually sign. A request for resources is not a request until it says what problem it solves and what the business gets back. And a year-end review that lists what you did is a list; it becomes a case when it says what changed because you did it. In English all four need you to say the second half out loud, because English does not let the listener infer it the way Chinese often does.',
+          zh: '一個配額是一個數字加一個原則。原則妳有——目標是按每個帳戶自己的起點來訂，主管在自己的範圍內還有調整的空間——但一個沒有原則的數字聽起來就是隨便訂的，而隨便訂的東西，人家一定會吵。這堂課其餘的部分是同一個形狀。一家病患量大、採用率低的醫院，在妳知道那家醫院看重什麼、以及裡面誰才真的簽得下去之前，都還不是一個業務問題。一個爭取資源的請求，在它說清楚要解決什麼問題、公司能得到什麼之前，也還不是一個請求。而一份列出做過哪些事的年終回顧，就只是一份清單；要它變成一個論述，得說出「因為做了這些，什麼改變了」。英文裡這四件事都需要妳把後半句說出口，因為英文不像中文，不會讓聽的人自己補。',
+        },
+
+        {
+          t: 'fix',
+          en: 'Your own sentences, repaired',
+          zh: '你自己的句子，修過一遍',
+          hintEn: 'These are exactly as you said them. Find the problem yourself first, then tap the sentence to check. Two of them are the tense habit from last time.',
+          hintZh: '這幾句和你說的一模一樣。先自己找找看，再點一下句子對答案。其中兩句是上次那個時態的老問題。',
+          items: [
+            {
+              wrong: 'We need to final our next year… the quota.',
+              right: 'We need to finalize next year’s quotas for each CSM.',
+              whyEn: '“Final” is an adjective — the verb is “finalize”. Then “our next year… the quota” puts the possessive on the wrong word: it is not our year, it is next year’s quotas. English hangs the possessive on the time, and there is one quota per manager, so it is plural.',
+              whyZh: 'final 是形容詞，動詞是 finalize。接著，our next year… the quota 把所有格掛錯了地方：那不是「我們的明年」，而是「明年的配額」。英文把所有格掛在時間上。另外每位主管各有一個配額，所以要用複數。',
+            },
+            {
+              wrong: 'Some key accounts, their adoption rate is already higher than more than 20%.',
+              right: 'Some of our key accounts already have adoption rates above 20%.',
+              whyEn: 'Two things. “Higher than more than” is two comparisons crashing into each other — pick one: “above 20%” or “higher than 20%”. And the sentence shape is Chinese: you name the topic, pause, then comment on it. English will not wait; the owner has to go inside the sentence — “some of our key accounts have…”. This is the structure worth watching for, because it will show up every time a sentence starts with a group of things.',
+              whyZh: '兩件事。higher than more than 是兩個比較級撞在一起——挑一個就好：above 20% 或 higher than 20%。另外，這個句型是中文的：先把主題講出來，停一下，再評論它。英文不會等妳，擁有者必須放進句子裡——some of our key accounts have…。這個結構值得特別注意，因為只要一個句子是從「某一群東西」開頭，它就會出現。',
+            },
+            {
+              wrong: 'The total number is cannot change.',
+              right: 'The overall target is fixed, but each manager can adjust how it’s split across accounts.',
+              whyEn: '“Is cannot” is two verbs fighting — you started with “is fixed” and finished with “cannot change”, which is what happens when the Chinese 「是不能變的」 is sitting underneath. Either half works alone. The more useful repair is the second clause: a limit with no room named next to it sounds like a wall, and the room was the whole reason you brought it up.',
+              whyZh: 'is cannot 是兩個動詞在搶——妳開頭用的是 is fixed，結尾用的是 cannot change，這就是底下墊著中文「是不能變的」時會發生的事。兩半單獨用都可以。但更有用的修正在第二個子句：一個沒有同時說明「還有多少空間」的限制，聽起來就是一道牆，而那個空間才是妳提這件事的原因。',
+            },
+            {
+              wrong: 'Based on our analysis… we need you [to] put the resource to us.',
+              right: 'Our analysis shows where the growth potential is. Here’s the support we need from each team.',
+              whyEn: 'Resources are allocated to a team, or you ask a team for support — “put the resource to us” is neither. But the real repair is whose sentence it is. “We need you to give us resources” is about what you want. “Here is where the growth is, and here is the support we need” is about what the business gets, and it is the same ask arriving in a room that is now willing to hear it.',
+              whyZh: '資源是 allocated to 一個團隊，或者妳 ask a team for support——put the resource to us 兩者都不是。但真正要修的是「這句話是誰的」。we need you to give us resources 講的是妳想要什麼；here is where the growth is, and here is the support we need 講的是公司能得到什麼。同一個請求，但它抵達的是一個已經願意聽的房間。',
+            },
+            {
+              wrong: 'Our team can still increase the system usage from the 220 to the 232.',
+              right: 'Despite the nursing shortage, our team increased utilization from 220 to 232 cases per system.',
+              whyEn: 'It is done, so “increased” — that is the second time this lesson. “Can still” was reaching for “despite”, and “despite” is worth the effort: name the obstacle in the same sentence and the achievement doubles in size, because the listener now knows what it cost. Also no “the” in front of a bare number, and “utilization” is the word your own reporting already uses.',
+              whyZh: '事情已經做完了，所以是 increased——這是這堂課第二次。can still 想講的是 despite，而 despite 值得花力氣學：把阻礙寫進同一個句子，成果的份量會翻倍，因為聽的人這時才知道它的代價。另外，單獨的數字前面不加 the；而 utilization 本來就是妳們報表裡用的那個字。',
+            },
+          ],
+        },
+
+        {
+          t: 'note',
+          en: 'Three words that were nearly right',
+          zh: '三個差一點的字',
+          bodyEn: 'These three are not in the repaired list above, because the word you chose was the right idea — it was the company it keeps that slipped. First: you said “find the balance among expectations from different departments”. The fixed phrase is “strike a balance between”, and “the expectations of different departments” keeps the ownership tight. Second: you said “return rate” for what a hospital gets back on its investment; “return rate” in a retail context means the rate at which goods are sent back, so the phrase you want is “return on investment”, or ROI. Third: “had an odyssey”. An odyssey is a long journey full of trials — you do not have one, a journey is one: “her career journey has been quite an odyssey”. All three are collocation rather than grammar, which is why a dictionary will not catch them and why they are worth writing down.',
+          bodyZh: '這三個沒有放進上面那份修正清單，因為妳挑的字本身是對的意思——走掉的是它的搭配。第一：妳說的是 find the balance among expectations from different departments。固定搭配是 strike a balance between，而 the expectations of different departments 可以把歸屬收緊。第二：講醫院投入後能得到什麼回報時，妳用了 return rate；return rate 在零售情境裡指的是退貨率，妳要的是 return on investment，也就是 ROI。第三：had an odyssey。odyssey 是一段漫長又充滿考驗的旅程——不是「擁有」一段，而是「那段旅程就是」一段：her career journey has been quite an odyssey。這三個都是搭配問題而不是文法問題，所以查字典查不出來，也因此才值得記下來。',
+        },
+
+        {
+          t: 'phrases',
+          en: 'Quotas and where the resources go',
+          zh: '配額，以及資源往哪裡去',
+          items: [
+            {
+              en: 'finalize',
+              zh: '敲定',
+              eg: 'We need to finalize next year’s quotas before the end of the month.',
+              egZh: '我們要在月底前把明年的配額敲定。',
+            },
+            {
+              en: 'The reason we changed this policy is that …',
+              zh: '我們之所以調整這個做法，是因為⋯⋯',
+              eg: 'The reason we changed this policy this year is that we wanted the targets to reflect each account’s starting point.',
+              egZh: '我們今年之所以調整這個做法，是因為我們希望目標能反映每個帳戶自己的起點。',
+            },
+            {
+              en: 'strike a balance between …',
+              zh: '在⋯⋯之間取得平衡',
+              eg: 'We’re trying to strike a balance between the expectations of different departments.',
+              egZh: '我們想在各部門的期待之間取得平衡。',
+            },
+            {
+              en: 'They can make some adjustments to …',
+              zh: '他們可以針對⋯⋯做一些調整',
+              eg: 'The total is fixed, but they can make some adjustments to individual account targets.',
+              egZh: '總量是固定的，但他們可以針對個別帳戶的目標做一些調整。',
+            },
+            {
+              en: 'our principles for resource allocation',
+              zh: '我們資源分配的原則',
+              eg: 'Before I give you the numbers, let me explain our principles for resource allocation.',
+              egZh: '在我給各位數字之前，先說明一下我們資源分配的原則。',
+            },
+            {
+              en: 'The resources are spread across several departments.',
+              zh: '資源分散在好幾個部門。',
+              eg: 'Part of the problem is that the resources are spread across several departments.',
+              egZh: '問題有一部分在於，資源分散在好幾個部門。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'Hospitals, and who can actually decide',
+          zh: '醫院，以及誰才拍得了板',
+          items: [
+            {
+              en: 'the hospital’s board',
+              zh: '那家醫院的董事會',
+              eg: 'The decision has to go to the hospital’s board, not just the department head.',
+              egZh: '這個決定要送到醫院董事會，不是科主任就能定。',
+            },
+            {
+              en: 'have constructive discussions',
+              zh: '進行有建設性的討論',
+              eg: 'It’s hard to have constructive discussions if the decision-makers aren’t in the room.',
+              egZh: '如果拍板的人不在場，很難進行有建設性的討論。',
+            },
+            {
+              en: 'return on investment (ROI)',
+              zh: '投資報酬',
+              eg: 'Some hospitals care about publications; others want to see the return on investment.',
+              egZh: '有些醫院看重的是發表，有些要看到投資報酬。',
+            },
+            {
+              en: 'They take it for granted.',
+              zh: '他們把它當成理所當然。',
+              eg: 'After three years of weekend cover, they take our support for granted.',
+              egZh: '週末支援做了三年，他們把我們的支援當成理所當然了。',
+            },
+            {
+              en: 'renovation projects',
+              zh: '翻修工程',
+              eg: 'Their budget is tied up in renovation projects until next summer.',
+              egZh: '他們的預算卡在翻修工程上，要到明年夏天才會鬆。',
+            },
+            {
+              en: 'prove / suggest',
+              zh: '證明／顯示',
+              eg: 'The project proved that the approach works. With less data I’d say it suggests the approach works.',
+              egZh: '這個專案證明了這個做法可行。如果數據還不夠，就說它「顯示」這個做法可行。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'Describing what an organisation is like',
+          zh: '描述一個組織是什麼樣子',
+          items: [
+            {
+              en: 'bureaucracy',
+              zh: '官僚體制、繁複的行政流程',
+              eg: 'Internally I’d call it bureaucracy; to the customer I’d say it’s a lengthy approval process.',
+              egZh: '對內我會說那是官僚；對客戶我會說那是一個比較長的審核流程。',
+            },
+            {
+              en: 'stable yet rigid',
+              zh: '穩定，但不容易變通',
+              eg: 'Their system is stable yet rigid — nothing breaks, and nothing moves.',
+              egZh: '他們的制度穩定但不容易變通——不會出事，也不會前進。',
+            },
+            {
+              en: 'flexible but fragile',
+              zh: '有彈性，但容易出問題',
+              eg: 'Our process is flexible but fragile: it relies heavily on one person.',
+              egZh: '我們的流程有彈性但容易出問題：它太依賴某一個人。',
+            },
+            {
+              en: 'a viable option',
+              zh: '一個可行的選項',
+              eg: 'In the meeting I’d say it’s a pretty viable option; in the written proposal, just “a viable option”.',
+              egZh: '在會議上我會說 a pretty viable option；寫進提案就用 a viable option 就好。',
+            },
+          ],
+        },
+
+        {
+          t: 'phrases',
+          en: 'Looking back on the year, and on the career',
+          zh: '回顧這一年，以及這條路',
+          items: [
+            {
+              en: 'reflect on',
+              zh: '回顧、反思',
+              eg: 'Before we set next year’s targets, it’s worth reflecting on what we achieved this year.',
+              egZh: '在訂明年的目標之前，值得先回顧一下今年做成了什麼。',
+            },
+            {
+              en: 'quite an odyssey',
+              zh: '一段漫長而充滿考驗的旅程',
+              eg: 'Her career journey has been quite an odyssey.',
+              egZh: '她這一路走來，是一段漫長而充滿考驗的旅程。',
+            },
+            {
+              en: 'a toxic work environment',
+              zh: '有毒的工作環境',
+              eg: 'She left because it was a toxic work environment, and she says so plainly now.',
+              egZh: '她離開是因為那是一個有毒的工作環境，而她現在講得很直接。',
+            },
+          ],
+        },
+
+        {
+          t: 'contrast',
+          en: 'The half of the sentence that gets left out',
+          zh: '最常被省掉的那半句',
+          hintEn: 'Neither version on the left is wrong. They are just where most people stop — and the second column is the half that makes it a case rather than a list.',
+          hintZh: '左邊兩句都沒有錯，那只是大多數人停下來的地方。右邊那一半，才是讓它從一份清單變成一個論述的關鍵。',
+          coldEn: 'What you did',
+          coldZh: '妳做了什麼',
+          warmEn: 'What changed because of it',
+          warmZh: '因此改變了什麼',
+          items: [
+            {
+              caseEn: 'A programme you started',
+              caseZh: '妳啟動的一項計畫',
+              cold: {
+                en: 'I helped start the cross-functional sessions this year.',
+                zh: '今年我協助啟動了跨部門的情境討論。',
+              },
+              warm: {
+                en: 'I helped start the cross-functional sessions, and the teams now discuss strategy in the same language instead of three different ones.',
+                zh: '我協助啟動了跨部門的情境討論，現在各部門談策略時用的是同一套語言，而不是三套。',
+              },
+              whyEn: 'The first sentence is safe and nobody will question it, which is also why nobody will remember it. The second one names the thing that is now true and was not true in January. That is what a review is being read for, and it is the only part that argues for next year’s resources.',
+              whyZh: '第一句很安全，沒有人會質疑它，但也因此沒有人會記得它。第二句說出了一件「現在成立、一月時不成立」的事。那才是別人讀年終回顧時要看的東西，也是唯一能替明年的資源說話的部分。',
+            },
+            {
+              caseEn: 'A group of accounts you worked on',
+              caseZh: '妳投入的一批帳戶',
+              cold: {
+                en: 'We worked with a group of low-utilisation hospitals this year.',
+                zh: '今年我們投入了一批使用量偏低的醫院。',
+              },
+              warm: {
+                en: 'Two-thirds of them now clear the threshold, and the capital team has taken the conversation on from there.',
+                zh: '其中三分之二現在已經達到門檻，後面的討論也由資本團隊接手了。',
+              },
+              whyEn: 'Notice that the second version is shorter, not longer. It drops the effort and keeps the result, including who picked it up afterwards — which is the detail that shows the work did not stop when you stopped pushing it.',
+              whyZh: '注意第二個版本比較短，不是比較長。它拿掉了過程，留下結果，而且包含了「後來誰接手」——這個細節證明了這件事沒有因為妳不推就停下來。',
+            },
+          ],
+        },
+
+        {
+          t: 'match',
+          en: 'Which half goes with which',
+          zh: '配對：哪一半接哪一半',
+          hintEn: 'Tap a phrase on the left, then its partner on the right.',
+          hintZh: '先點左邊的字，再點右邊跟它配對的那個。',
+          pairs: [
+            { a: 'strike a', b: 'balance' },
+            { a: 'return on', b: 'investment' },
+            { a: 'reflect on', b: 'what we achieved' },
+            { a: 'take our support', b: 'for granted' },
+            { a: 'stable yet', b: 'rigid' },
+            { a: 'flexible but', b: 'fragile' },
+            { a: 'allocate', b: 'resources' },
+          ],
+        },
+
+        {
+          t: 'gap',
+          en: 'Choose the phrase that fits',
+          zh: '選出適合的片語',
+          items: [
+            {
+              text: 'We need to ___ next year’s quotas before the end of the month.',
+              textZh: '我們要在月底前把明年的配額敲定。',
+              options: ['finalize', 'final', 'finally'],
+              answer: 0,
+              why: {
+                en: '“Final” is the adjective, “finally” the adverb; the verb is “finalize”. English builds verbs out of adjectives this way all the time — formalize, prioritize, standardize — and the -ize ending is the signal that something is being made that way.',
+                zh: 'final 是形容詞，finally 是副詞，動詞是 finalize。英文常用這種方式把形容詞變成動詞——formalize、prioritize、standardize——字尾的 -ize 就是「把某樣東西變成那樣」的訊號。',
+              },
+            },
+            {
+              text: 'We’re trying to strike a ___ between the expectations of different departments.',
+              textZh: '我們想在各部門的期待之間取得平衡。',
+              options: ['balance', 'balanced', 'balancing'],
+              answer: 0,
+              why: {
+                en: 'Strike a balance is fixed — the noun, and “strike” rather than “find”. Collocations like this are not deducible; you either have heard them or you have not, which is why they are worth collecting one at a time.',
+                zh: 'strike a balance 是固定說法——用名詞，而且動詞是 strike 不是 find。這類搭配推不出來，不是聽過就是沒聽過，所以才值得一個一個收集。',
+              },
+            },
+            {
+              text: 'Despite the nursing shortage, our team ___ utilization to 232 cases per system.',
+              textZh: '儘管護理人力短缺，我們團隊仍把每套系統的使用量提高到 232 例。',
+              options: ['increased', 'increase', 'can still increase'],
+              answer: 0,
+              why: {
+                en: 'It is finished, so past tense — and once “despite” is carrying the obstacle, “can still” has no work left to do. Notice how much stronger the sentence is when the difficulty sits inside it rather than being left for the listener to guess.',
+                zh: '事情已經做完了，所以用過去式——而且一旦 despite 扛起了「阻礙」這件事，can still 就沒事可做了。注意一下：當困難被寫進句子裡，而不是留給聽的人猜，這句話強了多少。',
+              },
+            },
+            {
+              text: 'Some hospitals care about publications; others want to see the return on ___.',
+              textZh: '有些醫院看重的是論文發表，有些則想看到投資報酬。',
+              options: ['investment', 'investing', 'invest'],
+              answer: 0,
+              why: {
+                en: 'Return on investment — the noun, and it is the whole phrase or nothing. Watch out for “return rate”, which in a retail setting means the rate at which goods come back.',
+                zh: 'return on investment——用名詞，而且這是一個完整的片語，不能拆。要小心 return rate，那在零售情境裡指的是退貨率。',
+              },
+            },
+          ],
+        },
+
+        {
+          t: 'discuss',
+          en: 'Talk these through',
+          zh: '這幾題一起談',
+          items: [
+            {
+              en: 'If you announce the quota without the principle behind it, what happens in the room?',
+              zh: '如果妳只公布配額，沒有講背後的原則，現場會發生什麼事？',
+              starters: [
+                { en: 'Everyone checks whether their own number is fair.', zh: '每個人都在算自己那個數字公不公平。' },
+                { en: 'The discussion becomes about the number, not the plan.', zh: '討論會變成在談數字，而不是在談計畫。' },
+                { en: 'With the principle, they can argue about the right thing.', zh: '講了原則，他們至少會吵對的東西。' },
+              ],
+            },
+            {
+              en: 'Knowing a hospital director well is not the same as that person being able to decide. How do you find out who signs — in English, without sounding like you are checking up on them?',
+              zh: '跟院方主管熟，和那個人拍不拍得了板，是兩件事。英文要怎麼問出誰簽得下去，又不會聽起來像在查對方的底？',
+              starters: [
+                { en: 'Ask about the process, not about the person.', zh: '問流程，不要問人。' },
+                { en: '“What does the approval path usually look like here?”', zh: '「你們這邊的核准流程通常是怎麼走的？」' },
+                { en: 'Offer to prepare whatever the board will need.', zh: '主動說要幫忙準備董事會會需要的東西。' },
+              ],
+            },
+            {
+              en: 'Stable yet rigid, or flexible but fragile — which is your own team right now, and which would you rather it were?',
+              zh: '穩定但不變通，還是有彈性但容易出問題——妳的團隊現在是哪一種？妳希望它是哪一種？',
+              starters: [
+                { en: 'Flexible, and it rests on too few people.', zh: '有彈性，而且撐在太少的人身上。' },
+                { en: 'Rigid in the process, flexible in the people.', zh: '流程是硬的，人是軟的。' },
+                { en: 'I’d trade some speed for something that survives me.', zh: '我願意用一些速度，換一個我不在也還在的東西。' },
+              ],
+            },
+            {
+              en: 'Listing what you did is the safest kind of year-end review, and the least useful. What makes the second half — what changed — hard to say out loud?',
+              zh: '列出自己做過的事，是最安全的一種年終回顧，也是最沒有用的一種。「因此改變了什麼」這後半句，難說出口的原因是什麼？',
+              starters: [
+                { en: 'It sounds like claiming credit.', zh: '講出來很像在搶功。' },
+                { en: 'In Chinese that would be too direct.', zh: '用中文講會太直接。' },
+                { en: 'If I name the change, someone can check it.', zh: '一旦我說出那個改變，就有人可以去查證。' },
+              ],
+            },
+          ],
+        },
+
+        {
+          t: 'task',
+          en: 'Three minutes: the proposal',
+          zh: '三分鐘：那份提案',
+          instructionEn: 'Take the idea you are already turning over — extending the low-utilisation approach to more hospitals. Fill the four frames in notes, not sentences, then pitch it to me for three minutes in English. I will be the person whose budget it comes out of, so I will ask what the business gets back, and I will ask it early. Record it, take one piece of feedback, run it again. Everything in the past tense has to stay in the past tense — that is the second thing I am listening for.',
+          instructionZh: '把妳已經在想的那件事拿出來——把低使用量醫院那套做法推到更多醫院。用筆記把四個框填起來，不要寫成完整句子，然後用英文跟我提案三分鐘。我會扮演那個要出預算的人，所以我會問公司能得到什麼，而且我會很早就問。錄下來，接受一項回饋，再講一次。所有講過去的地方都必須維持過去式——那是我會聽的第二件事。',
+          prompts: [
+            { en: 'Extending this year’s approach to more hospitals.', zh: '把今年那套做法推到更多醫院。' },
+            { en: 'A resource you asked for last year and did not get.', zh: '一項妳去年爭取過但沒拿到的資源。' },
+            { en: 'Something you want to stop doing, and what it frees up.', zh: '一件妳想停掉的事，以及停掉之後空出什麼。' },
+          ],
+          checklist: [
+            { en: 'The reason we changed this is that…', zh: '我們之所以調整這件事，是因為⋯⋯' },
+            { en: 'Our analysis shows…', zh: '我們的分析顯示⋯⋯' },
+            { en: 'Here’s the support we need from each team.', zh: '以下是我們需要各團隊提供的支援。' },
+            { en: 'Despite…, we increased…', zh: '儘管⋯⋯，我們仍把⋯⋯提高到⋯⋯' },
+            { en: 'return on investment', zh: '投資報酬' },
+            { en: 'a viable option', zh: '一個可行的選項' },
+          ],
+          frames: [
+            { en: 'The problem this solves, in one sentence: ___', zh: '這件事要解決的問題，一句話：＿＿' },
+            { en: 'Which teams I need, and what from each: ___', zh: '我需要哪些團隊，各自要什麼：＿＿' },
+            { en: 'What I will deliver, and by when: ___', zh: '我會交付什麼，什麼時候交：＿＿' },
+            { en: 'What the business gets back: ___', zh: '公司能得到什麼：＿＿' },
+          ],
+        },
+
+        {
+          t: 'note',
+          en: 'Before our next lesson',
+          zh: '下次上課之前',
+          bodyEn: 'Two things. First, write the opening of your year-end review — three sentences, and every one of them has to pair something you did with what changed because of it. Not a list. Second, take the quota announcement and write the one sentence that gives the principle, the sentence you would say before any number appears on the screen. Both are short on purpose; the work is in the thinking, not the length.',
+          bodyZh: '兩件事。第一，把年終回顧的開場寫出來——三句話，而且每一句都要把「妳做了什麼」和「因此改變了什麼」配成一對。不要寫成清單。第二，針對配額的宣布，寫出那句給原則的話，也就是在任何數字出現在畫面上之前，妳會先說的那一句。兩題都刻意很短；功夫在想，不在長度。',
+        },
+
+        /* 來源寫在頁面上，不是只寫在這個檔案裡。 */
+        {
+          t: 'note',
+          en: 'Where these sentences come from',
+          zh: '這些句子的來源',
+          bodyEn: 'As in the last two sessions, the repaired sentences are taken from the recording of this lesson, in the order you said them, with the pauses and restarts left in. Nothing else on this page carries a real figure: the growth percentages, the number of hospitals and the threshold you discussed are all deliberately left off, because they belong in your own reporting and nothing here needs them. The internal name of the cross-functional sessions is left off for the same reason. The one pair of numbers that did stay is inside a sentence of yours, where removing it would leave no sentence to work on.',
+          bodyZh: '和前兩堂一樣，修過的句子取自這堂課的錄音，照妳說出來的順序排列，停頓和改口都留著。這一頁其他地方沒有任何一個真實數字：成長率、醫院家數、門檻，全都刻意沒有寫上去，因為它們屬於妳自己的報表，這裡用不到。那個跨部門討論的內部名稱也基於同樣的理由沒有寫。唯一留下來的那一組數字在妳自己的句子裡，拿掉就沒有句子可以練了。',
+        },
+      ],
+    },
   ],
 };
