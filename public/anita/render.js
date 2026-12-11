@@ -84,6 +84,20 @@ function hint(b) {
   return `<p class="hint">${text(b.hintEn)}<span class="hint-zh">${text(b.hintZh || '')}</span></p>`;
 }
 
+/* A body written as one string may carry blank lines, and each piece becomes
+   its own paragraph. This is the whole of the readability work on these long
+   passages: a 190-word note was arriving as one unbroken block of twenty
+   lines, and prose that long needs somewhere for the eye to rest. Nothing is
+   shortened — the breaks fall at the turns the writing already makes
+   ("Second,", "Three things…", "But your example is the warning").
+
+   A body with no blank line in it comes back as one paragraph, so every block
+   that has not been broken up yet renders exactly as before. */
+function paras(s, cls) {
+  return String(s).split(/\n{2,}/).map((t) => t.trim()).filter(Boolean)
+    .map((t) => `<p class="${cls}">${text(t)}</p>`).join('');
+}
+
 const BLOCKS = {
   lead: (b) => `<div class="lead">${pair(b.en, b.zh)}</div>`,
 
@@ -110,12 +124,17 @@ const BLOCKS = {
       <figcaption>— ${text(b.by)}</figcaption>
     </figure>`,
 
-  summary: (b) => `
+  summary: (b) => {
+    /* The 🔊 reads the whole summary, so it stays on the first paragraph
+       rather than being repeated on each one. */
+    const en = paras(b.en, 'en');
+    const head = `${speakBtn(b.en, 'say say-quiet')}<button class="zh-chip" title="顯示中文">中</button>`;
+    return `
     <div class="summary pair" data-zh>
-      <p class="en">${text(b.en)}${speakBtn(b.en, 'say say-quiet')}
-        <button class="zh-chip" title="顯示中文">中</button></p>
-      <p class="zh">${text(b.zh)}</p>
-    </div>`,
+      ${en.replace('</p>', `${head}</p>`)}
+      ${paras(b.zh, 'zh')}
+    </div>`;
+  },
 
   /* The body needs its own 中 chip, not just the heading's. Tapping the
      paragraph has always opened it — `.pair[data-zh]` handles that — but with
@@ -127,8 +146,8 @@ const BLOCKS = {
         <button class="zh-chip" title="顯示中文">中</button>
         <span class="zh">${text(b.zh)}</span></h4>
       <div class="pair" data-zh>
-        <p class="en">${text(b.bodyEn)}<button class="zh-chip" title="顯示中文">中</button></p>
-        <p class="zh">${text(b.bodyZh)}</p>
+        ${paras(b.bodyEn, 'en').replace('</p>', '<button class="zh-chip" title="顯示中文">中</button></p>')}
+        ${paras(b.bodyZh, 'zh')}
       </div>
     </aside>`,
 

@@ -4871,6 +4871,36 @@ was that the generated voice lacks intonation, which is true, so the 🔊 line
 says what the audio is good for — pronunciation — and points intonation back at
 the lesson.
 
+### Readability, December 2026
+
+Anita said the page was hard to read — too much text on screen at once. Nothing
+was cut; three things changed, in the order they mattered.
+
+**The walls came down.** Ten note and summary bodies ran 120 to 190 words as a
+single paragraph, which at this column width is eighteen to twenty unbroken
+lines. `note` and `summary` now split their body on a blank line, and the
+content carries breaks at the turns the writing already makes — *Second,*,
+*Three things…*, *But your unmanned 7-Eleven example is the warning*. A body
+with no blank line in it renders exactly as before, so nothing else on the page
+had to change. The longest paragraph went from about twenty lines to six, and
+the usual one is two to four.
+
+**The longest prose had the smallest type**, which is backwards. A note began
+life as a short aside and grew; it was still set at `.96rem` against a 1rem
+body, and the correction notes — the part she comes back for — at `.88rem`
+carrying fifty words of argument. Long passages now take the body size and
+more leading, not less: 16px at 1.78, and the why-texts 15.2px at 1.75.
+
+**Chinese got the leading it needs.** A Latin line has ascenders and descenders
+to hold it apart from the next one; a line of Han characters is a solid band,
+and at 1.7 the bands close up. Chinese bodies are 1.95, at a size no smaller
+than the English above them — `.9rem` made the Han glyphs read smaller than the
+Latin, since a Han character fills its em square and has no ascenders to give
+it height.
+
+Measured, not eyeballed: on a phone, 37 characters a line and no paragraph over
+eight lines; on a laptop, 68 and none over six.
+
 Session 3 (17 October 2026) is the one entry here that is not a discussion:
 it is the feedback sheet on fourteen sentences she wrote. It uses an
 `upgrade` block rather than `fix`, because `fix` marks a mistake — a cross, a

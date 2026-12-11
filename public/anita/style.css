@@ -569,7 +569,47 @@ body.zh-all .session-btn .titles .zh { display: block; }
 }
 .note h4 .en { display: inline; }
 .note h4 .zh { text-transform: none; letter-spacing: 0; margin-top: 4px; }
-.note p { font-size: .96rem; }
+/* ---------------- set for reading, not for scanning ----------------
+
+   What was wrong here was the wrong way round: the longest prose on the page
+   — notes and summaries of 120 to 190 words — was set in the SMALLEST type on
+   the page, .96rem against a body of 1rem, because a note began life as a
+   short aside and then grew. Long passages get the body size and more
+   leading, not less.
+
+   Leading is the lever that matters most in Chinese. A Latin line has
+   ascenders and descenders to separate it from the next one; a line of Han
+   characters is a solid band, and at 1.7 the bands close up. These pages set
+   Chinese bodies at 2.0. */
+
+.note p,
+.summary p { font-size: 1rem; line-height: 1.78; }
+
+.note p + p.en,
+.summary p + p.en { margin-top: .85em; }
+
+/* Chinese keeps its size and gains the leading. .9rem made the Han glyphs
+   smaller than the Latin they sit under, which is the wrong way round: at the
+   same nominal size a Han character reads smaller than a Latin one, because
+   it fills the em square and has no ascenders to give it height. */
+.note .zh,
+.summary .zh { font-size: .97rem; line-height: 1.95; }
+
+/* The first Chinese paragraph needs a gap from the last English one; the ones
+   after it sit closer, so the Chinese reads as one passage rather than as
+   separate lines. */
+.note p.en + p.zh,
+.summary p.en + p.zh { margin-top: 1em; }
+.note p.zh + p.zh,
+.summary p.zh + p.zh { margin-top: .7em; }
+
+/* An aside is a quieter thing than the passage inside it: with longer text in
+   it, the tinted panel starts to read as a highlight across a third of the
+   page. Keep the ground, lose the frame, and give the text more room. */
+.note {
+  padding: 20px 24px 22px;
+  border-color: transparent;
+}
 
 /* ---------------- speak buttons ---------------- */
 
@@ -720,8 +760,11 @@ body.zh-all .card-back { display: block; }
 .cx-warm .en { font-weight: 600; }
 
 .cx-why { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
-.cx-why .en { margin: 0; font-size: .88rem; color: var(--ink-soft); }
-.cx-why .zh { font-size: .8rem; }
+/* "Why this changed" is the part she comes back for, and it was the smallest
+   type on the page at .88rem — a size meant for a caption carrying fifty
+   words of argument. It reads, so it is set to be read. */
+.cx-why .en { margin: 0; font-size: .95rem; line-height: 1.75; color: var(--ink-soft); }
+.cx-why .zh { font-size: .9rem; line-height: 1.95; }
 
 @media (max-width: 620px) {
   .cx-grid { grid-template-columns: 1fr; }
@@ -775,8 +818,8 @@ body.zh-all .card-back { display: block; }
 .fix-right .fix-mark { font-weight: 700; }
 
 .fix-why { margin-top: 8px; padding-left: 1.3rem; }
-.fix-why .en { margin: 0; font-size: .88rem; color: var(--ink-soft); }
-.fix-why .zh { font-size: .8rem; }
+.fix-why .en { margin: 0; font-size: .95rem; line-height: 1.75; color: var(--ink-soft); }
+.fix-why .zh { font-size: .9rem; line-height: 1.95; }
 
 /* ---------------- a sentence and the version to keep ----------------
 
@@ -1014,7 +1057,8 @@ body.zh-all .card-back { display: block; }
   border-radius: 12px;
 }
 .task > .label { margin-top: 0; }
-.task-how { margin-bottom: 14px; font-size: .98rem; }
+.task-how { margin-bottom: 14px; font-size: 1rem; line-height: 1.75; }
+.task-how .zh { line-height: 1.95; }
 
 .prompts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .prompt {
