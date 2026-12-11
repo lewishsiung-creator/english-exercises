@@ -828,13 +828,19 @@ body.zh-all .session-btn .titles .zh { display: block; }
   border: 1px solid var(--line);
   border-radius: var(--r-card);
 }
+/* Ink, not the accent. A note is an aside — the thing you read if you want the
+   longer answer — and it was the loudest element in every session purely
+   because it asked for --gold back when --gold was a soft attention colour and
+   a note panel in it was a murmur. The remap turned that murmur into the one
+   accent on the page. The panel's grey ground is what marks a note; its title
+   does not also need the colour reserved for structure. See .label. */
 .note h4 {
   margin: 0 0 8px;
   font-family: var(--font-ui);
   font-size: .84rem;
   font-weight: 700;
   letter-spacing: normal;
-  color: var(--gold);
+  color: var(--ink);
 }
 .note h4 .en { display: inline; }
 .note h4 .zh { text-transform: none; letter-spacing: 0; margin-top: 4px; }
@@ -857,7 +863,25 @@ body.zh-all .session-btn .titles .zh { display: block; }
 .say:hover { opacity: 1; border-color: var(--navy-line); }
 .say-quiet { border-color: transparent; }
 
-/* ---------------- section labels ---------------- */
+/* ---------------- section labels ----------------
+
+   These are the only structural markers inside a session, and a session is now
+   eleven screens on a laptop and twenty on a phone. They carry the accent.
+
+   That is ../intuitive.css's own rule, not a preference: "every eyebrow,
+   label, kicker and section head is sentence case at normal tracking, in the
+   accent blue". That file fixed the casing here and could not fix the colour,
+   because this rule asked for --navy, and --navy is what the remap sent to
+   black. So the labels came out the same colour and nearly the same size as
+   body text, and the only accent left inside a session was on .note h4 below,
+   which had asked for --gold and got the accent by accident. Asides became the
+   landmarks and the structure disappeared. Both halves are repaired together:
+   the label takes the accent, the note gives it up.
+
+   The Chinese does not follow it. An eyebrow in accent blue is a few small
+   Latin words; the same colour under a run of Chinese glyphs at weight 400 is
+   a block of blue, and this palette has exactly one accent to spend. It drops
+   to the quiet tier instead, as .fig-hinge-t does with its own translation. */
 
 .label {
   margin: 32px 0 12px;
@@ -865,7 +889,7 @@ body.zh-all .session-btn .titles .zh { display: block; }
   font-size: .8rem;
   font-weight: 700;
   letter-spacing: normal;
-  color: var(--navy);
+  color: var(--gold);
 }
 .label .en { display: inline; }
 .label .zh {
@@ -874,6 +898,7 @@ body.zh-all .session-btn .titles .zh { display: block; }
   font-size: .82rem;
   font-weight: 400;
   margin-top: 4px;
+  color: var(--ink-faint);
 }
 
 .hint {
@@ -1030,7 +1055,15 @@ body.zh-all .card-back { display: block; }
   margin: 0;
   font-size: 1rem;
 }
-.fix-wrong { color: var(--ink-soft); }
+/* Full ink, not the muted tier. Her sentence is the one thing on this page the
+   instructions ask her to read closely — "find the problem yourself first" —
+   and it was the only text here set below --ink while being the object of
+   attention. A closed card shows nothing but this line, so dimming it made the
+   whole block look switched off, which is the opposite of what it is.
+
+   The ✕ stays quiet, and that is the part that does the work: the mark is a
+   label, not a verdict, and the sentence beside it is simply legible. */
+.fix-wrong { color: var(--ink); }
 .fix-wrong .fix-mark { color: var(--ink-faint); font-weight: 700; }
 
 .fix-back {
