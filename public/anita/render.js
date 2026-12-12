@@ -462,10 +462,15 @@ function buildCover() {
   const i = NOTEBOOK.intro;
   return `
     <header class="cover" id="top">
-      <p class="kicker">${text(NOTEBOOK.kicker)}</p>
-      <h1><span class="en">${text(NOTEBOOK.title)}</span>
-        <button class="zh-chip" title="顯示中文">中</button>
-        <span class="zh">${text(NOTEBOOK.titleZh)}</span></h1>
+      <!-- The masthead, after the printed handout: eyebrow and title inside a
+           navy block, and everything that is read rather than seen - the
+           standfirst, how to use the page - below it on the paper. -->
+      <div class="mast">
+        <p class="kicker">${text(NOTEBOOK.kicker)}</p>
+        <h1><span class="en">${text(NOTEBOOK.title)}</span>
+          <button class="zh-chip" title="顯示中文">中</button>
+          <span class="zh">${text(NOTEBOOK.titleZh)}</span></h1>
+      </div>
       ${pair(i.en, i.zh, 'cover-intro')}
       <div class="goals">
         ${pair(i.goalsEn, i.goalsZh, 'goals-intro')}
