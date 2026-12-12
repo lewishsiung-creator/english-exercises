@@ -5720,6 +5720,27 @@ over for a logo on the wall), nothing graphic, nobody who could be taken for one
 of her clients. Pexels asks for no attribution and the photographer is credited
 under each picture anyway; print drops them.
 
+**Session 2 (12 December 2026)** comes from one PDF Lewis wrote himself, the
+深度思考引導單, and it is a different kind of source again: not a record of an
+hour but a guide sheet for the homework ahead, built on twenty daily entries
+Mia had already handed in. **It therefore has a `fix` block where the rule from
+session 1 would predict none** — those entries are her own writing, and the
+sheet's 修改對照 page sets four of them out as original against revised with a
+reason each. Four items, used verbatim; the sheet says the other sixteen needed
+no change, so nothing was invented for them.
+
+Part A puts all twenty on the page as numbered `summary` blocks so each keeps
+its 🔊, with the four revised days shown **in their revised form** and a `note`
+sending her to Part B for her originals — the page should not hand her wrong
+English to read aloud. **B** is the corrections, the handout's 做得好的地方 as a
+`note`, and a gap-fill on the same five points. **C** is the four thinking
+questions as numbered summaries; **D** the six follow-ups as a `discuss`; **E**
+five sentence frames and a gap-fill; **F** the before/after model, whose `note`
+repeats the handout's own warning that the situation is invented; **G** the
+three-part homework, a `note` on writing real detail without identifying a
+patient, and the weekly task. A `link` at the top points back at `#s1`, since
+Day 10 is September's ownership mindset in her own words.
+
 ## Hank's Notebook — Grade 10, one-to-one, 自學 and 教學, kept over time
 
 The eleventh notebook, copied from

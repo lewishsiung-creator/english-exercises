@@ -179,6 +179,36 @@
    anything similar, trust rebuilt — is on the page only as "a client": no
    name, no date, no clinic. That is the PATIENTS line above, applied.
 
+   SESSION 2, AND WHY IT HAS A `fix` BLOCK
+   ---------------------------------------
+   Session 2's source is a single PDF Lewis made himself, "Mia 工作學習日誌：
+   深度思考引導單", handed over 2026-12-12. Unlike session 1's review, it is not
+   a write-up of an hour: it is a guide sheet for the homework going forward,
+   built around twenty days of entries Mia had already submitted.
+
+   That is why this session HAS a `fix` block where session 1's rule would
+   predict none. The twenty entries are her own writing, in her own words, and
+   the sheet's 修改對照 page sets four of them out as original against revised
+   with a reason for each. That is `fix` material by the definition above, and
+   it is used verbatim: four items, no more. The sheet says plainly that the
+   other sixteen needed no change, so nothing was invented for them — if a
+   later source says a piece of her English is already right, leave it right.
+
+   Part A puts all twenty on the page as `summary` blocks, numbered by day, so
+   each keeps a 🔊 for shadowing. The four revised days appear there in their
+   REVISED form, with a `note` above saying so and pointing at Part B: the page
+   should never hand her back wrong English to read aloud, and the originals
+   are one part away. The handout's 做得好的地方 is a `note`, kept because a
+   page that only corrects is the mistake journal this session argues against.
+
+   The model paragraph in Part F is FICTIONAL and the sheet says so; the `note`
+   above it repeats that in both languages and tells her to use her own real
+   experience. Keep that pairing if a later session carries another model.
+
+   One wording difference worth knowing: session 1's source said "client"
+   throughout and this one says "patient" (病人). Each session follows its own
+   source rather than being forced into one vocabulary.
+
    PHOTOGRAPHS
    -----------
    The `photo` block is this notebook's own — no other notebook renderer has
@@ -1647,6 +1677,670 @@ const NOTEBOOK = {
             { en: 'set realistic expectations', zh: '建立合理的預期' },
             { en: 'keep a record of my progress', zh: '記錄自己的進步' },
             { en: 'turn reflection into action', zh: '把反思變成行動' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 's2',
+      n: 2,
+      dateEn: '12 December 2026',
+      dateZh: '2026 年 12 月 12 日',
+      en: 'From a lesson to a story: twenty days, and what to do with them next',
+      zh: '從一句心得到一段故事：二十天的作業，以及下一步',
+
+      focus: [
+        { en: 'What this sheet is for', zh: '這份引導單的目的', to: 's2-why' },
+        { en: 'Your twenty lessons', zh: '你的二十天心得', to: 's2-a' },
+        { en: 'The four days that changed', zh: '修改過的四天', to: 's2-fix' },
+        { en: 'Four thinking questions', zh: '四個思考問題', to: 's2-c' },
+        { en: 'Six taken further', zh: '六組延伸思考', to: 's2-d' },
+        { en: 'Five sentence frames', zh: '五個句型', to: 's2-e' },
+        { en: 'A model paragraph', zh: '範例段落', to: 's2-model' },
+        { en: 'The new homework', zh: '新的作業格式', to: 's2-g' },
+      ],
+
+      blocks: [
+        {
+          t: 'lead',
+          en: 'For twenty days you wrote one lesson a day in English, and most of it was already right — sixteen of the twenty needed no change at all. So this is not a sheet about repairing your English. It is about the step after that: putting your own stories from the clinic into those lessons, and your own judgement about where each one stops being true.',
+          zh: '這二十天，你每天用英文寫下一條心得，而且大部分本來就是對的——二十天裡有十六天完全不需要修改。所以這份講義不是來修你的英文的，而是關於下一步：把你自己在診所的經驗放進那些心得裡，以及你自己的判斷——這個道理到哪裡就不再成立。',
+        },
+
+        {
+          t: 'summary',
+          id: 's2-why',
+          titleEn: 'What this sheet is for',
+          titleZh: '這份引導單的目的',
+          en: 'The aim is to turn the one sentence you write each day into a paragraph that carries a story and a point of view. Your twenty lessons are clear and true, and the English is plain and correct. What they do not have yet is you in them — the moment at work that made you think of it, and your own thinking about when the lesson holds and when it does not. The questions, the frames and the model below are all for that.',
+          zh: '這份引導單的目標，是把你每天寫下的一句心得，變成有故事、有觀點的英文段落。你的二十條心得都是正確的道理，英文也寫得清楚。目前還缺的是「你」——是工作中的哪一個時刻讓你想到這件事，以及你自己的判斷：這個道理什麼時候成立，什麼時候不成立。接下來的問題、句型和範例，都是為了這件事。',
+        },
+
+        {
+          t: 'link',
+          href: '#s1',
+          en: 'Session 1 — ownership, self-trust, and the progress you already have',
+          zh: '第一堂課——主人翁思維、自我信任，以及你早已擁有的進步',
+          noteEn: 'Day 10 below — take responsibility, do not wait to be told — is the same idea we spent September on. The two are worth reading side by side.',
+          noteZh: '下面第 10 天寫的「承擔責任、不要等人交代」，正是九月那一堂課談的同一件事。兩邊對照著看會更清楚。',
+        },
+
+        {
+          t: 'part',
+          id: 's2-a',
+          n: 'A',
+          en: 'Your twenty lessons, as you wrote them',
+          zh: '你的二十天心得，原文',
+        },
+
+        {
+          t: 'note',
+          en: 'These are your words, not mine',
+          zh: '這些是你的句子，不是我寫的',
+          bodyEn: 'Everything in this part is your own homework, kept as you wrote it. Sixteen of the twenty needed no change and I have not touched them. Four — Days 1, 2, 10 and 18 — appear here in their revised form, so that what you read back is correct English; your originals, and exactly what changed in each, are in Part B. Tap 🔊 on any of them to hear it at speaking pace and say it along with the voice.',
+          bodyZh: '這一部分全部是你自己的作業，照你寫的原樣保留。二十天裡有十六天不需要修改，我一個字也沒有動。另外四天——第 1、2、10、18 天——這裡放的是修改後的版本，讓你讀到的是正確的英文；你的原文、以及每一處改了什麼，都在 B 部分。任何一條都可以點 🔊 聽，用說話的速度跟著唸一次。',
+        },
+
+        {
+          t: 'summary',
+          n: '1',
+          titleEn: 'Trust makes a team stronger.',
+          titleZh: '信任讓團隊更強。',
+          en: 'Believing in each other helped us win the Egg and Chicken Game. Sometimes, we need to trust others instead of only thinking about ourselves.',
+          zh: '彼此信任，讓我們贏了那場「雞蛋與小雞」的遊戲。有時候我們需要信任別人，而不是只想著自己。',
+        },
+
+        {
+          t: 'summary',
+          n: '2',
+          titleEn: 'Different people make a better team.',
+          titleZh: '不同的人，組成更好的團隊。',
+          en: 'A team needs different types of people. Everyone has different strengths. Different strengths are easy to find, but trust is not.',
+          zh: '一個團隊需要不同類型的人，每個人都有不同的長處。長處很容易找到，信任卻不是。',
+        },
+
+        {
+          t: 'summary',
+          n: '3',
+          titleEn: 'Don’t limit yourself.',
+          titleZh: '不要為自己設限。',
+          en: 'Don’t say no to something you haven’t tried yet. Maybe you are better at it than you think.',
+          zh: '不要對還沒試過的事情說不。也許你比自己以為的更擅長。',
+        },
+
+        {
+          t: 'summary',
+          n: '4',
+          titleEn: 'Be ready for your next chance.',
+          titleZh: '為下一次機會做好準備。',
+          en: 'Opportunities don’t always wait for us. We need to prepare ourselves and work hard to create our own chances.',
+          zh: '機會不會一直等我們。我們必須先準備好自己，並且努力創造屬於自己的機會。',
+        },
+
+        {
+          t: 'summary',
+          n: '5',
+          titleEn: 'Small progress is still progress.',
+          titleZh: '小小的進步，也是進步。',
+          en: 'I don’t need to be perfect every day. As long as I keep learning, I am moving forward.',
+          zh: '我不需要每天都做到完美。只要我持續學習，我就是在往前走。',
+        },
+
+        {
+          t: 'summary',
+          n: '6',
+          titleEn: 'Listen before you judge.',
+          titleZh: '先聽，再判斷。',
+          en: 'Everyone has their own reasons and experiences. Listening helps me understand people better.',
+          zh: '每個人都有自己的理由和經歷。傾聽讓我更了解別人。',
+        },
+
+        {
+          t: 'summary',
+          n: '7',
+          titleEn: 'Communication is important.',
+          titleZh: '溝通很重要。',
+          en: 'Sometimes, problems happen because people don’t understand each other. Good communication can prevent many misunderstandings.',
+          zh: '有時候問題之所以發生，是因為人與人之間並不了解彼此。良好的溝通可以預防很多誤會。',
+        },
+
+        {
+          t: 'summary',
+          n: '8',
+          titleEn: 'Learn from different people.',
+          titleZh: '向不同的人學習。',
+          en: 'Everyone has something I can learn from. I don’t have to agree with everyone, but I can still learn from them.',
+          zh: '每個人身上都有我可以學的地方。我不必同意每一個人，但我仍然可以從他們身上學到東西。',
+        },
+
+        {
+          t: 'summary',
+          n: '9',
+          titleEn: 'Don’t be afraid of making mistakes.',
+          titleZh: '不要害怕犯錯。',
+          en: 'Mistakes are part of learning. If I never try, I will never know what I can do.',
+          zh: '犯錯是學習的一部分。如果我從來不嘗試，我永遠不會知道自己做得到什麼。',
+        },
+
+        {
+          t: 'summary',
+          n: '10',
+          titleEn: 'Take responsibility.',
+          titleZh: '承擔責任。',
+          en: 'I shouldn’t always wait for someone to tell me what to do. I need to learn to think and act on my own.',
+          zh: '我不應該總是等著別人告訴我該做什麼。我需要學會自己思考、自己行動。',
+        },
+
+        {
+          t: 'summary',
+          n: '11',
+          titleEn: 'Attitude makes a difference.',
+          titleZh: '態度帶來不同。',
+          en: 'I cannot control everything, but I can choose my attitude. A positive attitude helps me face difficult situations.',
+          zh: '我無法控制每一件事，但我可以選擇自己的態度。正面的態度幫助我面對困難的處境。',
+        },
+
+        {
+          t: 'summary',
+          n: '12',
+          titleEn: 'Time is valuable.',
+          titleZh: '時間很寶貴。',
+          en: 'Being busy doesn’t mean being productive. I need to know what is important and use my time wisely.',
+          zh: '忙碌不等於有產出。我需要知道什麼才重要，並且聰明地運用時間。',
+        },
+
+        {
+          t: 'summary',
+          n: '13',
+          titleEn: 'Everyone has a different pace.',
+          titleZh: '每個人的步調都不一樣。',
+          en: 'I don’t need to compare my progress with other people. We all have different goals and different journeys.',
+          zh: '我不需要拿自己的進度和別人比較。我們各自有不同的目標，走在不同的路上。',
+        },
+
+        {
+          t: 'summary',
+          n: '14',
+          titleEn: 'Confidence comes from action.',
+          titleZh: '自信來自行動。',
+          en: 'I become more confident when I take action. Confidence doesn’t always come before trying.',
+          zh: '當我採取行動，我就變得更有自信。自信不一定會在嘗試之前出現。',
+        },
+
+        {
+          t: 'summary',
+          n: '15',
+          titleEn: 'Ask questions and keep learning.',
+          titleZh: '提問，並且持續學習。',
+          en: 'There is nothing wrong with not knowing something. Asking questions is a good way to improve myself.',
+          zh: '不知道某件事並沒有什麼不對。提問是讓自己進步的好方法。',
+        },
+
+        {
+          t: 'summary',
+          n: '16',
+          titleEn: 'Understand people before working with them.',
+          titleZh: '合作之前，先了解對方。',
+          en: 'People have different personalities and ways of thinking. Understanding these differences makes teamwork easier.',
+          zh: '每個人的個性和思考方式都不同。了解這些差異，會讓團隊合作更順利。',
+        },
+
+        {
+          t: 'summary',
+          n: '17',
+          titleEn: 'Focus on what I can control.',
+          titleZh: '專注在自己能控制的事。',
+          en: 'I cannot control other people’s decisions or feelings. I can only focus on my own actions and choices.',
+          zh: '我無法控制別人的決定或感受。我只能專注在自己的行動和選擇上。',
+        },
+
+        {
+          t: 'summary',
+          n: '18',
+          titleEn: 'Don’t let pressure control me.',
+          titleZh: '不要讓壓力控制我。',
+          en: 'I used to have trouble sleeping when I felt stressed. Now, I can handle pressure better and no longer lose sleep over it.',
+          zh: '以前只要一感到壓力，我就睡不好。現在我比較能處理壓力，也不再為了這些事情失眠。',
+        },
+
+        {
+          t: 'summary',
+          n: '19',
+          titleEn: 'Experience is also a kind of success.',
+          titleZh: '經驗本身也是一種成功。',
+          en: 'Not every experience needs to have a perfect result. Sometimes, what I learn is more important than the outcome.',
+          zh: '不是每一次經驗都必須有完美的結果。有時候，我學到的東西比結果更重要。',
+        },
+
+        {
+          t: 'summary',
+          n: '20',
+          titleEn: 'Keep moving forward.',
+          titleZh: '繼續往前走。',
+          en: 'I don’t need to know everything about my future. I just need to keep learning, stay prepared, and take the next step.',
+          zh: '我不需要知道自己未來的每一件事。我只需要持續學習、保持準備好的狀態，然後踏出下一步。',
+        },
+
+        {
+          t: 'part',
+          id: 's2-b',
+          n: 'B',
+          en: 'The four days that changed',
+          zh: '修改過的四天',
+        },
+
+        {
+          t: 'fix',
+          id: 's2-fix',
+          en: 'Your originals, and what changed',
+          zh: '你的原文，以及改了什麼',
+          hintEn: 'Four days out of twenty. These are your sentences exactly as you wrote them — tap one to see the revision and the reason. Try to spot the change yourself first.',
+          hintZh: '二十天裡的四天。這些是你原封不動的句子——點一下就會看到修改後的版本和原因。先自己找找看改了哪裡。',
+          items: [
+            {
+              wrong: 'Believing in each other helps us win the game. Sometimes, we need to trust others instead of only thinking about ourselves. (Egg and Chicken Game)',
+              right: 'Believing in each other helped us win the Egg and Chicken Game. Sometimes, we need to trust others instead of only thinking about ourselves.',
+              whyEn: 'Two changes. The game’s name was sitting in brackets at the end, where a reader who was not there cannot do anything with it — so it moves inside the sentence, where it says which game you mean. And you are describing one particular time it happened rather than a general truth, so the verb goes into the past: helped, not helps.',
+              whyZh: '兩個修改。遊戲的名稱原本放在最後的括號裡，沒有參與過的讀者看不懂——所以把它寫進句子裡，讀者才知道你指的是哪一場遊戲。另外，你描述的是某一次實際發生的事，而不是一般性的道理，所以動詞改成過去式 helped，不是 helps。',
+            },
+            {
+              wrong: 'A team needs different types of people. Everyone has different strengths. But trust is not something we can find everywhere.',
+              right: 'A team needs different types of people. Everyone has different strengths. Different strengths are easy to find, but trust is not.',
+              whyEn: 'The idea is a good one and it stays: strengths are common, trust is rare. But the original jumps from strengths to trust with nothing joining them, so the reader has to work out what is being compared. Putting both halves in one sentence — easy to find, but trust is not — makes the comparison the point rather than something left for someone else to notice.',
+              whyZh: '這個想法很好，所以保留下來：長處很常見，信任很稀少。但原句從「長處」直接跳到「信任」，中間沒有東西把它們連起來，讀者得自己推敲你在比較什麼。把兩半放進同一句——easy to find, but trust is not——對比就成了這句話的重點，而不是留給別人自己去發現。',
+            },
+            {
+              wrong: 'Don’t always wait for someone to tell me what to do. I should learn to think and take action by myself.',
+              right: 'I shouldn’t always wait for someone to tell me what to do. I need to learn to think and act on my own.',
+              whyEn: 'The first sentence begins as an order to somebody else — “Don’t wait” — and then ends with “me”, so the subject changes halfway through. You are writing about yourself, so start with I: I shouldn’t. The second sentence then takes need to rather than a second should, so the two do not land in exactly the same way. And after “think and”, English usually says act on my own; take action by myself is understandable but heavier.',
+              whyZh: '第一句開頭的 Don’t 是在對別人下指令——「不要等」——結尾卻接了 me，主詞在句子中間換掉了。你寫的是自己，所以要從 I 開始：I shouldn’t。第二句接著用 need to，而不是再用一次 should，兩句的語氣才不會一模一樣。另外接在 think and 後面，英文通常說 act on my own；take action by myself 聽得懂，但比較笨重。',
+            },
+            {
+              wrong: 'I used to have trouble sleeping when I felt stressed. Now, I can handle pressure better and don’t lose sleep because of it anymore.',
+              right: 'I used to have trouble sleeping when I felt stressed. Now, I can handle pressure better and no longer lose sleep over it.',
+              whyEn: 'Lose sleep over something is the fixed phrase for exactly this, so over it replaces because of it. And no longer answers the used to at the front of the sentence in two words at the front, where don’t … anymore spreads the same job across the whole clause. This repair is about rhythm rather than correctness — your sentence was already right.',
+              whyZh: 'lose sleep over something 是固定搭配，意思正好是「為某件事失眠」，所以用 over it 取代 because of it。另外 no longer 在句子前面用兩個字，就呼應了開頭的 used to；don’t … anymore 做的是同一件事，卻把字散在整個子句裡。這個修改關乎節奏，不是對錯——你原本的句子本來就是對的。',
+            },
+          ],
+        },
+
+        {
+          t: 'note',
+          en: 'What you did well',
+          zh: '做得好的地方',
+          bodyEn: 'Every entry has a clear headline with two sentences under it, the grammar is correct, and the sentences are short. Two lines are better than that: “Being busy doesn’t mean being productive” on Day 12, and “Confidence doesn’t always come before trying” on Day 14. Both are short, both have a turn in them, and both are the kind of sentence somebody repeats later. Day 18 is the most valuable of the twenty, because it is the only one about something that actually happened to you — you used to lose sleep, and now you do not. That is the direction the rest of this sheet is pushing.',
+          bodyZh: '每一條都有清楚的標題和兩句說明，文法正確，句子也簡潔。有兩句比這更好：第 12 天的「Being busy doesn’t mean being productive.」和第 14 天的「Confidence doesn’t always come before trying.」——都很短，都有一個轉折，而且都是別人事後會拿來重複的那種句子。第 18 天則是二十條裡最有價值的一條，因為它是唯一一條寫的是真正發生在你身上的事：你以前會失眠，現在不會了。那正是這份引導單接下來要帶你走的方向。',
+        },
+
+        {
+          t: 'gap',
+          en: 'The four repairs, once more',
+          zh: '再練一次那四個修改',
+          hintEn: 'One of the three fits. Every item here comes from the corrections above. Tap the Chinese if you want the situation.',
+          hintZh: '三個選項中只有一個適合。每一題都來自上面那四處修改。想看情境的話，可以點開中文。',
+          items: [
+            {
+              text: 'Believing in each other ___ us win the game last Friday.',
+              textZh: '上週五，彼此信任讓我們贏了那場遊戲。',
+              options: ['helps', 'helped', 'is helping'],
+              answer: 1,
+              why: {
+                en: 'One particular time, finished, in the past — so the past tense. Keep “helps” for a general truth, as in “trusting each other helps a team”, which is a different claim.',
+                zh: '某一次已經發生、已經結束的事，要用過去式。helps 留給一般性的道理，像「trusting each other helps a team」，那是另一種說法。',
+              },
+            },
+            {
+              text: '___ always wait for someone to tell me what to do.',
+              textZh: '我不應該總是等著別人告訴我該做什麼。',
+              options: ['Don’t', 'I shouldn’t', 'Not to'],
+              answer: 1,
+              why: {
+                en: 'Writing about yourself, start with I. “Don’t wait” is an instruction aimed at somebody else, and the sentence then contradicts itself as soon as “me” arrives.',
+                zh: '寫自己的時候要從 I 開始。Don’t wait 是對別人下的指令，等到後面出現 me，句子就自相矛盾了。',
+              },
+            },
+            {
+              text: 'I no longer lose sleep ___ the things I cannot control.',
+              textZh: '我不再為了那些自己無法控制的事情失眠。',
+              options: ['over', 'because of', 'about'],
+              answer: 0,
+              why: {
+                en: 'Lose sleep over something is fixed. Worry and anxious take about — worried about it, anxious about it — but sleep takes over.',
+                zh: 'lose sleep over something 是固定搭配。worry 和 anxious 用 about——worried about it、anxious about it——但 lose sleep 要用 over。',
+              },
+            },
+            {
+              text: 'Different strengths are easy to find, ___ trust is not.',
+              textZh: '長處很容易找到，信任卻不是。',
+              options: ['but', 'however', 'although'],
+              answer: 0,
+              why: {
+                en: 'But joins the two halves inside one sentence, which is what makes the comparison land. “However” needs a full stop in front of it, and “although” would turn the first half into the lesser of the two — the opposite of what you mean.',
+                zh: 'but 把兩半連在同一句裡，對比才成立。however 前面需要句點；而 although 會讓前半句變成次要的那一半，和你的本意剛好相反。',
+              },
+            },
+            {
+              text: 'I need to learn to think and ___ on my own.',
+              textZh: '我需要學會自己思考、自己行動。',
+              options: ['act', 'take action', 'make action'],
+              answer: 0,
+              why: {
+                en: 'After “think and” the natural partner is act — think and act on my own. “Take action by myself” is understandable but heavier, and “make action” is not English.',
+                zh: '接在 think and 後面，自然的搭配是 act——think and act on my own。take action by myself 聽得懂，但比較笨重；make action 則不是英文。',
+              },
+            },
+          ],
+        },
+
+        {
+          t: 'part',
+          id: 's2-c',
+          n: 'C',
+          en: 'Four questions that make a lesson yours',
+          zh: '讓一條心得變成你自己的四個問題',
+        },
+
+        {
+          t: 'lead',
+          en: 'Each time you finish a daily lesson, pick two of these four and answer them. They are not comprehension questions — none of them has a right answer, and the whole point is that nobody else could give yours.',
+          zh: '每寫完一條心得，從這四個問題裡挑兩個來回答。它們不是閱讀理解題——沒有一題有標準答案，而重點正在於：沒有別人能給出你的那個答案。',
+        },
+
+        {
+          t: 'summary',
+          n: '1',
+          titleEn: 'What happened?',
+          titleZh: '發生了什麼事？',
+          en: 'Which day, or which moment at work, made you think of this? Start here, because this is the question that turns a true sentence into one only you could have written. A lesson with no moment behind it is something anyone could have copied from anywhere; the moment is what makes it yours.',
+          zh: '是哪一天、或是工作中的哪一個時刻，讓你想到這件事？從這裡開始，因為正是這個問題，把一句正確的話變成只有你寫得出來的句子。沒有具體時刻支撐的心得，誰都可以從任何地方抄來；那個時刻才讓它屬於你。',
+        },
+
+        {
+          t: 'summary',
+          n: '2',
+          titleEn: 'When is it not true?',
+          titleZh: '什麼時候它不成立？',
+          en: 'In what situation does this lesson stop working? This is the question that goes deepest and the one to spend the most time on. Anyone can agree that communication matters, or that mistakes are part of learning. Finding the edge of your own rule — the case where following it would be the wrong move — is thinking rather than agreeing, and it is where a point of view comes from.',
+          zh: '在什麼情況下，這個道理就不成立了？這是四個問題裡最能帶出深度的一個，也最值得花時間。「溝通很重要」、「犯錯是學習的一部分」，誰都會同意。而找出自己這條規則的邊界——那個「照做反而會錯」的情況——那是在思考，不只是在同意，觀點就是從這裡長出來的。',
+        },
+
+        {
+          t: 'summary',
+          n: '3',
+          titleEn: 'How does it connect?',
+          titleZh: '它和哪一條有關？',
+          en: 'Which other lesson is it related to — or which one does it argue with? Your twenty are currently twenty separate sentences. Joining two of them makes an idea. Days 1 and 2 already argue with each other, which is why they are the first pair in Part D.',
+          zh: '它和哪一條心得有關——或者和哪一條互相矛盾？你的二十條目前是二十個各自獨立的句子。把其中兩條連起來，就成了一個想法。第 1 天和第 2 天本來就互相矛盾，所以它們是 D 部分的第一組。',
+        },
+
+        {
+          t: 'summary',
+          n: '4',
+          titleEn: 'What will you do differently?',
+          titleZh: '你會有什麼不同的做法？',
+          en: 'What is one thing you will do tomorrow? This is the same move we made in September, when a wish became an action: “I want to be more confident” is not something you can check at the end of a day, and “I will write down one thing I handled well” is. A lesson you cannot act on is a quotation, not a plan.',
+          zh: '明天你會做的一件事是什麼？這和九月那堂課做的是同一件事：把願望變成行動。「我想變得更有自信」在一天結束時無從檢查，「我會寫下一件自己處理得好的事」則可以。一條你無法付諸行動的心得，是一句引言，不是一個計畫。',
+        },
+
+        {
+          t: 'note',
+          en: 'Why question two is the one to sit with',
+          zh: '為什麼第二題最值得停下來想',
+          bodyEn: 'Questions one and four are about your own life and you already have the material for both. Question two is harder, because it asks you to argue with yourself. “Take responsibility” is a good rule — and in a clinic, acting without asking can also be the wrong move, so the real rule has a shape to it: when to decide alone, and when to check first. That shape is your own thinking, and it is what makes a paragraph worth reading rather than merely worth agreeing with.',
+          bodyZh: '第一題和第四題問的是你自己的生活，材料你本來就有。第二題比較難，因為它要你跟自己辯論。「承擔責任」是一條好規則——但在診所裡，沒有先問就自己行動，也可能是錯的，所以真正的規則是有形狀的：什麼時候可以自己決定，什麼時候要先確認。那個形狀就是你自己的思考，也正是它讓一個段落值得一讀，而不只是值得點頭同意。',
+        },
+
+        {
+          t: 'part',
+          id: 's2-d',
+          n: 'D',
+          en: 'Six of your own lessons, taken further',
+          zh: '從你的六條心得延伸出去',
+        },
+
+        {
+          t: 'discuss',
+          en: 'Talk them through',
+          zh: '一起討論',
+          items: [
+            {
+              en: 'You wrote that trust makes a team stronger, and also that trust is not something you can find everywhere. Those two sit against each other. So how do you decide who to trust at work, and what makes you trust a coworker?',
+              zh: '你寫了「信任讓團隊更強」，也寫了「信任不是到處都有」，這兩句之間其實是有矛盾的。那麼，在工作上你怎麼決定要信任誰？是什麼讓你信任一位同事？',
+              starters: [
+                { en: 'I start to trust a coworker once I have seen…', zh: '當我看到……之後，我才開始信任一位同事。' },
+                { en: 'At first I thought trust was…, but then I realized…', zh: '一開始我以為信任是……，後來我才明白……' },
+                { en: 'This is true, but only when…', zh: '這是對的，但只有在……的時候。' },
+              ],
+            },
+            {
+              en: 'In a clinic, acting without asking can also go wrong. When should you act on your own, and when should you ask first? Give an example from work.',
+              zh: '在醫美診所裡，太主動也可能出錯。什麼時候該自己做決定，什麼時候該先問？請從工作上舉一個例子。',
+              starters: [
+                { en: 'I decide on my own when…', zh: '當……的時候，我會自己決定。' },
+                { en: 'But I always ask first if…', zh: '但如果……，我一定會先問。' },
+                { en: 'For example, last week…', zh: '例如，上個星期……' },
+              ],
+            },
+            {
+              en: 'Have you ever misunderstood a patient at first? What did you learn once you had listened?',
+              zh: '你曾經一開始誤會了一位病人嗎？在你真正聽完之後，學到了什麼？',
+              starters: [
+                { en: 'At first I thought she was…, but then I realized…', zh: '一開始我以為她是……，後來我才明白……' },
+                { en: 'What changed my mind was…', zh: '讓我改變想法的是……' },
+                { en: 'That’s why I now…', zh: '所以我現在會……' },
+              ],
+            },
+            {
+              en: 'You wrote that you can only focus on what you can control. But you cannot control how a patient feels, and influencing exactly that is your job. So can you influence it, and how?',
+              zh: '你寫了「只能專注在自己能控制的事」。但你無法控制病人的感受，而你的工作偏偏就是在影響它。那麼，你能影響它嗎？怎麼影響？',
+              starters: [
+                { en: 'I can’t control…, but I can…', zh: '我無法控制……，但我可以……' },
+                { en: 'What usually changes how she feels is…', zh: '通常會改變她感受的是……' },
+                { en: 'This is true, but only when…', zh: '這是對的，但只有在……的時候。' },
+              ],
+            },
+            {
+              en: 'This is the strongest thing you wrote, because it has a before and an after inside it. So what changed? What do you do now when you feel stressed?',
+              zh: '這是你寫得最好的一條，因為裡面有「以前」和「現在」的對比。那麼，是什麼改變了？現在感到壓力的時候，你會怎麼做？',
+              starters: [
+                { en: 'I used to…, but now I…', zh: '我以前會……，但現在我……' },
+                { en: 'The thing that helped most was…', zh: '幫助最大的是……' },
+                { en: 'I still find it hard when…', zh: '在……的時候，我還是覺得困難。' },
+              ],
+            },
+            {
+              en: 'Look back over the past six months. What is one thing you can do now that you could not do six months ago?',
+              zh: '回頭看這半年。有什麼事情是你現在做得到、但六個月前做不到的？',
+              starters: [
+                { en: 'Six months ago I would have…', zh: '六個月前的我，大概會……' },
+                { en: 'Now I can…', zh: '現在我可以……' },
+                { en: 'I didn’t notice it until…', zh: '直到……，我才注意到這件事。' },
+              ],
+            },
+          ],
+        },
+
+        {
+          t: 'part',
+          id: 's2-e',
+          n: 'E',
+          en: 'Five frames that carry a thought',
+          zh: '五個承載想法的句型',
+        },
+
+        {
+          t: 'lead',
+          en: 'Each of these does one job inside a paragraph: turning, giving an example, setting a limit, comparing, and acting. Use at least one of them in every paragraph you write.',
+          zh: '這五個句型在段落裡各做一件事：轉折、舉例、設限、對比、行動。每寫一個段落，至少用上其中一個。',
+        },
+
+        {
+          t: 'phrases',
+          en: 'Sentence frames',
+          zh: '句型',
+          items: [
+            {
+              en: 'At first I thought…, but then I realized…',
+              zh: '轉折：一開始我以為……，後來才發現……',
+              eg: 'At first I thought the patient was rude, but then I realized she was nervous.',
+              egZh: '一開始我以為那位病人很沒禮貌，後來才發現她只是緊張。',
+            },
+            {
+              en: 'For example, last week…',
+              zh: '舉例：例如，上個星期……',
+              eg: 'For example, last week a coworker helped me when I was too busy.',
+              egZh: '例如，上個星期我忙不過來的時候，一位同事幫了我。',
+            },
+            {
+              en: 'This is true, but only when…',
+              zh: '設限：這是對的，但只有在……的時候',
+              eg: 'Taking action is important, but only when I understand the rules.',
+              egZh: '主動行動很重要，但前提是我了解規則。',
+            },
+            {
+              en: 'I used to…, but now I…',
+              zh: '對比：我以前會……，但現在我……',
+              eg: 'I used to lose sleep, but now I can relax after work.',
+              egZh: '我以前會失眠，但現在下班後可以放鬆了。',
+            },
+            {
+              en: 'That’s why I now… / Next time, I will…',
+              zh: '行動：所以我現在會……／下一次我會……',
+              eg: 'That’s why I now ask questions before I start a new task.',
+              egZh: '所以我現在會在開始一項新工作之前先提問。',
+            },
+          ],
+        },
+
+        {
+          t: 'gap',
+          en: 'Which frame does the job?',
+          zh: '這裡該用哪一個句型？',
+          hintEn: 'Each sentence needs one of the five frames. Pick the one that does the job this sentence needs doing.',
+          hintZh: '每一句都需要用上五個句型中的一個。選出能做到這句話所需那件事的那一個。',
+          items: [
+            {
+              text: '___ she was complaining, but then I realized she was frightened.',
+              textZh: '一開始我以為她在抱怨，後來才發現她是害怕。',
+              options: ['At first I thought', 'For example', 'I used to think'],
+              answer: 0,
+              why: {
+                en: 'The sentence already ends with “but then I realized”, which is the second half of the turning frame, so the first half has to be “At first I thought”. “I used to think” describes a belief you held for months, not one that lasted thirty seconds.',
+                zh: '句子後半已經是 but then I realized，那是「轉折」句型的下半截，所以上半截必須是 At first I thought。I used to think 指的是你抱持了好幾個月的想法，而不是只持續三十秒的那種。',
+              },
+            },
+            {
+              text: 'Listening helps with coworkers too, ___ I have time.',
+              textZh: '傾聽對同事也有用，但前提是我有時間。',
+              options: ['but only when', 'for example when', 'and also when'],
+              answer: 0,
+              why: {
+                en: 'This is the limit frame, and it is the one that shows you have thought about your own rule instead of only repeating it. “And also when” widens the claim; “but only when” narrows it, which is the harder and more interesting move.',
+                zh: '這是「設限」句型，也是最能顯示你思考過自己這條規則、而不只是複述它的那一個。and also when 把說法變得更廣；but only when 則是把它收窄，那是比較難、也比較有意思的一步。',
+              },
+            },
+            {
+              text: '___ lose sleep before a busy day, but now I sleep fine.',
+              textZh: '我以前在忙碌的前一天會失眠，但現在睡得很好。',
+              options: ['I used to', 'I was used to', 'I am used to'],
+              answer: 0,
+              why: {
+                en: 'Used to plus a plain verb is the past habit: I used to lose sleep. “Be used to” is a different phrase that takes a noun or an -ing form and means something has become familiar. Both of them are on this page, and they are worth keeping apart.',
+                zh: 'used to 加原形動詞表示過去的習慣：I used to lose sleep。be used to 是另一個片語，後面接名詞或 -ing，意思是「已經習慣了某件事」。這兩個在這一頁都出現過，值得分清楚。',
+              },
+            },
+            {
+              text: '___ ask what she is worried about before I explain anything.',
+              textZh: '所以我現在會先問她在擔心什麼，再開始說明。',
+              options: ['That’s why now', 'That’s why I now', 'That’s why am I now'],
+              answer: 1,
+              why: {
+                en: 'The subject cannot be dropped: that’s why I now ask. English keeps the subject even where the Chinese does not need one, and this is one of the places it is easiest to leave out by accident.',
+                zh: '主詞不能省略：that’s why I now ask。就算中文不需要主詞，英文還是要保留，而這裡正是最容易不小心漏掉主詞的地方之一。',
+              },
+            },
+          ],
+        },
+
+        {
+          t: 'part',
+          id: 's2-f',
+          n: 'F',
+          en: 'One lesson, written out',
+          zh: '把一條心得寫完整',
+        },
+
+        {
+          t: 'note',
+          id: 's2-model',
+          en: 'Read this one twice — then do not copy it',
+          zh: '這一段讀兩次——然後不要照抄',
+          bodyEn: 'Below is Day 6 before and after, to show the size of the step. The situation in the second version is invented: there is no real patient behind it, and it is here only to show the shape. Your own paragraph has to come from something that actually happened to you, and it will be better than this one for exactly that reason. Notice what the longer version does — it answers three of the four questions (what happened, when it is not true, what you will do differently) and it uses three of the five frames. That is all it does. It is not harder English.',
+          bodyZh: '下面是第 6 天的修改前與修改後，讓你看到這一步有多大。第二個版本裡的情境是虛構的：背後沒有真實的病人，放在這裡只是為了示範結構。你自己的段落必須來自真正發生在你身上的事——而正因為如此，它會比這一段更好。注意長的版本做了什麼：它回答了四個問題中的三個（發生了什麼事、什麼時候不成立、你會有什麼不同的做法），並用上了五個句型中的三個。它做的就只有這些。它並不是比較難的英文。',
+        },
+
+        {
+          t: 'summary',
+          titleEn: 'Before — the lesson on its own',
+          titleZh: '修改前——只有道理',
+          en: 'Listen before you judge. Everyone has their own reasons and experiences. Listening helps me understand people better.',
+          zh: '先聽，再判斷。每個人都有自己的理由和經歷。傾聽讓我更了解別人。',
+        },
+
+        {
+          t: 'summary',
+          titleEn: 'After — the lesson with a story in it',
+          titleZh: '修改後——道理裡有了故事',
+          en: 'Listen before you judge. Last week, a patient kept asking the same questions about her surgery. At first I thought she was being difficult, but then I realized she was scared. When I listened and answered patiently, she became calm. This is true for coworkers too, but only when I have time to listen. That’s why I now try to ask, “What are you worried about?” before I explain anything.',
+          zh: '先聽，再判斷。上個星期，有一位病人不斷重複問同樣關於手術的問題。一開始我以為她是在刁難，後來才發現她是害怕。當我耐心傾聽並回答之後，她就平靜下來了。這一點對同事也適用，但前提是我有時間聽。所以我現在會先問：「你在擔心什麼？」再開始說明。',
+        },
+
+        {
+          t: 'part',
+          id: 's2-g',
+          n: 'G',
+          en: 'The new homework',
+          zh: '新的作業格式',
+        },
+
+        {
+          t: 'note',
+          en: 'Daily, weekly, in class',
+          zh: '每天、每週、上課',
+          bodyEn: 'Daily — keep writing one lesson a day, but add one real example to it, so two or three sentences instead of one. Weekly — pick one of that week’s lessons and write it out as a paragraph of five or six sentences, answering at least two of the four questions and using at least one frame. In class — tell me that paragraph out loud, without reading it, in about a minute. The writing is the preparation; the speaking is the point.',
+          bodyZh: '每天：心得照常寫，但要加上一個真實的例子，所以是兩到三句，而不是一句。每週：從那一週的心得裡挑一條，寫成五到六句的段落，至少回答四個問題中的兩個，並至少用上一個句型。上課：不看稿，用英文把那一段說出來，大約一分鐘。寫是準備，說才是目的。',
+        },
+
+        {
+          t: 'note',
+          en: 'Real details, no names',
+          zh: '細節要真實，但不要寫名字',
+          bodyEn: 'Real details are what make a paragraph worth reading — a real person, a real afternoon, a real thing somebody said. Write about those. But leave out anything that would identify a patient: no names, and no detail so particular that a colleague reading it would know who she was. “A patient”, “one of our regulars”, “a woman who had been in before” — that is enough for your reader and fair to her. The same rule governs this page, which is why no real patient appears anywhere on it.',
+          bodyZh: '真實的細節才讓一個段落值得讀——真實的人、真實的某個下午、真實說過的一句話。要寫的就是這些。但請避開任何可能認出病人身分的內容：不要寫名字，也不要寫具體到讓同事一看就知道是誰的細節。「a patient」、「one of our regulars」、「a woman who had been in before」——對讀者來說已經足夠，對她也公平。這一頁遵守的是同一條規則，所以上面沒有出現任何一位真實的病人。',
+        },
+
+        {
+          t: 'task',
+          en: 'This week’s paragraph',
+          zh: '這星期的段落',
+          instructionEn: 'Pick one lesson from your twenty — the six in Part D are a good place to start. Write five or six sentences. Answer at least two of the four questions, use at least one frame from Part E, and put one real moment from work inside it. Then close the page and say the whole thing out loud without looking.',
+          instructionZh: '從你的二十條心得裡挑一條——D 部分那六組是很好的起點。寫五到六句。至少回答四個問題中的兩個，至少用上 E 部分的一個句型，並放進一個工作上真實發生的片刻。寫完之後把這一頁關起來，不看稿把整段說一次。',
+          prompts: [
+            { en: 'Days 1 and 2: how you decide who to trust at work.', zh: '第 1、2 天：你如何決定在工作上信任誰。' },
+            { en: 'Day 10: a time you acted on your own, and a time you were right to ask first.', zh: '第 10 天：一次你自己做了決定，以及一次你先問是對的。' },
+            { en: 'Day 6: a patient you read wrongly at first.', zh: '第 6 天：一位你一開始判斷錯了的病人。' },
+            { en: 'Day 17: something you cannot control but can influence.', zh: '第 17 天：某件你無法控制、卻能夠影響的事。' },
+            { en: 'Day 18: what changed between the you who lost sleep and the one who does not.', zh: '第 18 天：從那個會失眠的你，到現在不會失眠的你，中間改變了什麼。' },
+            { en: 'Days 13 and 19: one thing you can do now that you could not do six months ago.', zh: '第 13、19 天：一件你現在做得到、六個月前做不到的事。' },
+          ],
+          checklist: [
+            { en: 'At first I thought…, but then I realized…', zh: '一開始我以為……，後來才發現……' },
+            { en: 'For example, last week…', zh: '例如，上個星期……' },
+            { en: 'This is true, but only when…', zh: '這是對的，但只有在……的時候' },
+            { en: 'I used to…, but now I…', zh: '我以前會……，但現在我……' },
+            { en: 'That’s why I now…', zh: '所以我現在會……' },
+            { en: 'lose sleep over something', zh: '為某件事失眠' },
+            { en: 'act on my own', zh: '自己行動' },
           ],
         },
       ],
