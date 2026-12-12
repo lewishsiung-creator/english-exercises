@@ -13,7 +13,9 @@
 <!-- Inline SVG mark: an open notebook with a ribbon. The colours must be
      percent-encoded — a bare "#" would be read as the URL fragment. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f3c7e'/%3E%3Crect x='16' y='13' width='32' height='38' rx='4' fill='%23f7f6f2'/%3E%3Cpath d='M32 13v38' stroke='%23c1c4d8' stroke-width='2'/%3E%3Cpath d='M40 13v16l4-4 4 4V13z' fill='%23f4b63f'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#f7f6f2">
+<!-- The bar is the brand navy now, and it is what sits under the phone's
+     status bar, so the theme colour follows it rather than the paper. -->
+<meta name="theme-color" content="#2f3c7e">
 
 <link rel="stylesheet" href="style.css">
 
@@ -34,6 +36,12 @@
      and it deliberately sets no body size, no measure and no colour of its
      own. See ../house.css. -->
 <link rel="stylesheet" href="../house.css">
+
+<!-- The bar, in Lewis's brand colours. house.css draws it from --ink and
+     --paper rather than through --navy, so the brand tokens in style.css
+     cannot reach it; this file is linked AFTER it and recolours the bar and
+     nothing else. See brand.css — it explains why it sets no min-height. -->
+<link rel="stylesheet" href="brand.css">
 
 </head>
 <body>

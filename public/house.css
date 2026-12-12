@@ -134,13 +134,14 @@
    is linked after it, so its 38px becomes 42px on a phone.
 
    One caveat for whoever adds to this block next. This file is linked last on
-   89 of the 99 pages, but not all of them: aaron and aaron/book-club load
+   88 of the 99 pages, but not all of them: aaron and aaron/book-club load
    blacktop.css after it, eason and hank load court.css, business-journal/ai
-   and its two dated pages load their own style.css, and the three
-   learn/writing pages load fam.css, apple.css and practice.css. Checked when
-   this rule went in — none of those sets min-height on .bar-btn, and all ten
-   measure 42px — but a plain `.bar-btn` added to any of them would silently
-   win over this file. */
+   and its two dated pages load their own style.css, the three learn/writing
+   pages load fam.css, apple.css and practice.css, and mia loads brand.css.
+   Checked when this rule went in, and again when mia joined in December 2026
+   — none of those sets min-height on .bar-btn, and all eleven measure 42px —
+   but a plain `.bar-btn` added to any of them would silently win over this
+   file. */
 @media (pointer: coarse) {
   .bar-btn { min-height: 42px; }
   /* The quiet ones hold a single glyph, so width is the tight dimension. */

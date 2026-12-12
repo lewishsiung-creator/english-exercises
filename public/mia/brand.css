@@ -1,0 +1,61 @@
+/* Mia's bar, in Lewis's brand colours.
+
+   Everything else on this page takes its colour from the tokens in style.css.
+   The bar cannot. house.css draws it from --ink and --paper directly rather
+   than through --navy, and it is linked last, so redefining a token is not
+   enough to reach it. This file is the page's one exception: linked AFTER
+   house.css, the way /aaron/ links blacktop.css and /hank/ links court.css,
+   and it changes the bar's colour and nothing else — no size, no spacing, no
+   behaviour.
+
+   IT DELIBERATELY SETS NO min-height ON .bar-btn. house.css raises the pills
+   to 42px under (pointer: coarse) so they are a real tap target, and a plain
+   `.bar-btn` rule in a file loaded after it would silently win and take them
+   back to 32px on a phone. That file's own comment asks whoever adds to this
+   slot to check exactly this, so: checked, and the only properties set below
+   are colours.
+
+   The glass stays glass. The navy carries an alpha and the blur underneath is
+   still house.css's, so the bar is the same pane the page slides under that
+   every other page in the family has — in the brand's colour rather than the
+   paper's. */
+
+.bar {
+  background: color-mix(in srgb, var(--navy) 92%, transparent);
+  /* The brand's own header move: a faint gold glow off the top right, the
+     same one his slides and class pictures make. */
+  background-image:
+    radial-gradient(120% 200% at 93% -60%,
+                    rgba(244, 182, 63, .28), rgba(244, 182, 63, 0) 62%);
+  border-bottom-color: rgba(0, 0, 0, .22);
+}
+
+/* 10.2:1 for the title; the Chinese beside it is white at 64%, which lands on
+   #b4b8d0 over the navy and still reads 5.2:1. */
+.bar-title { color: #fff; }
+.bar-title span { color: rgba(255, 255, 255, .64); }
+
+/* house.css gives the pills a 6% ink fill, which disappears on navy. A white
+   fill at the same weight does the same job the other way up: 6.8:1. */
+.bar-btn {
+  color: #fff;
+  background: rgba(255, 255, 255, .14);
+}
+.bar-btn:hover { background: rgba(255, 255, 255, .24); }
+
+/* Pressed, a control fills with the brand gold and its words turn navy — the
+   one place on the page where the two brand colours meet edge to edge. 5.6:1
+   either way round. */
+.bar-btn-zh[aria-pressed="true"],
+.bar-btn[aria-pressed="true"] {
+  background: var(--gold-line);
+  color: var(--navy);
+}
+
+/* The reading line is drawn along the bar's own bottom edge. --gold is the
+   text gold, dark enough to read on paper and nearly invisible on navy; the
+   brand gold itself is 5.6:1 here. */
+.bar-progress i { background: var(--gold-line); }
+
+/* The page's focus ring is navy, which would vanish against the bar. */
+.bar :focus-visible { outline-color: var(--gold-line); }

@@ -5771,10 +5771,26 @@ brand value stays untouched wherever it is a border or a fill, which is what
 and a learner should not have to know the house colours to see which one she
 got — the same rule `editorial.css` states for the pages that do link it.
 
-What this does **not** change is the interface. `house.css` is still linked
-last, so the bar stays the glass pane every page in the family has, and its
-pills still take `--ink`. The brand is the page's colour, not a second
-interface.
+**The bar needed a file of its own.** Everything else on the page takes its
+colour from `:root`, but `house.css` draws the bar from `--ink` and `--paper`
+directly rather than through `--navy`, and it is linked last — so redefining a
+token cannot reach it. Lewis asked for the bar in the brand colours too, so
+[`public/mia/brand.css`](public/mia/brand.css) is linked **after**
+`house.css`, the slot `/aaron/` fills with `blacktop.css` and `/hank/` with
+`court.css`. It is 60 lines and sets nothing but colour: navy at 92% so the
+blur under it still works and the bar is the same glass pane the family has,
+a faint gold glow off the top right, white title, white pills, and the 中文
+switch filling with the brand gold and turning its word navy when it is on —
+the one place on the page where the two brand colours meet edge to edge. The
+reading line on the bar's bottom edge takes `--gold-line` rather than `--gold`,
+because the text gold is nearly invisible on navy. `theme-color` follows the
+bar to navy, since the bar is what sits under a phone's status bar.
+
+It sets **no `min-height`**, and that is not an accident. `house.css` raises
+the pills to 42px under `(pointer: coarse)`, and its own comment warns that a
+plain `.bar-btn` in a file loaded after it would silently win and take the tap
+targets back to 32px. Measured on the mobile preset after the change: 42px
+tall and 42px wide, unchanged.
 
 ## Hank's Notebook — Grade 10, one-to-one, 自學 and 教學, kept over time
 
@@ -6617,11 +6633,11 @@ one palette, `intuitive.css` gives Anny's two the company livery she asked for,
 and [`public/house.css`](public/house.css) gives them all one
 **interface**. It was worked out on `/anita/` in October 2026 and taken
 site-wide once Lewis had looked at it. Ninety-nine pages link it, last, after
-their own stylesheet — with ten exceptions that link one or more files after
+their own stylesheet — with eleven exceptions that link one or more files after
 it: `/aaron/` and `/aaron/book-club/` (`blacktop.css`), `/eason/` and `/hank/`
 (`court.css`), `/business-journal/ai/` and its two dated pages (their own
-`style.css`), and the three `/learn/writing/` pages (`fam.css`, `apple.css`,
-`practice.css`). The notebooks among them have a look of their own and take the
+`style.css`), the three `/learn/writing/` pages (`fam.css`, `apple.css`,
+`practice.css`), and `/mia/` (`brand.css`, the bar only). The notebooks among them have a look of their own and take the
 slot `editorial.css` fills elsewhere rather than fighting the interface: they
 redefine the same tokens, so what they change is the palette, the display face
 and the geometry, not the behaviour. None of the ten sets `min-height` on
@@ -6797,6 +6813,7 @@ public/eason/             Eason's notebook — the same, for a teenager
 public/anna/              Anna's notebook — the same again, for a young adult
 public/ken/               Ken's notebook — the same, for a college student
 public/mia/               Mia's notebook — the same, for a young adult at work
+public/mia/brand.css      Lewis's brand colours on the bar, linked after house.css
 public/mia/img/           its eight Pexels photographs
 public/hank/              Hank's notebook — the same, for Grade 10, with 自學／教學
 public/hank/court.css     its own look, linked in place of editorial.css
