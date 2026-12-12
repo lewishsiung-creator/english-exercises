@@ -15,6 +15,12 @@
      progress bar; the teacher is the feedback, and the exercise is a reason to
      talk.
    - Light theme only. It is read side by side in a lit room.
+   - Lewis's own brand colours, navy and gold, the pair his slides and class
+     pictures use. This page therefore does not link ../editorial.css, the
+     house palette that puts the other adult pages in near-black and red;
+     see the note in index.html. Right and wrong keep their green and red,
+     because those are signals rather than branding, and a learner should
+     not have to know the house colours to see which one she got.
    - Text sizes are set for adults reading at arm's length on a shared screen,
      a size up from a personal document.
 
@@ -30,13 +36,19 @@
   --ink-soft: #566171;
   --ink-faint: #8b95a3;
 
-  --navy: #1d3f6e;
-  --navy-soft: #eaf0f8;
-  --navy-line: #c2d3e7;
+  /* Brand navy #2f3c7e and brand gold #f4b63f. Every soft and line below is
+     a tint of one of those two and of nothing else, so the page cannot drift
+     off the brand by an accumulation of near-misses. --gold is the brand gold
+     held at its own hue but taken down to L=30%: the brand value is 1.9:1 on
+     white, which cannot carry text, while this is 5.3:1. The brand value
+     itself stays, as --gold-line, where it is a border and a fill. */
+  --navy: #2f3c7e;
+  --navy-soft: #ecedf3;
+  --navy-line: #c1c4d8;
 
-  --gold: #a1741a;
-  --gold-soft: #fbf1da;
-  --gold-line: #f2c14e;
+  --gold: #926207;
+  --gold-soft: #fdf2dc;
+  --gold-line: #f4b63f;
 
   --good: #2c7a58;
   --good-soft: #e4f2ea;
@@ -657,7 +669,7 @@ body.zh-all .session-btn .titles .zh { display: block; }
   margin: 26px 0;
   padding: 18px 22px;
   background: var(--gold-soft);
-  border: 1px solid #ecdcb4;
+  border: 1px solid #fbe2a9;   /* a tint of the brand gold, like the rest */
   border-radius: 12px;
 }
 .note h4 {
@@ -1338,7 +1350,7 @@ body.zh-all .card-back { display: block; }
 .site-foot p a {
   margin-left: 7px;
   padding-bottom: 1px;
-  color: var(--navy, var(--blue, #1d3f6e));
+  color: var(--navy, var(--blue, #2f3c7e));
   font-weight: 600;
   text-decoration: none;
   border-bottom: 1px solid currentColor;

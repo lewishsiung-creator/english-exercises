@@ -5746,6 +5746,36 @@ three-part homework, a `note` on writing real detail without identifying a
 patient, and the weekly task. A `link` at the top points back at `#s1`, since
 Day 10 is September's ownership mindset in her own words.
 
+### It has its own colour — Lewis's brand navy and gold
+
+Lewis asked in December 2026 for this page to carry his own brand colours, so
+it leaves the house palette: **`../editorial.css` is no longer linked**, and
+`style.css` keeps the tokens. It joins the list that file's own header keeps of
+pages whose colour was chosen on purpose, next to `/jill/`, `/winkle/` and
+`/landscape-portfolio/`.
+
+The brand is **navy `#2f3c7e`** and **gold `#f4b63f`** — the pair his slides and
+class pictures use, and the pair his `class-time-design` skill documents.
+Every other value in `:root` is a tint of one of those two, so
+the page cannot drift off the brand by accumulating near-misses: `--navy-soft`
+`#ecedf3` and `--navy-line` `#c1c4d8`, `--gold-soft` `#fdf2dc` and `--gold-line`
+the brand gold itself.
+
+One value is **not** the brand gold, on purpose. `--gold` sets text, and
+`#f4b63f` is 1.9:1 on white — it cannot carry a word. So `--gold` is that gold
+held at its own hue and taken down to L=30%, `#926207`, which is 5.3:1. The
+brand value stays untouched wherever it is a border or a fill, which is what
+`--gold-line` is for.
+
+**Right and wrong keep their green and red.** Those are signals, not branding,
+and a learner should not have to know the house colours to see which one she
+got — the same rule `editorial.css` states for the pages that do link it.
+
+What this does **not** change is the interface. `house.css` is still linked
+last, so the bar stays the glass pane every page in the family has, and its
+pills still take `--ink`. The brand is the page's colour, not a second
+interface.
+
 ## Hank's Notebook — Grade 10, one-to-one, 自學 and 教學, kept over time
 
 The eleventh notebook, copied from
