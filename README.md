@@ -5712,13 +5712,18 @@ change.
 
 **It is the only notebook with photographs.** A `photo` block was ported from
 [Three Habits](#three-habits-that-build-wealth--adult-teacher-led) — `src`,
-`alt`, the photographer in `by`, a `pos` for the crop — and four Pexels
-pictures each open one section of Part B: patient records, a consultation, a
+`alt`, the photographer in `by`, a `pos` for the crop. Session 1 has four
+Pexels pictures, each opening one section of Part B: patient records, a consultation, a
 notebook being written in, hands knitting. They were chosen to the page's clinic
 lines: no clinic's name, logo or signage in frame (a reception shot was passed
 over for a logo on the wall), nothing graphic, nobody who could be taken for one
 of her clients. Pexels asks for no attribution and the photographer is credited
-under each picture anyway; print drops them.
+under each picture anyway; print drops them. Session 2 has four more — a
+handwritten notebook over her twenty entries, a woman at a window over the
+thinking questions, two colleagues talking over the discussion, someone
+speaking in a meeting over the homework. One candidate was dropped for a
+readable company name on the wall behind it, which is the same test the
+reception shot failed.
 
 **Session 2 (12 December 2026)** comes from one PDF Lewis wrote himself, the
 深度思考引導單, and it is a different kind of source again: not a record of an
@@ -6762,7 +6767,7 @@ public/eason/             Eason's notebook — the same, for a teenager
 public/anna/              Anna's notebook — the same again, for a young adult
 public/ken/               Ken's notebook — the same, for a college student
 public/mia/               Mia's notebook — the same, for a young adult at work
-public/mia/img/           its four Pexels photographs
+public/mia/img/           its eight Pexels photographs
 public/hank/              Hank's notebook — the same, for Grade 10, with 自學／教學
 public/hank/court.css     its own look, linked in place of editorial.css
 public/hank/img/          five photographs for session 2 — see the rules there

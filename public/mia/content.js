@@ -1742,6 +1742,14 @@ const NOTEBOOK = {
         },
 
         {
+          t: 'photo',
+          src: 'img/notes.jpg',
+          alt: 'An open notebook with handwriting filling both pages and a pen resting across it',
+          by: 'Max Grákov',
+          pos: '50% 50%',
+        },
+
+        {
           t: 'summary',
           n: '1',
           titleEn: 'Trust makes a team stronger.',
@@ -2047,6 +2055,14 @@ const NOTEBOOK = {
         },
 
         {
+          t: 'photo',
+          src: 'img/thinking.jpg',
+          alt: 'A woman holding a mug, looking out of a window with a calm expression',
+          by: 'Kampus Production',
+          pos: '50% 40%',
+        },
+
+        {
           t: 'summary',
           n: '1',
           titleEn: 'What happened?',
@@ -2096,6 +2112,14 @@ const NOTEBOOK = {
           n: 'D',
           en: 'Six of your own lessons, taken further',
           zh: '從你的六條心得延伸出去',
+        },
+
+        {
+          t: 'photo',
+          src: 'img/coworkers.jpg',
+          alt: 'Two healthcare workers in scrubs talking face to face',
+          by: 'Thirdman',
+          pos: '50% 38%',
         },
 
         {
@@ -2301,6 +2325,14 @@ const NOTEBOOK = {
           n: 'G',
           en: 'The new homework',
           zh: '新的作業格式',
+        },
+
+        {
+          t: 'photo',
+          src: 'img/speaking.jpg',
+          alt: 'Seen from behind, a woman gesturing as she speaks in a meeting',
+          by: 'Karolina Grabowska',
+          pos: '50% 45%',
         },
 
         {
